@@ -11,7 +11,6 @@
   color: var(--color-text);
 }
 
-
 /* =====================================================
    HEADER
    ===================================================== */
@@ -62,7 +61,6 @@
   line-height: 1.5;
 }
 
-
 /* =====================================================
    BUTTONS
    ===================================================== */
@@ -100,7 +98,6 @@
   line-height: 1;
 }
 
-
 /* =====================================================
    ERROR
    ===================================================== */
@@ -114,7 +111,6 @@
   color: #ef4444;
   font-size: 13px;
 }
-
 
 /* =====================================================
    SEARCH
@@ -156,13 +152,7 @@
 
 .countries-search:focus {
   border-color: var(--color-primary);
-  box-shadow:
-    0 0 0 3px
-    color-mix(
-      in srgb,
-      var(--color-primary) 12%,
-      transparent
-    );
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 12%, transparent);
 }
 
 .countries-search-clear {
@@ -185,7 +175,6 @@
 .countries-search-clear:hover {
   background: var(--color-surface-secondary);
 }
-
 
 /* =====================================================
    LIST
@@ -226,8 +215,7 @@
 .countries-row {
   min-height: 76px;
   border-bottom: 1px solid var(--color-border);
-  transition:
-    background-color 0.15s ease;
+  transition: background-color 0.15s ease;
 }
 
 .countries-row:last-of-type {
@@ -237,7 +225,6 @@
 .countries-row:hover {
   background: var(--color-surface-secondary);
 }
-
 
 /* =====================================================
    COUNTRY INFO
@@ -283,7 +270,6 @@
   letter-spacing: 0.04em;
 }
 
-
 /* =====================================================
    PHONE / CURRENCY
    ===================================================== */
@@ -309,7 +295,6 @@
 .country-currency span {
   color: var(--color-text-secondary);
 }
-
 
 /* =====================================================
    STATUS
@@ -346,7 +331,6 @@
   background: currentColor;
 }
 
-
 /* =====================================================
    ACTIONS
    ===================================================== */
@@ -380,7 +364,6 @@
   transform: scale(0.95);
 }
 
-
 /* =====================================================
    FOOTER
    ===================================================== */
@@ -395,7 +378,6 @@
 .countries-footer strong {
   color: var(--color-text);
 }
-
 
 /* =====================================================
    STATES
@@ -439,7 +421,6 @@
   line-height: 1.5;
 }
 
-
 /* =====================================================
    DIALOG OVERLAY
    ===================================================== */
@@ -456,7 +437,6 @@
   box-sizing: border-box;
 }
 
-
 /* =====================================================
    DIALOG
    ===================================================== */
@@ -470,8 +450,7 @@
   border: 1px solid var(--color-border);
   border-radius: 16px;
   background: var(--color-surface);
-  box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
 }
 
 .countries-dialog-header {
@@ -518,7 +497,6 @@
   background: var(--color-surface-secondary);
   color: var(--color-text);
 }
-
 
 /* =====================================================
    DIALOG BODY
@@ -581,13 +559,7 @@
 
 .countries-field input:focus {
   border-color: var(--color-primary);
-  box-shadow:
-    0 0 0 3px
-    color-mix(
-      in srgb,
-      var(--color-primary) 12%,
-      transparent
-    );
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 12%, transparent);
 }
 
 .countries-field input::placeholder {
@@ -618,7 +590,6 @@
   text-transform: uppercase;
 }
 
-
 /* =====================================================
    TOGGLE
    ===================================================== */
@@ -644,12 +615,10 @@
   height: 24px;
   border-radius: 999px;
   background: #d1d1d6;
-  transition:
-    background-color 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
-.countries-toggle.active
-  .countries-toggle-track {
+.countries-toggle.active .countries-toggle-track {
   background: #34c759;
 }
 
@@ -661,17 +630,13 @@
   height: 20px;
   border-radius: 50%;
   background: #fff;
-  box-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.25);
-  transition:
-    transform 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
 }
 
-.countries-toggle.active
-  .countries-toggle-thumb {
+.countries-toggle.active .countries-toggle-thumb {
   transform: translateX(18px);
 }
-
 
 /* =====================================================
    DIALOG FOOTER
@@ -755,7 +720,6 @@
   cursor: not-allowed;
 }
 
-
 /* =====================================================
    DELETE DIALOG
    ===================================================== */
@@ -766,8 +730,7 @@
   border: 1px solid var(--color-border);
   border-radius: 16px;
   background: var(--color-surface);
-  box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
   text-align: center;
 }
 
@@ -804,8 +767,7 @@
   color: #ef4444 !important;
 }
 
-.countries-delete-dialog
-  .countries-dialog-error {
+.countries-delete-dialog .countries-dialog-error {
   margin-top: 16px;
   text-align: left;
 }
@@ -827,33 +789,27 @@
   opacity: 0.9;
 }
 
-
 /* =====================================================
    DARK MODE
    ===================================================== */
 
-[data-theme="dark"]
-  .countries-dialog-overlay {
+[data-theme='dark'] .countries-dialog-overlay {
   background: rgba(0, 0, 0, 0.68);
 }
 
-[data-theme="dark"]
-  .countries-toggle-track {
+[data-theme='dark'] .countries-toggle-track {
   background: #48484a;
 }
 
-[data-theme="dark"]
-  .countries-status {
+[data-theme='dark'] .countries-status {
   background: transparent;
 }
-
 
 /* =====================================================
    RESPONSIVE
    ===================================================== */
 
 @media (max-width: 900px) {
-
   .countries-page {
     padding: 20px;
   }
@@ -893,12 +849,9 @@
     grid-column: 3;
     grid-row: 1 / span 2;
   }
-
 }
 
-
 @media (max-width: 600px) {
-
   .countries-page {
     padding: 16px;
   }
@@ -956,20 +909,16 @@
     width: 100%;
   }
 
-  .countries-dialog-footer-right
-    button {
+  .countries-dialog-footer-right button {
     flex: 1;
   }
 
   .countries-delete-dialog {
     width: calc(100% - 32px);
   }
-
 }
 
-
 @media (prefers-reduced-motion: reduce) {
-
   .countries-primary-button,
   .country-edit-button,
   .countries-search,
@@ -978,5 +927,4 @@
   .countries-toggle-thumb {
     transition: none;
   }
-
 }

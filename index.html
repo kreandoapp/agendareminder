@@ -7,6 +7,27 @@
     <meta name="theme-color" content="#168cff" />
     <meta name="description" content="Wilbuk — Gestión y automatización de tu negocio" />
     <title>Wilbuk</title>
+    <script>
+      // Aplica el tema guardado antes del primer pintado para evitar parpadeos.
+      ;(function () {
+        try {
+          var user = JSON.parse(localStorage.getItem('user') || 'null')
+          var theme = user && user.id ? localStorage.getItem('theme_' + user.id) : null
+
+          if (theme !== 'light' && theme !== 'dark') {
+            theme = localStorage.getItem('theme_preference')
+          }
+
+          if (theme !== 'light' && theme !== 'dark') {
+            theme = 'dark'
+          }
+
+          document.documentElement.setAttribute('data-theme', theme)
+        } catch (error) {
+          document.documentElement.setAttribute('data-theme', 'dark')
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

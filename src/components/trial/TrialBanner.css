@@ -1,0 +1,1301 @@
+/* =========================================
+   WILBUK — TRIAL BANNER
+   Diseño oscuro, rojo y turquesa
+========================================= */
+
+.trial-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  color: #edf4f7;
+}
+
+/* =========================================
+   BANNER PRINCIPAL
+========================================= */
+
+.trial-alert {
+  position: relative;
+  overflow: hidden;
+  padding: 32px 36px 30px;
+  border: 1px solid rgba(255, 92, 105, 0.42);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 56% -30%, rgba(116, 25, 39, 0.36), transparent 42%),
+    linear-gradient(115deg, #28171d 0%, #17151b 58%, #111b20 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.trial-alert::before {
+  position: absolute;
+  top: -140px;
+  left: 35%;
+  width: 360px;
+  height: 240px;
+  border-radius: 50%;
+  background: rgba(126, 27, 43, 0.15);
+  content: '';
+  pointer-events: none;
+}
+
+.trial-alert-content,
+.trial-alert-progress {
+  position: relative;
+  z-index: 1;
+}
+
+.trial-alert-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.trial-alert-copy {
+  min-width: 0;
+}
+
+.trial-alert-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 13px;
+  border: 1px solid rgba(255, 112, 122, 0.28);
+  border-radius: 999px;
+  color: #ff8189;
+  background: rgba(119, 36, 48, 0.2);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.trial-alert-badge-icon {
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 105, 119, 0.17);
+  font-size: 13px;
+}
+
+.trial-alert h2 {
+  margin: 14px 0 8px;
+  color: #f8fafc;
+  font-size: clamp(24px, 2.3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+}
+
+.trial-alert h2 span {
+  color: #ff7b84;
+}
+
+.trial-alert p {
+  margin: 0;
+  color: #d1d8df;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Porcentaje e icono del límite */
+
+.trial-alert-status {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.trial-alert-icon {
+  display: grid;
+  width: 104px;
+  height: 104px;
+  place-items: center;
+  border-radius: 22px;
+  color: #ff7e87;
+  background: rgba(156, 43, 57, 0.24);
+  font-size: 42px;
+  font-weight: 700;
+}
+
+.trial-alert-percent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 150px;
+}
+
+.trial-alert-percent strong {
+  color: #ff7d86;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.trial-alert-percent span {
+  color: #c4cdd5;
+  font-size: 13px;
+}
+
+/* Barra de progreso del banner */
+
+.trial-alert-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.trial-alert-track,
+.trial-usage-track {
+  overflow: hidden;
+  width: 100%;
+  border-radius: 999px;
+  background: #1e3436;
+}
+
+.trial-alert-track {
+  height: 9px;
+}
+
+.trial-alert-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ff717d, #ff7882);
+  transition: width 250ms ease;
+}
+
+.trial-alert-progress > span {
+  color: #cbd4dc;
+  font-size: 13px;
+}
+
+.trial-alert-progress > span strong {
+  color: #ff7d86;
+}
+
+/* =========================================
+   PANEL DE CONSUMO
+========================================= */
+
+.trial-usage-panel {
+  padding: 20px 24px 24px;
+  border: 1px solid #203239;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #0e1b21, #0b171c);
+}
+
+.trial-usage-heading,
+.trial-usage-heading-title {
+  display: flex;
+  align-items: center;
+}
+
+.trial-usage-heading {
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.trial-usage-heading-title {
+  min-width: 0;
+  gap: 14px;
+}
+
+.trial-usage-heading-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 14px;
+  color: #8fc9e6;
+  background: #152c35;
+  font-size: 25px;
+}
+
+.trial-usage-heading h3 {
+  margin: 0;
+  color: #f0f5f7;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.trial-usage-heading h3 span {
+  color: #9eafb9;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.trial-days-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  flex-shrink: 0;
+  border: 1px solid #20343c;
+  border-radius: 14px;
+  color: #b7c6cf;
+  background: #0e2027;
+  font-size: 13px;
+}
+
+/* Cuadrícula de consumo */
+
+.trial-usage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.trial-usage-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px 18px;
+  border: 1px solid #20343c;
+  border-radius: 17px;
+  background: rgba(10, 23, 29, 0.68);
+  transition:
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.trial-usage-card:hover {
+  border-color: #2b4b51;
+  background: rgba(15, 32, 38, 0.9);
+}
+
+.trial-usage-card-icon {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 17px;
+  color: #13dfb5;
+  background: #073a35;
+  font-size: 31px;
+  font-weight: 700;
+}
+
+.trial-usage-card-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.trial-usage-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #aebdc6;
+  font-size: 15px;
+}
+
+.trial-usage-values {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.trial-usage-values strong {
+  overflow-wrap: anywhere;
+  color: #f0f6f8;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.trial-usage-values > span {
+  flex-shrink: 0;
+  color: #9fb0bb;
+  font-size: 13px;
+}
+
+/* Barras de progreso individuales */
+
+.trial-usage-track {
+  height: 7px;
+  margin-top: 13px;
+}
+
+.trial-usage-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #08cfa8, #17dfb6);
+  transition: width 250ms ease;
+}
+
+/* Recursos que alcanzaron su límite */
+
+.trial-usage-card.is-limit-reached {
+  border-color: rgba(255, 112, 122, 0.25);
+  background: rgba(50, 25, 32, 0.25);
+}
+
+.trial-usage-card.is-limit-reached .trial-usage-card-icon {
+  color: #ff7b84;
+  background: #351d25;
+}
+
+.trial-usage-card.is-limit-reached .trial-usage-values strong {
+  color: #ff7b84;
+}
+
+.trial-usage-card.is-limit-reached .trial-usage-fill {
+  background: linear-gradient(90deg, #ff717d, #ff7b84);
+}
+
+/* Mensajes de consumo */
+
+.trial-usage-message {
+  margin: 12px 0 4px;
+  color: #9eafb9;
+  font-size: 14px;
+}
+
+.trial-usage-message.is-error {
+  color: #ff858c;
+}
+
+/* =========================================
+   BOTÓN PARA ELEGIR PLAN
+========================================= */
+
+.trial-choose-plan {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+  padding: 20px 28px;
+  border: 1px solid rgba(0, 224, 180, 0.65);
+  border-radius: 18px;
+  color: #f5fffc;
+  text-align: left;
+  background: linear-gradient(105deg, #009f83 0%, #00bd9a 58%, #00a88c 100%);
+  box-shadow: 0 12px 32px rgba(0, 190, 151, 0.1);
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    filter 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.trial-choose-plan:hover {
+  filter: brightness(1.07);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(0, 190, 151, 0.18);
+}
+
+.trial-choose-plan:active {
+  transform: translateY(0);
+}
+
+.trial-choose-plan:focus-visible {
+  outline: 3px solid #83ffe1;
+  outline-offset: 4px;
+}
+
+.trial-choose-plan-crown {
+  display: grid;
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 18px;
+  color: #24f3ca;
+  background: rgba(0, 74, 64, 0.32);
+  font-size: 46px;
+}
+
+.trial-choose-plan-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.trial-choose-plan-copy strong {
+  color: #f6fffd;
+  font-size: clamp(18px, 1.7vw, 27px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.trial-choose-plan-copy > span {
+  color: #c5f3e9;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.trial-choose-plan-arrow {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 20px;
+  color: #f5fffc;
+  background: rgba(0, 57, 51, 0.62);
+  font-size: 42px;
+  transition: transform 160ms ease;
+}
+
+.trial-choose-plan:hover .trial-choose-plan-arrow {
+  transform: translateX(3px);
+}
+
+/* =========================================
+   CARGA Y ERRORES
+========================================= */
+
+.trial-banner-state {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border: 1px solid #20343c;
+  border-radius: 16px;
+  color: #d8e2e7;
+  background: #0d1a20;
+}
+
+.trial-banner-spinner {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #25433e;
+  border-top-color: #10d5aa;
+  border-radius: 50%;
+  animation: trial-spin 700ms linear infinite;
+}
+
+@keyframes trial-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .trial-alert {
+    padding: 28px;
+  }
+
+  .trial-alert-icon {
+    width: 82px;
+    height: 82px;
+    font-size: 34px;
+  }
+
+  .trial-alert-percent strong {
+    font-size: 35px;
+  }
+
+  .trial-usage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trial-usage-card {
+    padding: 16px;
+  }
+}
+
+/* =========================================
+   MÓVIL
+========================================= */
+
+@media (max-width: 700px) {
+  .trial-dashboard {
+    gap: 18px;
+  }
+
+  .trial-alert {
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+
+  .trial-alert-content {
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .trial-alert h2 {
+    font-size: 25px;
+  }
+
+  .trial-alert p {
+    font-size: 14px;
+  }
+
+  .trial-alert-status {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .trial-alert-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    font-size: 22px;
+  }
+
+  .trial-alert-percent {
+    min-width: auto;
+    text-align: right;
+  }
+
+  .trial-alert-percent strong {
+    font-size: 26px;
+  }
+
+  .trial-alert-percent span {
+    max-width: 105px;
+    font-size: 11px;
+  }
+
+  .trial-alert-progress {
+    margin-top: 20px;
+  }
+
+  .trial-usage-panel {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .trial-usage-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .trial-usage-heading h3 {
+    font-size: 17px;
+  }
+
+  .trial-usage-heading h3 span {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+  }
+
+  .trial-days-chip {
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  .trial-usage-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .trial-usage-card {
+    gap: 13px;
+    padding: 14px;
+  }
+
+  .trial-usage-card-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    font-size: 25px;
+  }
+
+  .trial-usage-values strong {
+    font-size: 20px;
+  }
+
+  .trial-choose-plan {
+    gap: 12px;
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .trial-choose-plan-crown {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    font-size: 30px;
+  }
+
+  .trial-choose-plan-copy strong {
+    font-size: 16px;
+  }
+
+  .trial-choose-plan-copy > span {
+    font-size: 12px;
+  }
+
+  .trial-choose-plan-arrow {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    font-size: 27px;
+  }
+}
+
+/* Móviles pequeños */
+
+@media (max-width: 420px) {
+  .trial-alert-content {
+    flex-direction: column;
+  }
+
+  .trial-alert-status {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .trial-alert-percent {
+    text-align: left;
+  }
+
+  .trial-alert-percent span {
+    max-width: none;
+  }
+
+  .trial-choose-plan-crown {
+    display: none;
+  }
+}
+
+/* Accesibilidad: reducir animaciones */
+
+@media (prefers-reduced-motion: reduce) {
+  .trial-alert-fill,
+  .trial-usage-fill,
+  .trial-choose-plan,
+  .trial-choose-plan-arrow {
+    transition: none;
+  }
+
+  .trial-banner-spinner {
+    animation: none;
+  }
+}
+
+/* =========================================
+   WILBUK — DISEÑO COMPACTO
+========================================= */
+
+.trial-dashboard {
+  gap: 16px;
+}
+
+/* Banner rojo más pequeño */
+.trial-alert {
+  padding: 22px 26px;
+  border-radius: 16px;
+}
+
+.trial-alert-content {
+  gap: 20px;
+}
+
+.trial-alert-badge {
+  padding: 4px 10px;
+  font-size: 10px;
+  gap: 7px;
+}
+
+.trial-alert-badge-icon {
+  width: 16px;
+  height: 16px;
+  font-size: 11px;
+}
+
+.trial-alert h2 {
+  margin: 10px 0 6px;
+  font-size: clamp(22px, 1.8vw, 29px);
+}
+
+.trial-alert p {
+  font-size: 14px;
+}
+
+.trial-alert-status {
+  gap: 14px;
+}
+
+.trial-alert-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  font-size: 30px;
+}
+
+.trial-alert-percent {
+  min-width: 120px;
+}
+
+.trial-alert-percent strong {
+  font-size: 32px;
+}
+
+.trial-alert-percent span {
+  font-size: 11px;
+}
+
+.trial-alert-progress {
+  gap: 8px;
+  margin-top: 17px;
+}
+
+.trial-alert-track {
+  height: 7px;
+}
+
+.trial-alert-progress > span {
+  font-size: 12px;
+}
+
+/* Panel de consumo más compacto */
+.trial-usage-panel {
+  padding: 16px 18px 18px;
+  border-radius: 16px;
+}
+
+.trial-usage-heading {
+  margin-bottom: 14px;
+}
+
+.trial-usage-heading-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  font-size: 20px;
+}
+
+.trial-usage-heading h3 {
+  font-size: 16px;
+}
+
+.trial-usage-heading h3 span {
+  font-size: 12px;
+}
+
+.trial-days-chip {
+  padding: 7px 10px;
+  border-radius: 11px;
+  font-size: 11px;
+}
+
+.trial-usage-grid {
+  gap: 10px;
+}
+
+.trial-usage-card {
+  gap: 12px;
+  padding: 13px;
+  border-radius: 13px;
+}
+
+.trial-usage-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  font-size: 23px;
+}
+
+.trial-usage-label {
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.trial-usage-values strong {
+  font-size: 18px;
+}
+
+.trial-usage-values > span {
+  font-size: 11px;
+}
+
+.trial-usage-track {
+  height: 5px;
+  margin-top: 9px;
+}
+
+/* Botón inferior compacto */
+.trial-choose-plan {
+  gap: 16px;
+  padding: 14px 20px;
+  border-radius: 15px;
+}
+
+.trial-choose-plan-crown {
+  width: 56px;
+  height: 56px;
+  border-radius: 13px;
+  font-size: 34px;
+}
+
+.trial-choose-plan-copy {
+  gap: 4px;
+}
+
+.trial-choose-plan-copy strong {
+  font-size: clamp(16px, 1.4vw, 21px);
+}
+
+.trial-choose-plan-copy > span {
+  font-size: 13px;
+}
+
+.trial-choose-plan-arrow {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  font-size: 30px;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .trial-alert {
+    padding: 20px;
+  }
+
+  .trial-alert-icon {
+    width: 58px;
+    height: 58px;
+    font-size: 25px;
+  }
+
+  .trial-alert-percent {
+    min-width: 95px;
+  }
+
+  .trial-alert-percent strong {
+    font-size: 27px;
+  }
+}
+
+/* Móvil */
+@media (max-width: 700px) {
+  .trial-dashboard {
+    gap: 14px;
+  }
+
+  .trial-alert {
+    padding: 18px 16px;
+  }
+
+  .trial-alert h2 {
+    font-size: 22px;
+  }
+
+  .trial-alert p {
+    font-size: 13px;
+  }
+
+  .trial-alert-status {
+    gap: 8px;
+  }
+
+  .trial-alert-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 19px;
+  }
+
+  .trial-alert-percent strong {
+    font-size: 23px;
+  }
+
+  .trial-usage-panel {
+    padding: 13px;
+  }
+
+  .trial-usage-card {
+    padding: 11px;
+  }
+
+  .trial-usage-card-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+  }
+
+  .trial-usage-values strong {
+    font-size: 17px;
+  }
+
+  .trial-choose-plan {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .trial-choose-plan-crown {
+    width: 42px;
+    height: 42px;
+    font-size: 26px;
+  }
+
+  .trial-choose-plan-copy strong {
+    font-size: 15px;
+  }
+
+  .trial-choose-plan-copy > span {
+    font-size: 11px;
+  }
+
+  .trial-choose-plan-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 23px;
+  }
+}
+
+/* =========================================
+   WILBUK — COMPACTO V2
+========================================= */
+
+.trial-dashboard {
+  gap: 12px;
+}
+
+/* Banner de prueba */
+.trial-alert {
+  padding: 17px 21px;
+  border-radius: 13px;
+}
+
+.trial-alert-content {
+  gap: 14px;
+}
+
+.trial-alert-badge {
+  padding: 3px 8px;
+  font-size: 9px;
+}
+
+.trial-alert-badge-icon {
+  width: 14px;
+  height: 14px;
+  font-size: 9px;
+}
+
+.trial-alert h2 {
+  margin: 8px 0 5px;
+  font-size: clamp(20px, 1.5vw, 25px);
+}
+
+.trial-alert p {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.trial-alert-status {
+  gap: 11px;
+}
+
+.trial-alert-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  font-size: 22px;
+}
+
+.trial-alert-percent {
+  min-width: 95px;
+}
+
+.trial-alert-percent strong {
+  font-size: 26px;
+}
+
+.trial-alert-percent span {
+  font-size: 10px;
+}
+
+.trial-alert-progress {
+  gap: 6px;
+  margin-top: 13px;
+}
+
+.trial-alert-track {
+  height: 5px;
+}
+
+.trial-alert-progress > span {
+  font-size: 11px;
+}
+
+/* Panel de consumo */
+.trial-usage-panel {
+  padding: 13px 15px 15px;
+  border-radius: 13px;
+}
+
+.trial-usage-heading {
+  margin-bottom: 11px;
+}
+
+.trial-usage-heading-title {
+  gap: 10px;
+}
+
+.trial-usage-heading-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  font-size: 17px;
+}
+
+.trial-usage-heading h3 {
+  font-size: 14px;
+}
+
+.trial-usage-heading h3 span {
+  font-size: 11px;
+}
+
+.trial-days-chip {
+  padding: 6px 8px;
+  font-size: 10px;
+}
+
+.trial-usage-grid {
+  gap: 8px;
+}
+
+.trial-usage-card {
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+}
+
+.trial-usage-card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  font-size: 19px;
+}
+
+.trial-usage-label {
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+
+.trial-usage-values strong {
+  font-size: 16px;
+}
+
+.trial-usage-values > span {
+  font-size: 10px;
+}
+
+.trial-usage-track {
+  height: 4px;
+  margin-top: 7px;
+}
+
+/* Botón para elegir plan */
+.trial-choose-plan {
+  gap: 13px;
+  padding: 11px 16px;
+  border-radius: 12px;
+}
+
+.trial-choose-plan-crown {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  font-size: 26px;
+}
+
+.trial-choose-plan-copy {
+  gap: 3px;
+}
+
+.trial-choose-plan-copy strong {
+  font-size: clamp(14px, 1.2vw, 18px);
+}
+
+.trial-choose-plan-copy > span {
+  font-size: 11px;
+}
+
+.trial-choose-plan-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 25px;
+}
+
+/* Móvil */
+@media (max-width: 700px) {
+  .trial-dashboard {
+    gap: 11px;
+  }
+
+  .trial-alert {
+    padding: 15px;
+  }
+
+  .trial-alert h2 {
+    font-size: 19px;
+  }
+
+  .trial-alert p {
+    font-size: 11px;
+  }
+
+  .trial-alert-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+  }
+
+  .trial-alert-percent strong {
+    font-size: 21px;
+  }
+
+  .trial-usage-panel {
+    padding: 11px;
+  }
+
+  .trial-usage-grid {
+    gap: 7px;
+  }
+
+  .trial-usage-card {
+    padding: 9px;
+  }
+
+  .trial-usage-card-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+
+  .trial-usage-values strong {
+    font-size: 15px;
+  }
+
+  .trial-choose-plan {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .trial-choose-plan-crown {
+    width: 34px;
+    height: 34px;
+    font-size: 21px;
+  }
+
+  .trial-choose-plan-copy strong {
+    font-size: 13px;
+  }
+
+  .trial-choose-plan-copy > span {
+    font-size: 10px;
+  }
+
+  .trial-choose-plan-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+  }
+}
+
+/* =========================================
+   ESTADO NORMAL: PRUEBA GRATUITA ACTIVA
+========================================= */
+
+.trial-alert {
+  border-color: rgba(16, 185, 129, 0.42);
+
+  background:
+    radial-gradient(ellipse at 56% -30%, rgba(16, 185, 129, 0.16), transparent 42%),
+    linear-gradient(115deg, #102b28 0%, #121e20 58%, #111b20 100%);
+}
+
+.trial-alert::before {
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.trial-alert-badge {
+  color: #10dba0;
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.trial-alert-badge-icon {
+  background: rgba(16, 185, 129, 0.17);
+}
+
+.trial-alert h2 span {
+  color: #10dba0;
+}
+
+.trial-alert-icon {
+  color: #10dba0;
+  background: rgba(16, 185, 129, 0.16);
+}
+
+.trial-alert-percent strong {
+  color: #10dba0;
+}
+
+.trial-alert-fill {
+  background: linear-gradient(90deg, #08cfa8, #17dfb6);
+}
+
+.trial-alert-progress > span strong {
+  color: #10dba0;
+}
+
+/* =========================================
+   ESTADO DE ALERTA: LÍMITE ALCANZADO
+========================================= */
+
+.trial-alert.is-limit-reached {
+  border-color: rgba(255, 92, 105, 0.42);
+
+  background:
+    radial-gradient(ellipse at 56% -30%, rgba(116, 25, 39, 0.36), transparent 42%),
+    linear-gradient(115deg, #28171d 0%, #17151b 58%, #111b20 100%);
+}
+
+.trial-alert.is-limit-reached::before {
+  background: rgba(126, 27, 43, 0.15);
+}
+
+.trial-alert.is-limit-reached .trial-alert-badge {
+  color: #ff8189;
+  background: rgba(119, 36, 48, 0.2);
+  border-color: rgba(255, 112, 122, 0.28);
+}
+
+.trial-alert.is-limit-reached .trial-alert-badge-icon {
+  background: rgba(255, 105, 119, 0.17);
+}
+
+.trial-alert.is-limit-reached h2 span {
+  color: #ff7b84;
+}
+
+.trial-alert.is-limit-reached .trial-alert-icon {
+  color: #ff7e87;
+  background: rgba(156, 43, 57, 0.24);
+}
+
+.trial-alert.is-limit-reached .trial-alert-percent strong {
+  color: #ff7d86;
+}
+
+.trial-alert.is-limit-reached .trial-alert-fill {
+  background: linear-gradient(90deg, #ff717d, #ff7882);
+}
+
+.trial-alert.is-limit-reached .trial-alert-progress > span strong {
+  color: #ff7d86;
+}

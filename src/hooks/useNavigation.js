@@ -31,12 +31,7 @@ export default function useNavigation({
       setCurrentPage(page)
       setError('')
     },
-    [
-      onboardingCompleted,
-      resetOnboarding,
-      setCurrentPage,
-      setError,
-    ]
+    [onboardingCompleted, resetOnboarding, setCurrentPage, setError]
   )
 
   return navigate

@@ -1,14 +1,9 @@
 import React from 'react'
 import './NoCustomersDialog.css'
 
-import { useLanguage } from '../../../context/LanguageContext'
+import { useLanguage } from '../../../../context/LanguageContext'
 
-export default function NoCustomersDialog({
-  open,
-  onClose,
-  onGoToCustomers,
-}) {
-
+export default function NoCustomersDialog({ open, onClose, onGoToCustomers }) {
   const { t } = useLanguage()
 
   if (!open) {
@@ -23,14 +18,7 @@ export default function NoCustomersDialog({
       aria-labelledby="no-customers-title"
       onClick={onClose}
     >
-
-      <div
-        className="no-customers-dialog"
-        onClick={event =>
-          event.stopPropagation()
-        }
-      >
-
+      <div className="no-customers-dialog" onClick={(event) => event.stopPropagation()}>
         <button
           type="button"
           className="no-customers-close"
@@ -40,57 +28,30 @@ export default function NoCustomersDialog({
           ×
         </button>
 
-
         <div className="no-customers-content">
-
-          <h2
-            id="no-customers-title"
-            className="no-customers-title"
-          >
+          <h2 id="no-customers-title" className="no-customers-title">
             {t('clients.empty.title')}
           </h2>
 
-
-          <p className="no-customers-description">
-            {t('clients.empty.description')}
-          </p>
-
+          <p className="no-customers-description">{t('clients.empty.description')}</p>
 
           <div className="no-customers-info">
-
             <div className="no-customers-info-item">
+              <strong>{t('clients.empty.addCustomersTitle')}</strong>
 
-              <strong>
-                {t('clients.empty.addCustomersTitle')}
-              </strong>
-
-              <span>
-                {t('clients.empty.addCustomersDescription')}
-              </span>
-
+              <span>{t('clients.empty.addCustomersDescription')}</span>
             </div>
-
 
             <div className="no-customers-divider" />
 
-
             <div className="no-customers-info-item">
+              <strong>{t('clients.empty.createAppointmentsTitle')}</strong>
 
-              <strong>
-                {t('clients.empty.createAppointmentsTitle')}
-              </strong>
-
-              <span>
-                {t('clients.empty.createAppointmentsDescription')}
-              </span>
-
+              <span>{t('clients.empty.createAppointmentsDescription')}</span>
             </div>
-
           </div>
 
-
           <div className="no-customers-actions">
-
             <button
               type="button"
               className="no-customers-primary"
@@ -99,21 +60,12 @@ export default function NoCustomersDialog({
               {t('sidebar.clients')}
             </button>
 
-
-            <button
-              type="button"
-              className="no-customers-secondary"
-              onClick={onClose}
-            >
+            <button type="button" className="no-customers-secondary" onClick={onClose}>
               {t('common.cancel')}
             </button>
-
           </div>
-
         </div>
-
       </div>
-
     </div>
   )
 }

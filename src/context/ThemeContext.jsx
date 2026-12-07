@@ -3,6 +3,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useState,
 } from 'react'
 
@@ -20,10 +21,7 @@ function getCurrentUser() {
 
     return JSON.parse(storedUser)
   } catch (error) {
-    console.error(
-      '❌ Error leyendo usuario para el tema:',
-      error
-    )
+    console.error('❌ Error leyendo usuario para el tema:', error)
 
     return null
   }
@@ -51,57 +49,43 @@ function isValidTheme(value) {
  * 3. Claro por defecto
  */
 function getUserTheme() {
-    const user = getCurrentUser()
+  const user = getCurrentUser()
 
-    if (user?.id) {
-        const userStorageKey = getThemeStorageKey(user)
-        const savedUserTheme = localStorage.getItem(userStorageKey)
+  if (user?.id) {
+    const userStorageKey = getThemeStorageKey(user)
+    const savedUserTheme = localStorage.getItem(userStorageKey)
 
-        if (isValidTheme(savedUserTheme)) {
-            return savedUserTheme
-        }
+    if (isValidTheme(savedUserTheme)) {
+      return savedUserTheme
     }
+  }
 
-    const preLoginTheme = localStorage.getItem(PRE_LOGIN_THEME_KEY)
+  const preLoginTheme = localStorage.getItem(PRE_LOGIN_THEME_KEY)
 
-    if (isValidTheme(preLoginTheme)) {
-        return preLoginTheme
-    }
+  if (isValidTheme(preLoginTheme)) {
+    return preLoginTheme
+  }
 
-    return 'dark'
+  return 'dark'
 }
 
 export function ThemeProvider({ children }) {
-
-  const [theme, setThemeState] =
-    useState(getUserTheme)
+  const [theme, setThemeState] = useState(getUserTheme)
 
   /**
    * Aplica el tema al documento.
    */
-  const applyTheme = useCallback(
-    (newTheme) => {
-
-      document.documentElement.setAttribute(
-        'data-theme',
-        newTheme
-      )
-
-    },
-    []
-  )
+  const applyTheme = useCallback((newTheme) => {
+    document.documentElement.setAttribute('data-theme', newTheme)
+  }, [])
 
   /**
-   * Aplica el tema cada vez que cambia.
+   * Aplica el tema antes del primer pintado para evitar
+   * el flash de tema claro/oscuro.
    */
-  useEffect(() => {
-
+  useLayoutEffect(() => {
     applyTheme(theme)
-
-  }, [
-    theme,
-    applyTheme,
-  ])
+  }, [theme, applyTheme])
 
   /**
    * Cambia y guarda el tema.
@@ -112,39 +96,23 @@ export function ThemeProvider({ children }) {
    * Si no hay usuario:
    *    theme_preference
    */
-  const setTheme = useCallback(
-    (newTheme) => {
+  const setTheme = useCallback((newTheme) => {
+    if (!isValidTheme(newTheme)) {
+      return
+    }
 
-      if (!isValidTheme(newTheme)) {
-        return
-      }
+    const user = getCurrentUser()
 
-      const user = getCurrentUser()
+    if (user?.id) {
+      const storageKey = getThemeStorageKey(user)
 
-      if (user?.id) {
+      localStorage.setItem(storageKey, newTheme)
+    } else {
+      localStorage.setItem(PRE_LOGIN_THEME_KEY, newTheme)
+    }
 
-        const storageKey =
-          getThemeStorageKey(user)
-
-        localStorage.setItem(
-          storageKey,
-          newTheme
-        )
-
-      } else {
-
-        localStorage.setItem(
-          PRE_LOGIN_THEME_KEY,
-          newTheme
-        )
-
-      }
-
-      setThemeState(newTheme)
-
-    },
-    []
-  )
+    setThemeState(newTheme)
+  }, [])
 
   /**
    * Sincroniza el tema cuando cambia
@@ -155,62 +123,42 @@ export function ThemeProvider({ children }) {
    * pestaña que modificó localStorage.
    */
   const syncTheme = useCallback(() => {
-
-    const newTheme =
-      getUserTheme()
+    const newTheme = getUserTheme()
 
     setThemeState(newTheme)
-
   }, [])
 
   /**
    * Cambio de sesión en la misma pestaña.
+   *
+   * Se registra en un layout effect para que el listener ya esté
+   * activo antes de los efectos de arranque de App (restoreSession).
    */
-  useEffect(() => {
-
+  useLayoutEffect(() => {
     const handleAuthSessionChanged = () => {
       syncTheme()
     }
 
-    window.addEventListener(
-      'auth-session-changed',
-      handleAuthSessionChanged
-    )
+    window.addEventListener('auth-session-changed', handleAuthSessionChanged)
 
     return () => {
-
-      window.removeEventListener(
-        'auth-session-changed',
-        handleAuthSessionChanged
-      )
-
+      window.removeEventListener('auth-session-changed', handleAuthSessionChanged)
     }
-
   }, [syncTheme])
 
   /**
    * Cambio desde otra pestaña.
    */
   useEffect(() => {
-
     const handleStorageChange = () => {
       syncTheme()
     }
 
-    window.addEventListener(
-      'storage',
-      handleStorageChange
-    )
+    window.addEventListener('storage', handleStorageChange)
 
     return () => {
-
-      window.removeEventListener(
-        'storage',
-        handleStorageChange
-      )
-
+      window.removeEventListener('storage', handleStorageChange)
     }
-
   }, [syncTheme])
 
   return (
@@ -227,16 +175,10 @@ export function ThemeProvider({ children }) {
 }
 
 export function useTheme() {
-
-  const context =
-    useContext(ThemeContext)
+  const context = useContext(ThemeContext)
 
   if (!context) {
-
-    throw new Error(
-      'useTheme debe utilizarse dentro de ThemeProvider'
-    )
-
+    throw new Error('useTheme debe utilizarse dentro de ThemeProvider')
   }
 
   return context

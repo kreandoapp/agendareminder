@@ -1,863 +1,877 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react'
 
-import './Home.css';
+import './Home.css'
+import './Home-plan-cta.css'
 
-import CancelSubscriptionModal from '../cancel/CancelSubscriptionModal';
-import ChangePlanModal from '../change/ChangePlanModal';
+import SubscriptionCard from '../../components/subscription/SubscriptionCard'
 
-const API_URL = 'https://kreandoapp.com/api/index.php';
+import CancelSubscriptionModal from '../../components/cancel/CancelSubscriptionModal'
 
-const PLAN_PRICES = {
-    1: 15,
-    2: 25,
-    3: 40,
-};
+import ChangePlanModal from '../../components/change/ChangePlanModal'
 
+import TrialBanner from '../../components/trial/TrialBanner'
+
+import { API_URL } from '../../config/api'
 export default function Home({ user }) {
-    const [subscription, setSubscription] = useState(null);
+  const [subscription, setSubscription] = useState(null)
 
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true)
 
-    // Cancelación
-    const [showCancelModal, setShowCancelModal] = useState(false);
-    const [cancelLoading, setCancelLoading] = useState(false);
-    const [cancelError, setCancelError] = useState('');
+  const [error, setError] = useState('')
 
-    // Cambio de plan
-    const [showChangePlanModal, setShowChangePlanModal] = useState(false);
-    const [changePlanLoading, setChangePlanLoading] = useState(false);
-    const [changePlanError, setChangePlanError] = useState('');
+  const [usage, setUsage] = useState(null)
 
-    // Notificación del dashboard
-    const [notification, setNotification] = useState(null);
+  const [usageLoading, setUsageLoading] = useState(false)
 
-    const notificationTimeoutRef = useRef(null);
+  const [usageError, setUsageError] = useState('')
 
-    const token = () => localStorage.getItem('access_token');
+  const [usagePeriodLabel, setUsagePeriodLabel] = useState('')
 
-    // =====================================================
-    // NOTIFICACIONES
-    // =====================================================
+  const [showCancelModal, setShowCancelModal] = useState(false)
 
-    const showNotification = useCallback((type, title, message) => {
-        if (notificationTimeoutRef.current) {
-            clearTimeout(notificationTimeoutRef.current);
+  const [cancelLoading, setCancelLoading] = useState(false)
+
+  const [cancelError, setCancelError] = useState('')
+
+  const [showChangePlanModal, setShowChangePlanModal] = useState(false)
+
+  const [changePlanLoading, setChangePlanLoading] = useState(false)
+
+  const [changePlanError, setChangePlanError] = useState('')
+
+  const [notification, setNotification] = useState(null)
+
+  const notificationTimeoutRef = useRef(null)
+
+  const token = () => localStorage.getItem('access_token')
+
+  const showNotification = useCallback((type, title, message) => {
+    if (notificationTimeoutRef.current) {
+      clearTimeout(notificationTimeoutRef.current)
+    }
+
+    setNotification({ type, title, message })
+
+    if (type !== 'loading') {
+      notificationTimeoutRef.current = setTimeout(() => {
+        setNotification(null)
+      }, 5000)
+    }
+  }, [])
+
+  const dismissNotification = () => {
+    if (notificationTimeoutRef.current) {
+      clearTimeout(notificationTimeoutRef.current)
+    }
+
+    setNotification(null)
+  }
+
+  useEffect(() => {
+    return () => {
+      if (notificationTimeoutRef.current) {
+        clearTimeout(notificationTimeoutRef.current)
+      }
+    }
+  }, [])
+
+  // =====================================================
+
+  // CARGAR SUSCRIPCIÓN REAL
+
+  // =====================================================
+
+  const loadSubscription = useCallback(async () => {
+    const accessToken = token()
+
+    if (!accessToken) {
+      throw new Error('Tu sesión ha expirado. Inicia sesión nuevamente.')
+    }
+
+    const response = await fetch(
+      `${API_URL}?action=subscription`,
+
+      {
+        method: 'GET',
+
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+
+          Accept: 'application/json',
+        },
+
+        cache: 'no-store',
+      }
+    )
+
+    const data = await response.json()
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || 'No se pudo consultar la suscripción.')
+    }
+
+    const updatedSubscription = data.subscription ?? null
+
+    setSubscription(updatedSubscription)
+
+    return updatedSubscription
+  }, [])
+
+  // =====================================================
+
+  // CARGAR CONSUMO REAL DE LA SUSCRIPCIÓN DE PAGO
+
+  // =====================================================
+
+  const loadSubscriptionUsage = useCallback(async (currentSubscription) => {
+    const accessToken = token()
+
+    if (!accessToken) {
+      setUsage(null)
+
+      setUsageError('Tu sesión ha expirado. Inicia sesión nuevamente.')
+
+      setUsagePeriodLabel('')
+
+      return null
+    }
+
+    const status = String(currentSubscription?.status || '').toLowerCase()
+
+    // Este endpoint es exclusivamente para consumo de pago.
+
+    // El consumo del trial debe consultarse por separado.
+
+    if (!['active', 'canceled'].includes(status)) {
+      setUsage(null)
+
+      setUsagePeriodLabel('')
+
+      if (status === 'trialing') {
+        setUsageError('El consumo de tu prueba gratuita se consulta por separado.')
+      } else {
+        setUsageError(
+          'El consumo de pago no está disponible para el estado actual de tu suscripción.'
+        )
+      }
+
+      setUsageLoading(false)
+
+      return null
+    }
+
+    setUsageLoading(true)
+
+    setUsageError('')
+
+    try {
+      const response = await fetch(
+        `${API_URL}?action=subscription-usage`,
+
+        {
+          method: 'GET',
+
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+
+            Accept: 'application/json',
+          },
+
+          cache: 'no-store',
+        }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok || !data.success) {
+        if (data.code === 'USAGE_NOT_INITIALIZED') {
+          setUsage(null)
+
+          setUsageError('Todavía no existe un registro de consumo para esta suscripción.')
+
+          setUsagePeriodLabel('')
+
+          return null
         }
 
-        setNotification({
-            type,
-            title,
-            message,
-        });
+        throw new Error(data.message || 'No se pudo consultar el consumo real del plan.')
+      }
 
-        if (type !== 'loading') {
-            notificationTimeoutRef.current = setTimeout(() => {
-                setNotification(null);
-            }, 5000);
-        }
-    }, []);
+      const resources = data.usage?.resources
 
-    const dismissNotification = () => {
-        if (notificationTimeoutRef.current) {
-            clearTimeout(notificationTimeoutRef.current);
-        }
+      if (!resources || typeof resources !== 'object') {
+        throw new Error('La API no devolvió los recursos de consumo.')
+      }
 
-        setNotification(null);
-    };
+      // Conservamos exactamente la estructura del backend:
 
-    useEffect(() => {
-        return () => {
-            if (notificationTimeoutRef.current) {
-                clearTimeout(notificationTimeoutRef.current);
-            }
-        };
-    }, []);
+      // resources.appointments.used
 
-    // =====================================================
-    // CARGAR SUSCRIPCIÓN
-    // =====================================================
+      // resources.appointments.limit
 
-    const loadSubscription = useCallback(async () => {
-        const accessToken = token();
+      //
 
-        if (!accessToken) {
-            throw new Error(
-                'Tu sesión ha expirado. Inicia sesión nuevamente.'
-            );
-        }
+      // No generamos cifras ni límites ficticios.
 
-        const response = await fetch(
-            `${API_URL}?action=subscription`,
-            {
-                method: 'GET',
-                headers: {
-                    Authorization: `Bearer ${accessToken}`,
-                    Accept: 'application/json',
-                },
-                cache: 'no-store',
-            }
-        );
+      // SubscriptionCard espera claves planas, no objetos anidados.
 
-        const data = await response.json();
+      // Todos los valores proceden exclusivamente de la API.
 
-        if (!response.ok || !data.success) {
-            throw new Error(
-                data.message ||
-                'No se pudo consultar la suscripción.'
-            );
-        }
+      const normalizedUsage = {
+        appointments_used: resources.appointments?.used ?? null,
 
-        const updatedSubscription = data.subscription ?? null;
+        max_appointments: resources.appointments?.limit ?? null,
 
-        setSubscription(updatedSubscription);
+        customers_used: resources.customers?.used ?? null,
 
-        return updatedSubscription;
-    }, []);
+        max_customers: resources.customers?.limit ?? null,
 
-    useEffect(() => {
-        let mounted = true;
+        employees_used: resources.employees?.used ?? null,
 
-        const initialLoad = async () => {
-            try {
-                const accessToken = token();
+        max_employees: resources.employees?.limit ?? null,
 
-                if (!accessToken) {
-                    throw new Error(
-                        'Tu sesión ha expirado. Inicia sesión nuevamente.'
-                    );
-                }
+        services_used: resources.services?.used ?? null,
 
-                const response = await fetch(
-                    `${API_URL}?action=subscription`,
-                    {
-                        method: 'GET',
-                        headers: {
-                            Authorization: `Bearer ${accessToken}`,
-                            Accept: 'application/json',
-                        },
-                        cache: 'no-store',
-                    }
-                );
+        max_services: resources.services?.limit ?? null,
 
-                const data = await response.json();
+        whatsapp_used: resources.whatsapp?.used ?? null,
 
-                if (!response.ok || !data.success) {
-                    throw new Error(
-                        data.message ||
-                        'No se pudo cargar la suscripción.'
-                    );
-                }
+        max_whatsapp_messages: resources.whatsapp?.limit ?? null,
 
-                if (mounted) {
-                    setSubscription(data.subscription ?? null);
-                    setError('');
-                }
-            } catch (err) {
-                console.error(
-                    'Error al cargar la suscripción:',
-                    err
-                );
+        custom_templates_used: resources.custom_templates?.used ?? null,
 
-                if (mounted) {
-                    setError(
-                        err.message ||
-                        'Error al conectar con Wilbuk.'
-                    );
-                }
-            } finally {
-                if (mounted) {
-                    setLoading(false);
-                }
-            }
-        };
+        max_custom_templates: resources.custom_templates?.limit ?? null,
+      }
 
-        initialLoad();
+      setUsage(normalizedUsage)
 
-        return () => {
-            mounted = false;
-        };
-    }, []);
+      const formatDate = (value) => {
+        if (!value) return null
 
-    // =====================================================
-    // FORMATO DE FECHAS
-    // =====================================================
+        const normalizedValue = String(value).replace(' ', 'T')
 
-    const formatDate = (date) => {
-        if (!date) {
-            return 'No disponible';
-        }
+        const date = new Date(normalizedValue)
 
-        const parsedDate = new Date(date);
-
-        if (Number.isNaN(parsedDate.getTime())) {
-            return 'No disponible';
+        if (Number.isNaN(date.getTime())) {
+          return null
         }
 
         return new Intl.DateTimeFormat('es-ES', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-        }).format(parsedDate);
-    };
+          day: 'numeric',
 
-    // =====================================================
-    // DATOS DE LA SUSCRIPCIÓN
-    // =====================================================
+          month: 'short',
 
-    const planName =
-        subscription?.plan_name ||
-        subscription?.name ||
-        subscription?.plan ||
-        'Plan contratado';
+          year: 'numeric',
+        }).format(date)
+      }
 
-    const planId = Number(subscription?.plan_id);
+      const periodStart = formatDate(data.usage?.period_start)
 
-    const price =
-        subscription?.price ??
-        subscription?.amount ??
-        subscription?.price_monthly ??
-        PLAN_PRICES[planId];
+      const periodEnd = formatDate(data.usage?.period_end)
 
-    const status = subscription?.status || 'unknown';
+      if (periodStart && periodEnd) {
+        setUsagePeriodLabel(`Período: ${periodStart} – ${periodEnd}`)
+      } else if (periodEnd) {
+        setUsagePeriodLabel(`Período hasta ${periodEnd}`)
+      } else {
+        setUsagePeriodLabel('Consumo del período actual')
+      }
 
-    const statusLabels = {
-        active: 'Activa',
-        trialing: 'En período de prueba',
-        past_due: 'Pago pendiente',
-        unpaid: 'Pago pendiente',
-        canceled: 'Cancelada',
-        incomplete: 'Pendiente de activación',
-        incomplete_expired: 'Expirada',
-        paused: 'Pausada',
-    };
+      return normalizedUsage
+    } catch (err) {
+      setUsage(null)
 
-    const periodEnd =
-        subscription?.current_period_end ||
-        subscription?.period_end ||
-        subscription?.current_period_end_date;
+      setUsagePeriodLabel('')
 
-    const displayName =
-        user?.name ||
-        user?.full_name ||
-        user?.first_name ||
-        'bienvenido';
+      setUsageError(err.message || 'No se pudo consultar el consumo real del plan.')
 
-    const canManageSubscription = [
-        'active',
-        'trialing',
-    ].includes(status);
-
-    const cancellationScheduled =
-        subscription?.cancel_at_period_end === true ||
-        subscription?.cancel_at_period_end === 1 ||
-        subscription?.cancel_at_period_end === '1';
-
-    // =====================================================
-    // ABRIR DIÁLOGOS
-    // =====================================================
-
-    const handleChangePlan = () => {
-        setChangePlanError('');
-        setShowChangePlanModal(true);
-    };
-
-    const handleCloseChangePlanModal = () => {
-        if (changePlanLoading) {
-            return;
-        }
-
-        setShowChangePlanModal(false);
-        setChangePlanError('');
-    };
-
-    const handleCancelSubscription = () => {
-        setCancelError('');
-        setShowCancelModal(true);
-    };
-
-    const handleCloseCancelModal = () => {
-        if (cancelLoading) {
-            return;
-        }
-
-        setShowCancelModal(false);
-        setCancelError('');
-    };
-
-    // =====================================================
-    // CAMBIAR PLAN
-    // =====================================================
-
-    const handleSelectPlan = async (selectedPlan) => {
-        if (!selectedPlan || changePlanLoading) {
-            return;
-        }
-
-        const accessToken = token();
-
-        if (!accessToken) {
-            setChangePlanError(
-                'Tu sesión ha expirado. Inicia sesión nuevamente.'
-            );
-            return;
-        }
-
-        const currentPlanId = String(
-            subscription?.plan_id ?? ''
-        );
-
-        const selectedPlanId = String(
-            selectedPlan.id ?? ''
-        );
-
-        const currentPlanName = String(
-            subscription?.plan_name ||
-            subscription?.name ||
-            subscription?.plan ||
-            ''
-        ).toLowerCase();
-
-        if (
-            currentPlanId === selectedPlanId ||
-            currentPlanName === String(selectedPlan.name).toLowerCase()
-        ) {
-            setChangePlanError(
-                'Ya tienes contratado este plan. Selecciona otro para continuar.'
-            );
-            return;
-        }
-
-        setChangePlanLoading(true);
-        setChangePlanError('');
-
-        showNotification(
-            'loading',
-            'Actualizando tu suscripción',
-            'Estamos procesando el cambio y actualizando tu plan.'
-        );
-
-        try {
-           const planSlug = String(
-    selectedPlan.slug || selectedPlan.name || ''
-).trim().toLowerCase();
-
-const response = await fetch(
-    `${API_URL}?action=stripe-change-plan`,
-    {
-        method: 'POST',
-        headers: {
-            Authorization: `Bearer ${accessToken}`,
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-        },
-        body: JSON.stringify({
-            plan: planSlug,
-        }),
+      return null
+    } finally {
+      setUsageLoading(false)
     }
-);
+  }, [])
 
-            const data = await response.json();
+  // =====================================================
 
-            if (!response.ok || !data.success) {
-                throw new Error(
-                    data.message ||
-                    data.detail ||
-                    'No se pudo cambiar el plan.'
-                );
-            }
+  // CARGA INICIAL
 
-            /*
-             * La petición de cambio ha sido aceptada.
-             * Consultamos la API para comprobar el plan que
-             * realmente tiene guardado la suscripción.
-             *
-             * No cambiamos el estado visual a ciegas.
-             */
+  // =====================================================
 
-            let updatedSubscription = null;
+  const refreshSubscriptionData = useCallback(async () => {
+    const currentSubscription = await loadSubscription()
 
-            const expectedPlanId = String(selectedPlan.id);
-            const expectedPlanName = String(
-                selectedPlan.name
-            ).toLowerCase();
+    if (currentSubscription) {
+      await loadSubscriptionUsage(currentSubscription)
+    } else {
+      setUsage(null)
 
-            for (let attempt = 0; attempt < 10; attempt++) {
+      setUsageError('')
+
+      setUsagePeriodLabel('')
+
+      setUsageLoading(false)
+    }
+
+    return currentSubscription
+  }, [loadSubscription, loadSubscriptionUsage])
+
+  useEffect(() => {
+    let mounted = true
+
+    const initialLoad = async () => {
+      try {
+        const currentSubscription = await loadSubscription()
+
+        if (!mounted) return
+
+        setError('')
+
+        if (currentSubscription) {
+          await loadSubscriptionUsage(currentSubscription)
+        } else {
+          setUsage(null)
+
+          setUsageError('')
+
+          setUsagePeriodLabel('')
+        }
+      } catch (err) {
+        if (mounted) {
+          setError(err.message || 'Error al conectar con Wilbuk.')
+        }
+      } finally {
+        if (mounted) {
+          setLoading(false)
+        }
+      }
+    }
+
+    initialLoad()
+
+    return () => {
+      mounted = false
+    }
+  }, [loadSubscription, loadSubscriptionUsage])
+
+  // =====================================================
+
+  // ABRIR MODALES
+
+  // =====================================================
+
+  const handleChangePlan = () => {
+    setChangePlanError('')
+
+    setShowChangePlanModal(true)
+  }
+
+  const handleCancelSubscription = () => {
+    setCancelError('')
+
+    setShowCancelModal(true)
+  }
+
+  // =====================================================
+
+  // CAMBIAR PLAN
+
+  // =====================================================
+
+  const handleSelectPlan = async (selectedPlan) => {
+    if (!selectedPlan || changePlanLoading) return
+
+    const accessToken = token()
+
+    if (!accessToken) {
+      setChangePlanError('Tu sesión ha expirado. Inicia sesión nuevamente.')
+
+      return
+    }
+
+    const planSlug = String(selectedPlan.slug || selectedPlan.name || '')
+      .trim()
+
+      .toLowerCase()
+
+    if (!['basic', 'pro', 'business'].includes(planSlug)) {
+      setChangePlanError('El plan seleccionado no es válido.')
+
+      return
+    }
+
+    setChangePlanLoading(true)
+
+    setChangePlanError('')
+
+    try {
+      const hasStripeSubscription = Boolean(subscription?.stripe_subscription_id)
+
+      // Si todavía no hay una suscripción de Stripe,
+
+      // iniciar el Checkout.
+
+      if (!hasStripeSubscription) {
+        showNotification(
+          'loading',
+
+          'Preparando tu suscripción',
+
+          'Te estamos redirigiendo al pago seguro de Stripe.'
+        )
+
+        const response = await fetch(
+          `${API_URL}?action=stripe-checkout`,
+
+          {
+            method: 'POST',
+
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+
+              'Content-Type': 'application/json',
+
+              Accept: 'application/json',
+            },
+
+            body: JSON.stringify({ plan: planSlug }),
+          }
+        )
+
+        const data = await response.json()
+
+        if (!response.ok || !data.success || !data.checkout_url) {
+          throw new Error(
+            data.message || data.detail || 'No se pudo iniciar el proceso de pago.'
+          )
+        }
+
+        window.location.assign(data.checkout_url)
+
+        return
+      }
+
+      const currentPlanId = String(subscription?.plan_id ?? '')
+
+      const selectedPlanId = String(selectedPlan.id ?? '')
+
+      const currentPlanName = String(
+        subscription?.plan_name || subscription?.name || subscription?.plan || ''
+      )
+        .trim()
+
+        .toLowerCase()
+
+      if (
+        (currentPlanId && selectedPlanId && currentPlanId === selectedPlanId) ||
+        currentPlanName === planSlug
+      ) {
+        throw new Error('Ya tienes contratado este plan. Selecciona otro.')
+      }
+
+      showNotification(
+        'loading',
+
+        'Actualizando tu suscripción',
+
+        'Estamos procesando el cambio de plan.'
+      )
+
+      const response = await fetch(
+        `${API_URL}?action=stripe-change-plan`,
+
+        {
+          method: 'POST',
+
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+
+            'Content-Type': 'application/json',
+
+            Accept: 'application/json',
+          },
+
+          body: JSON.stringify({ plan: planSlug }),
+        }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || data.detail || 'No se pudo cambiar el plan.')
+      }
+
+      // Mostrar un pequeño estado de carga mientras confirmamos el cambio.
+      showNotification(
+        'loading',
+        'Actualizando tu plan',
+        'Estamos verificando que el nuevo plan y sus límites estén actualizados.'
+      )
+
+      const normalizePlan = (value) =>
+        String(value ?? '')
+          .trim()
+          .toLowerCase()
+          .replace(/^plan\s+/, '')
+          .replace(/[\s_-]+/g, '')
+
+      let updatedSubscription = null
+      let planUpdated = false
+
+      // El webhook puede tardar unos segundos en actualizar la base de datos.
+      // Consultamos la API varias veces y no mostramos éxito antes de confirmarlo.
+      for (let attempt = 0; attempt < 6; attempt += 1) {
+        updatedSubscription = await loadSubscription()
+
+        const serverPlan = normalizePlan(
+          updatedSubscription?.plan_slug ||
+            updatedSubscription?.slug ||
+            updatedSubscription?.plan_name ||
+            updatedSubscription?.name ||
+            updatedSubscription?.plan
+        )
+
+        if (serverPlan === normalizePlan(planSlug)) {
+          planUpdated = true
+          break
+        }
+
+        if (attempt < 5) {
+          await new Promise((resolve) => setTimeout(resolve, 1500))
+        }
+      }
+
+      if (!planUpdated) {
+        throw new Error(
+          'Stripe recibió la solicitud, pero la API todavía no confirma el nuevo plan. Esperá unos segundos y vuelve a actualizar los datos.'
+        )
+      }
+
+      // Una vez confirmado el plan, volvemos a cargar sus límites y consumo.
+      await loadSubscriptionUsage(updatedSubscription)
+
+      setShowChangePlanModal(false)
+      setChangePlanError('')
+      dismissNotification()
+
+      showNotification(
+        'success',
+        'Plan actualizado',
+        `Tu plan cambió correctamente a ${selectedPlan.name || planSlug}. Ya estamos mostrando los datos devueltos por el servidor.`
+      )
+    } catch (err) {
+      setChangePlanError(err.message || 'Ha ocurrido un error al procesar el plan.')
+
+      dismissNotification()
+
+      showNotification(
+        'error',
+
+        'No se pudo completar la operación',
+
+        err.message || 'Comprueba tu suscripción e inténtalo nuevamente.'
+      )
+    } finally {
+      setChangePlanLoading(false)
+    }
+  }
+
+  // =====================================================
+
+  // CANCELAR SUSCRIPCIÓN
+
+  // =====================================================
+
+  const handleConfirmCancelSubscription = async () => {
+    const accessToken = token()
+
+    if (!accessToken) {
+      setCancelError('Tu sesión ha expirado. Vuelve a iniciar sesión.')
+
+      return
+    }
+
+    try {
+      setCancelLoading(true)
+
+      setCancelError('')
+
+      const response = await fetch(
+        `${API_URL}?action=stripe-cancel`,
+
+        {
+          method: 'POST',
+
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+
+            Accept: 'application/json',
+
+            'Content-Type': 'application/json',
+          },
+        }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'No se pudo cancelar la suscripción.')
+      }
+
+      // Stripe programa la cancelación al final del período.
+
+      // Volvemos a consultar la información real del backend.
+
+      await refreshSubscriptionData()
+
+      setShowCancelModal(false)
+
+      showNotification(
+        'success',
+
+        'Cancelación programada',
+
+        'Tu suscripción seguirá activa hasta que finalice el período contratado.'
+      )
+    } catch (err) {
+      setCancelError(err.message || 'Ha ocurrido un error al cancelar la suscripción.')
+    } finally {
+      setCancelLoading(false)
+    }
+  }
+
+  // =====================================================
+
+  // DATOS DE PRESENTACIÓN
+
+  // =====================================================
+
+  const displayName = user?.name || user?.full_name || user?.first_name || 'bienvenido'
+
+  const periodEnd =
+    subscription?.current_period_end ||
+    subscription?.period_end ||
+    subscription?.current_period_end_date
+
+  // =====================================================
+
+  // RENDER
+
+  // =====================================================
+
+  return (
+    <div className="home-page">
+      <header className="home-header home-header-with-action">
+        <div className="home-header-content">
+          <span className="home-eyebrow">INICIO</span>
+
+          <h1>Hola, {displayName} 👋</h1>
+
+          <p>Aquí tienes un resumen de tu negocio.</p>
+        </div>
+
+        <button
+          type="button"
+
+          className="home-choose-plan-button"
+
+          onClick={handleChangePlan}
+
+          disabled={loading}
+        >
+          <span aria-hidden="true">♛</span>
+          Elegir un plan
+        </button>
+      </header>
+
+      {loading ? (
+        <section className="subscription-card">
+          <div className="subscription-message">
+            <div className="home-loader" />
+
+            <p>Cargando información de tu suscripción...</p>
+          </div>
+        </section>
+      ) : error ? (
+        <section className="subscription-card">
+          <div className="subscription-message subscription-error">
+            <strong>No se pudo cargar la suscripción</strong>
+
+            <p>{error}</p>
+
+            <button
+              type="button"
+
+              className="subscription-retry-button"
+
+              onClick={async () => {
                 try {
-                    const refreshResponse = await fetch(
-                        `${API_URL}?action=subscription`,
-                        {
-                            method: 'GET',
-                            headers: {
-                                Authorization: `Bearer ${accessToken}`,
-                                Accept: 'application/json',
-                            },
-                            cache: 'no-store',
-                        }
-                    );
+                  setLoading(true)
 
-                    const refreshData =
-                        await refreshResponse.json();
+                  setError('')
 
-                    if (
-                        refreshResponse.ok &&
-                        refreshData.success &&
-                        refreshData.subscription
-                    ) {
-                        const candidate =
-                            refreshData.subscription;
-
-                        const actualPlanId = String(
-                            candidate.plan_id ?? ''
-                        );
-
-                        const actualPlanName = String(
-                            candidate.plan_name ||
-                            candidate.name ||
-                            candidate.plan ||
-                            ''
-                        ).toLowerCase();
-
-                        if (
-                            actualPlanId === expectedPlanId ||
-                            actualPlanName === expectedPlanName
-                        ) {
-                            updatedSubscription = candidate;
-                            break;
-                        }
-                    }
-                } catch (refreshError) {
-                    console.warn(
-                        'Todavía no se pudo actualizar la suscripción:',
-                        refreshError
-                    );
+                  await refreshSubscriptionData()
+                } catch (err) {
+                  setError(err.message || 'No se pudo cargar la suscripción.')
+                } finally {
+                  setLoading(false)
                 }
+              }}
+            >
+              Reintentar
+            </button>
+          </div>
+        </section>
+      ) : !subscription ? (
+        <>
+          <TrialBanner onChoosePlan={handleChangePlan} />
 
-                if (attempt < 9) {
-                    await new Promise((resolve) => {
-                        setTimeout(resolve, 1000);
-                    });
-                }
-            }
+          <section className="home-plan-promo">
+            <div className="home-plan-promo-content">
+              <span className="home-plan-promo-icon" aria-hidden="true">
+                ♛
+              </span>
 
-            if (!updatedSubscription) {
-                /*
-                 * Stripe puede haber aceptado el cambio aunque
-                 * la API todavía no refleje el nuevo plan.
-                 * No afirmamos que el dashboard esté actualizado.
-                 */
-                throw new Error(
-                    'El cambio fue aceptado, pero todavía no podemos confirmar el nuevo plan. Espera unos segundos y vuelve a intentarlo.'
-                );
-            }
-
-            // Actualizar el dashboard con los datos reales de la API.
-            setSubscription(updatedSubscription);
-            setError('');
-
-            setShowChangePlanModal(false);
-            setChangePlanError('');
-
-            dismissNotification();
-
-            showNotification(
-                'success',
-                '¡Plan actualizado!',
-                `Tu suscripción ahora es ${updatedSubscription.plan_name || selectedPlan.name}.`
-            );
-        } catch (err) {
-            console.error(
-                'Error al cambiar el plan:',
-                err
-            );
-
-            setChangePlanError(
-                err.message ||
-                'Ha ocurrido un error al cambiar el plan.'
-            );
-
-            dismissNotification();
-
-            showNotification(
-                'error',
-                'No se pudo completar el cambio',
-                err.message ||
-                'Comprueba tu suscripción e inténtalo nuevamente.'
-            );
-        } finally {
-            setChangePlanLoading(false);
-        }
-    };
-
-    // =====================================================
-    // CANCELAR SUSCRIPCIÓN
-    // =====================================================
-
-    const handleConfirmCancelSubscription = async () => {
-        const accessToken = token();
-
-        if (!accessToken) {
-            setCancelError(
-                'Tu sesión ha expirado. Vuelve a iniciar sesión.'
-            );
-            return;
-        }
-
-        try {
-            setCancelLoading(true);
-            setCancelError('');
-
-            const response = await fetch(
-                `${API_URL}?action=stripe-cancel`,
-                {
-                    method: 'POST',
-                    headers: {
-                        Authorization: `Bearer ${accessToken}`,
-                        Accept: 'application/json',
-                        'Content-Type': 'application/json',
-                    },
-                }
-            );
-
-            const data = await response.json();
-
-            if (!response.ok || !data.success) {
-                throw new Error(
-                    data.message ||
-                    'No se pudo cancelar la suscripción.'
-                );
-            }
-
-            /*
-             * Después de programar la cancelación, volvemos
-             * a consultar la suscripción desde el backend.
-             */
-
-            const updatedSubscription = await loadSubscription();
-
-            if (!updatedSubscription) {
-                throw new Error(
-                    'La cancelación se solicitó, pero no pudimos actualizar la información de la suscripción.'
-                );
-            }
-
-            setShowCancelModal(false);
-            setCancelError('');
-            setError('');
-
-            showNotification(
-                'success',
-                'Cancelación programada',
-                'Tu suscripción seguirá activa hasta que finalice el período contratado.'
-            );
-        } catch (err) {
-            console.error(
-                'Error al cancelar la suscripción:',
-                err
-            );
-
-            setCancelError(
-                err.message ||
-                'Ha ocurrido un error al cancelar la suscripción.'
-            );
-        } finally {
-            setCancelLoading(false);
-        }
-    };
-
-    // =====================================================
-    // RENDER
-    // =====================================================
-
-    return (
-        <div className="home-page">
-
-            <header className="home-header">
-                <span className="home-eyebrow">
-                    INICIO
-                </span>
-
-                <h1>
-                    Hola, {displayName} 👋
-                </h1>
+              <div>
+                <h2>¿Necesitas más para tu negocio?</h2>
 
                 <p>
-                    Aquí tienes un resumen de tu negocio.
+                  Elige un plan y continúa gestionando tus citas, clientes y servicios con
+                  Wilbuk.
                 </p>
-            </header>
+              </div>
+            </div>
 
-            <section className="subscription-card">
+            <button
+              type="button"
 
-                {loading ? (
-                    <div className="subscription-message">
-                        <div className="home-loader" />
+              className="home-plan-promo-button"
 
-                        <p>
-                            Cargando información de tu suscripción...
-                        </p>
-                    </div>
-                ) : error ? (
-                    <div className="subscription-message subscription-error">
-                        <strong>
-                            No se pudo cargar la suscripción
-                        </strong>
+              onClick={handleChangePlan}
+            >
+              Ver planes
+              <span aria-hidden="true">→</span>
+            </button>
+          </section>
+        </>
+      ) : (
+        <>
+          <SubscriptionCard
+            subscription={subscription}
 
-                        <p>{error}</p>
+            onChangePlan={handleChangePlan}
 
-                        <button
-                            type="button"
-                            className="subscription-retry-button"
-                            onClick={async () => {
-                                try {
-                                    setLoading(true);
-                                    setError('');
-                                    await loadSubscription();
-                                } catch (err) {
-                                    setError(
-                                        err.message ||
-                                        'No se pudo cargar la suscripción.'
-                                    );
-                                } finally {
-                                    setLoading(false);
-                                }
-                            }}
-                        >
-                            Reintentar
-                        </button>
-                    </div>
-                ) : !subscription ? (
-                    <div className="subscription-message">
-                        <strong>
-                            No encontramos una suscripción
-                        </strong>
+            onCancelSubscription={handleCancelSubscription}
 
-                        <p>
-                            Consulta tu cuenta para conocer el estado de tu plan.
-                        </p>
-                    </div>
-                ) : (
-                    <>
-                        <div className="subscription-top">
+            usage={usage}
 
-                            <div className="subscription-main">
-                                <div className="subscription-icon">
-                                    <span>♛</span>
-                                </div>
+            usagePeriodLabel={usagePeriodLabel}
 
-                                <div className="subscription-information">
-                                    <span className="subscription-eyebrow">
-                                        TU SUSCRIPCIÓN
-                                    </span>
+            usageLoading={usageLoading}
 
-                                    <h2>
-                                        {planName}
-                                    </h2>
+            usageError={usageError}
+          />
 
-                                    <p>
-                                        Información actual de la suscripción de tu negocio.
-                                    </p>
-                                </div>
-                            </div>
+          <div className="subscription-refresh">
+            <button
+              type="button"
 
-                            <div className="subscription-details">
+              className="subscription-retry-button"
 
-                                <span
-                                    className={`subscription-status status-${cancellationScheduled ? 'scheduled' : status}`}
-                                >
-                                    <span className="status-dot" />
+              disabled={usageLoading}
 
-                                    {cancellationScheduled
-                                        ? 'Cancelación programada'
-                                        : statusLabels[status] || status}
-                                </span>
+              onClick={async () => {
+                try {
+                  await refreshSubscriptionData()
+                } catch (err) {
+                  setUsageError(err.message || 'No se pudieron actualizar los datos.')
+                }
+              }}
+            >
+              {usageLoading
+                ? 'Actualizando consumo...'
+                : 'Actualizar datos de suscripción'}
+            </button>
+          </div>
+        </>
+      )}
 
-                                <strong className="subscription-price">
-                                    {price != null
-                                        ? `${Number(price).toLocaleString('es-ES')} €/mes`
-                                        : 'Precio no disponible'}
-                                </strong>
+      <ChangePlanModal
+        isOpen={showChangePlanModal}
 
-                                <div className="renewal-information">
-                                    <span className="renewal-label">
-                                        <span className="renewal-icon">
-                                            ▦
-                                        </span>
+        onClose={() => {
+          if (!changePlanLoading) {
+            setShowChangePlanModal(false)
 
-                                        {cancellationScheduled
-                                            ? 'Fin de tu suscripción'
-                                            : 'Próxima renovación'}
-                                    </span>
+            setChangePlanError('')
+          }
+        }}
 
-                                    <span className="renewal-date">
-                                        {formatDate(periodEnd)}
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
+        currentPlan={subscription}
 
-                        <div className="subscription-features">
-                            <div className="subscription-feature">
-                                <span className="feature-icon">▦</span>
-                                <span>Gestión de tu negocio</span>
-                            </div>
+        onSelectPlan={handleSelectPlan}
 
-                            <div className="subscription-feature">
-                                <span className="feature-icon">◉</span>
-                                <span>Recordatorios automáticos</span>
-                            </div>
+        loading={changePlanLoading}
 
-                            <div className="subscription-feature">
-                                <span className="feature-icon">☆</span>
-                                <span>Reseñas de Google</span>
-                            </div>
+        error={changePlanError}
+      />
 
-                            <div className="subscription-feature">
-                                <span className="feature-icon">✉</span>
-                                <span>Soporte por email</span>
-                            </div>
-                        </div>
+      <CancelSubscriptionModal
+        isOpen={showCancelModal}
 
-                        {cancellationScheduled && (
-                            <div className="subscription-cancellation-notice">
-                                <span className="cancellation-notice-icon">
-                                    ✓
-                                </span>
+        onClose={() => {
+          if (!cancelLoading) {
+            setShowCancelModal(false)
 
-                                <div>
-                                    <strong>
-                                        Cancelación programada
-                                    </strong>
+            setCancelError('')
+          }
+        }}
 
-                                    <p>
-                                        Tu suscripción seguirá activa hasta el{' '}
-                                        <strong>{formatDate(periodEnd)}</strong>.
-                                        Hasta entonces, podrás seguir utilizando Wilbuk.
-                                    </p>
-                                </div>
-                            </div>
-                        )}
+        onConfirm={handleConfirmCancelSubscription}
 
-                        {canManageSubscription && !cancellationScheduled && (
-                            <div className="subscription-actions">
+        periodEnd={periodEnd}
 
-                                <button
-                                    type="button"
-                                    className="subscription-action change-plan-button"
-                                    onClick={handleChangePlan}
-                                    disabled={changePlanLoading}
-                                >
-                                    <span className="action-icon">
-                                        <span>↗</span>
-                                    </span>
+        loading={cancelLoading}
 
-                                    <span className="action-content">
-                                        <strong>
-                                            Cambiar de plan
-                                        </strong>
+        error={cancelError}
+      />
 
-                                        <span>
-                                            Mejora o cambia tu suscripción
-                                        </span>
-                                    </span>
+      {notification && (
+        <div
+          className={`home-toast home-toast-${notification.type}`}
 
-                                    <span className="action-arrow">
-                                        ›
-                                    </span>
-                                </button>
+          role={notification.type === 'error' ? 'alert' : 'status'}
 
-                                <button
-                                    type="button"
-                                    className="subscription-action cancel-plan-button"
-                                    onClick={handleCancelSubscription}
-                                    disabled={cancelLoading}
-                                >
-                                    <span className="action-icon">
-                                        <span>×</span>
-                                    </span>
+          aria-live="polite"
+        >
+          {notification.type === 'loading' ? (
+            <span className="home-toast-spinner" />
+          ) : (
+            <span className="home-toast-icon">
+              {notification.type === 'success' ? '✓' : '!'}
+            </span>
+          )}
 
-                                    <span className="action-content">
-                                        <strong>
-                                            Cancelar suscripción
-                                        </strong>
+          <div className="home-toast-content">
+            <strong>{notification.title}</strong>
 
-                                        <span>
-                                            Mantén el acceso hasta el final del período
-                                        </span>
-                                    </span>
+            <p>{notification.message}</p>
+          </div>
 
-                                    <span className="action-arrow">
-                                        ›
-                                    </span>
-                                </button>
+          {notification.type !== 'loading' && (
+            <button
+              type="button"
 
-                            </div>
-                        )}
-                    </>
-                )}
-            </section>
+              className="home-toast-close"
 
-            {/* Diálogo para cambiar de plan */}
+              onClick={dismissNotification}
 
-            <ChangePlanModal
-                isOpen={showChangePlanModal}
-                onClose={handleCloseChangePlanModal}
-                currentPlan={subscription}
-                onSelectPlan={handleSelectPlan}
-                loading={changePlanLoading}
-                error={changePlanError}
-            />
-
-            {/* Diálogo de confirmación de cancelación */}
-
-            <CancelSubscriptionModal
-                isOpen={showCancelModal}
-                onClose={handleCloseCancelModal}
-                onConfirm={handleConfirmCancelSubscription}
-                periodEnd={periodEnd}
-                loading={cancelLoading}
-                error={cancelError}
-            />
-
-            {/* Notificación de Wilbuk, sin alert() */}
-
-            {notification && (
-                <div
-                    className={`home-toast home-toast-${notification.type}`}
-                    role={notification.type === 'error' ? 'alert' : 'status'}
-                    aria-live="polite"
-                >
-                    {notification.type === 'loading' ? (
-                        <span className="home-toast-spinner" />
-                    ) : (
-                        <span className="home-toast-icon">
-                            {notification.type === 'success'
-                                ? '✓'
-                                : '!'}
-                        </span>
-                    )}
-
-                    <div className="home-toast-content">
-                        <strong>
-                            {notification.title}
-                        </strong>
-
-                        <p>
-                            {notification.message}
-                        </p>
-                    </div>
-
-                    {notification.type !== 'loading' && (
-                        <button
-                            type="button"
-                            className="home-toast-close"
-                            onClick={dismissNotification}
-                            aria-label="Cerrar notificación"
-                        >
-                            ×
-                        </button>
-                    )}
-                </div>
-            )}
+              aria-label="Cerrar notificación"
+            >
+              ×
+            </button>
+          )}
         </div>
-    );
+      )}
+    </div>
+  )
 }

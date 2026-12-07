@@ -20,7 +20,6 @@
   margin: 0 auto;
 }
 
-
 /* ============================================================
    BRAND
 ============================================================ */
@@ -46,7 +45,7 @@
 
   border-radius: 10px;
 
-  background: var(--color-primary-soft, rgba(34, 197, 94, 0.10));
+  background: var(--color-primary-soft, rgba(34, 197, 94, 0.1));
   color: var(--color-primary, #22c55e);
 }
 
@@ -65,7 +64,6 @@
   font-weight: 500;
   color: var(--color-text-secondary, #66727a);
 }
-
 
 /* ============================================================
    PROGRESS
@@ -113,7 +111,6 @@
   background: var(--color-primary, #22c55e);
 }
 
-
 /* ============================================================
    CARD
 ============================================================ */
@@ -131,10 +128,8 @@
 
   background: var(--color-surface, #ffffff);
 
-  box-shadow:
-    0 18px 45px rgba(15, 23, 42, 0.07);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.07);
 }
-
 
 /* ============================================================
    CARD ICON
@@ -152,7 +147,7 @@
 
   border-radius: 15px;
 
-  background: var(--color-primary-soft, rgba(34, 197, 94, 0.10));
+  background: var(--color-primary-soft, rgba(34, 197, 94, 0.1));
   color: var(--color-primary, #22c55e);
 }
 
@@ -160,7 +155,6 @@
   width: 24px;
   height: 24px;
 }
-
 
 /* ============================================================
    TITLE
@@ -189,7 +183,6 @@
   line-height: 1.65;
 }
 
-
 /* ============================================================
    LABEL
 ============================================================ */
@@ -205,7 +198,6 @@
   line-height: 1.4;
   font-weight: 700;
 }
-
 
 /* ============================================================
    TEXT INPUT
@@ -250,15 +242,13 @@
 
   background: var(--color-surface, #ffffff);
 
-  box-shadow:
-    0 0 0 3px var(--color-primary-soft, rgba(34, 197, 94, 0.10));
+  box-shadow: 0 0 0 3px var(--color-primary-soft, rgba(34, 197, 94, 0.1));
 }
 
 .step1-card > input:disabled {
   opacity: 0.65;
   cursor: not-allowed;
 }
-
 
 /* ============================================================
    CUSTOM SELECT
@@ -305,24 +295,20 @@
 }
 
 .step1-custom-select-trigger:hover:not(:disabled),
-.step1-custom-select.is-open
-  .step1-custom-select-trigger {
+.step1-custom-select.is-open .step1-custom-select-trigger {
   border-color: var(--color-primary, #22c55e);
 }
 
-.step1-custom-select.is-open
-  .step1-custom-select-trigger {
+.step1-custom-select.is-open .step1-custom-select-trigger {
   background: var(--color-surface, #ffffff);
 
-  box-shadow:
-    0 0 0 3px var(--color-primary-soft, rgba(34, 197, 94, 0.10));
+  box-shadow: 0 0 0 3px var(--color-primary-soft, rgba(34, 197, 94, 0.1));
 }
 
 .step1-custom-select-trigger:focus-visible {
   border-color: var(--color-primary, #22c55e);
 
-  box-shadow:
-    0 0 0 3px var(--color-primary-soft, rgba(34, 197, 94, 0.10));
+  box-shadow: 0 0 0 3px var(--color-primary-soft, rgba(34, 197, 94, 0.1));
 }
 
 .step1-custom-select-trigger:disabled {
@@ -372,7 +358,6 @@
   color: var(--color-text-muted, #929da4);
 }
 
-
 /* ============================================================
    CHEVRON
 ============================================================ */
@@ -391,11 +376,9 @@
   transform: rotate(180deg);
 }
 
-.step1-custom-select.is-open
-  .step1-chevron {
+.step1-custom-select.is-open .step1-chevron {
   color: var(--color-primary, #22c55e);
 }
-
 
 /* ============================================================
    CUSTOM SELECT MENU
@@ -417,8 +400,7 @@
 
   background: var(--color-surface, #ffffff);
 
-  box-shadow:
-    0 18px 40px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
 }
 
 .step1-custom-select-search {
@@ -484,16 +466,12 @@
 
   cursor: pointer;
 
-  transition:
-    background 0.15s ease;
+  transition: background 0.15s ease;
 }
 
 .step1-custom-select-option:hover,
 .step1-custom-select-option.selected {
-  background: var(
-    --color-primary-soft,
-    rgba(34, 197, 94, 0.10)
-  );
+  background: var(--color-primary-soft, rgba(34, 197, 94, 0.1));
 }
 
 .step1-option-flag {
@@ -544,7 +522,6 @@
   font-size: 13px;
 }
 
-
 /* ============================================================
    COUNTRY SUGGESTION
 ============================================================ */
@@ -575,18 +552,13 @@
 
   background: var(--color-primary, #22c55e);
 
-  box-shadow:
-    0 0 0 3px var(
-      --color-primary-soft,
-      rgba(34, 197, 94, 0.10)
-    );
+  box-shadow: 0 0 0 3px var(--color-primary-soft, rgba(34, 197, 94, 0.1));
 }
 
 .step1-suggestion strong {
   color: var(--color-text, #172026);
   font-weight: 700;
 }
-
 
 /* ============================================================
    COUNTRY INFO
@@ -639,7 +611,6 @@
   font-size: 12px;
 }
 
-
 /* ============================================================
    LANGUAGE PICKER — TOP RIGHT
 ============================================================ */
@@ -680,14 +651,10 @@
 }
 
 .step1-language-picker-trigger:hover,
-.step1-language-picker.is-open
-  .step1-language-picker-trigger {
+.step1-language-picker.is-open .step1-language-picker-trigger {
   border-color: var(--color-primary, #22c55e);
 
-  background: var(
-    --color-primary-soft,
-    rgba(34, 197, 94, 0.10)
-  );
+  background: var(--color-primary-soft, rgba(34, 197, 94, 0.1));
 }
 
 .step1-language-picker-trigger:focus-visible {
@@ -708,12 +675,10 @@
   line-height: 1;
 }
 
-.step1-language-picker-trigger
-  .step1-chevron {
+.step1-language-picker-trigger .step1-chevron {
   width: 12px;
   height: 12px;
 }
-
 
 /* ============================================================
    LANGUAGE PICKER MENU
@@ -734,8 +699,7 @@
 
   background: var(--color-surface, #ffffff);
 
-  box-shadow:
-    0 18px 40px rgba(15, 23, 42, 0.16);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
 }
 
 .step1-language-picker-option {
@@ -762,16 +726,12 @@
 
   cursor: pointer;
 
-  transition:
-    background 0.15s ease;
+  transition: background 0.15s ease;
 }
 
 .step1-language-picker-option:hover,
 .step1-language-picker-option.selected {
-  background: var(
-    --color-primary-soft,
-    rgba(34, 197, 94, 0.10)
-  );
+  background: var(--color-primary-soft, rgba(34, 197, 94, 0.1));
 }
 
 .step1-language-picker-option-flag {
@@ -798,7 +758,6 @@
   color: var(--color-primary, #22c55e);
 }
 
-
 /* ============================================================
    ERROR
 ============================================================ */
@@ -810,28 +769,17 @@
   margin-top: 16px;
   padding: 11px 13px;
 
-  border: 1px solid
-    color-mix(
-      in srgb,
-      var(--color-danger, #ef4444) 25%,
-      transparent
-    );
+  border: 1px solid color-mix(in srgb, var(--color-danger, #ef4444) 25%, transparent);
 
   border-radius: 10px;
 
-  background:
-    color-mix(
-      in srgb,
-      var(--color-danger, #ef4444) 8%,
-      transparent
-    );
+  background: color-mix(in srgb, var(--color-danger, #ef4444) 8%, transparent);
 
   color: var(--color-danger, #ef4444);
 
   font-size: 13px;
   line-height: 1.45;
 }
-
 
 /* ============================================================
    SUCCESS
@@ -846,21 +794,11 @@
   margin-top: 16px;
   padding: 11px 13px;
 
-  border: 1px solid
-    color-mix(
-      in srgb,
-      var(--color-success, #22c55e) 25%,
-      transparent
-    );
+  border: 1px solid color-mix(in srgb, var(--color-success, #22c55e) 25%, transparent);
 
   border-radius: 10px;
 
-  background:
-    color-mix(
-      in srgb,
-      var(--color-success, #22c55e) 8%,
-      transparent
-    );
+  background: color-mix(in srgb, var(--color-success, #22c55e) 8%, transparent);
 
   color: var(--color-success, #22c55e);
 
@@ -871,7 +809,6 @@
 .step1-success svg {
   flex: 0 0 auto;
 }
-
 
 /* ============================================================
    ACTIONS
@@ -908,8 +845,7 @@
 
   cursor: pointer;
 
-  box-shadow:
-    0 7px 18px rgba(34, 197, 94, 0.20);
+  box-shadow: 0 7px 18px rgba(34, 197, 94, 0.2);
 
   transition:
     background 0.18s ease,
@@ -923,8 +859,7 @@
 
   transform: translateY(-1px);
 
-  box-shadow:
-    0 9px 22px rgba(34, 197, 94, 0.25);
+  box-shadow: 0 9px 22px rgba(34, 197, 94, 0.25);
 }
 
 .step1-continue:active:not(:disabled) {
@@ -941,7 +876,6 @@
   cursor: not-allowed;
   box-shadow: none;
 }
-
 
 /* ============================================================
    SPINNER
@@ -965,7 +899,6 @@
   }
 }
 
-
 /* ============================================================
    SCROLLBARS
 ============================================================ */
@@ -983,7 +916,6 @@
 
   background: var(--color-border, #e1e6e9);
 }
-
 
 /* ============================================================
    TABLET
@@ -1006,7 +938,6 @@
     font-size: 27px;
   }
 }
-
 
 /* ============================================================
    MOBILE
@@ -1100,7 +1031,6 @@
   }
 }
 
-
 /* ============================================================
    SMALL MOBILE
 ============================================================ */
@@ -1132,26 +1062,22 @@
   }
 }
 
-
 /* ============================================================
    DARK MODE — EXTRA SHADOW CONTROL
 ============================================================ */
 
-[data-theme="dark"] .step1-card {
-  box-shadow:
-    0 18px 45px rgba(0, 0, 0, 0.28);
+[data-theme='dark'] .step1-card {
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
 }
 
-[data-theme="dark"] .step1-custom-select-menu,
-[data-theme="dark"] .step1-language-picker-menu {
-  box-shadow:
-    0 18px 40px rgba(0, 0, 0, 0.42);
+[data-theme='dark'] .step1-custom-select-menu,
+[data-theme='dark'] .step1-language-picker-menu {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
 }
 
-[data-theme="dark"] .step1-country-flag {
+[data-theme='dark'] .step1-country-flag {
   background: var(--color-surface-secondary, #11161c);
 }
-
 
 /* ============================================================
    REDUCED MOTION
@@ -1184,17 +1110,13 @@
 
   margin: -4px 0 24px;
 
-  color: var(
-    --color-text-secondary,
-    #66727a
-  );
+  color: var(--color-text-secondary, #66727a);
 
   font-size: 12px;
   line-height: 1.45;
 }
 
-.step1-language-detected
-.step1-suggestion-dot {
+.step1-language-detected .step1-suggestion-dot {
   width: 7px;
   height: 7px;
 
@@ -1204,15 +1126,7 @@
 
   border-radius: 50%;
 
-  background: var(
-    --color-primary,
-    #22c55e
-  );
+  background: var(--color-primary, #22c55e);
 
-  box-shadow:
-    0 0 0 3px
-    var(
-      --color-primary-soft,
-      rgba(34, 197, 94, 0.10)
-    );
+  box-shadow: 0 0 0 3px var(--color-primary-soft, rgba(34, 197, 94, 0.1));
 }

@@ -25,7 +25,12 @@
   border: 1px solid #21433c;
   border-radius: 20px;
   box-shadow: 0 25px 80px rgba(0, 0, 0, 0.55);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
 }
 
 .plan-dialog__close {
@@ -106,7 +111,10 @@
   background: #111e22;
   border: 1px solid #2a464b;
   border-radius: 14px;
-  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    background 0.2s;
 }
 
 .plan-card:hover {
@@ -115,11 +123,7 @@
 }
 
 .plan-card--featured {
-  background: linear-gradient(
-    180deg,
-    rgba(0, 224, 164, 0.13) 0%,
-    #111e22 55%
-  );
+  background: linear-gradient(180deg, rgba(0, 224, 164, 0.13) 0%, #111e22 55%);
   border: 2px solid #00d6a0;
 }
 
@@ -210,7 +214,9 @@
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
 }
 
 .plan-card__button:hover:not(:disabled) {

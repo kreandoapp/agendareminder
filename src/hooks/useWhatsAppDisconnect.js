@@ -7,46 +7,27 @@ export default function useWhatsAppDisconnect({
   resetOnboarding,
   setCurrentPage,
 } = {}) {
+  const disconnectWhatsApp = useCallback(async () => {
+    if (!whatsappConnected) {
+      return
+    }
 
-  const disconnectWhatsApp =
-    useCallback(
-      async () => {
+    setError('')
 
-        if (!whatsappConnected) {
-          return
-        }
+    const disconnected = await disconnect()
 
-        setError('')
+    if (!disconnected) {
+      return
+    }
 
-        const disconnected =
-          await disconnect()
+    resetOnboarding(5)
 
-        if (!disconnected) {
-          return
-        }
+    setCurrentPage('onboarding')
 
-        resetOnboarding(5)
+    console.log('🔴 WhatsApp desconectado correctamente')
 
-        setCurrentPage(
-          'onboarding'
-        )
-
-        console.log(
-          '🔴 WhatsApp desconectado correctamente'
-        )
-
-        console.log(
-          '🚀 Enviando automáticamente al Paso 5 del onboarding'
-        )
-      },
-      [
-        whatsappConnected,
-        disconnect,
-        setError,
-        resetOnboarding,
-        setCurrentPage,
-      ]
-    )
+    console.log('🚀 Enviando automáticamente al Paso 5 del onboarding')
+  }, [whatsappConnected, disconnect, setError, resetOnboarding, setCurrentPage])
 
   return {
     disconnectWhatsApp,

@@ -4,14 +4,7 @@ import './ForgotPassword.css'
 
 import { useLanguage } from '../../context/LanguageContext'
 
-export default function ForgotPassword({
-  onBack,
-  onSubmit,
-  loading,
-  error,
-}) {
-  
-
+export default function ForgotPassword({ onBack, onSubmit, loading, error }) {
   const [email, setEmail] = useState('')
 
   const { t } = useLanguage()
@@ -21,7 +14,6 @@ export default function ForgotPassword({
   // =====================================================
 
   const handleSubmit = (e) => {
-
     e.preventDefault()
 
     if (!email.trim()) {
@@ -31,15 +23,11 @@ export default function ForgotPassword({
     if (onSubmit) {
       onSubmit(email.trim())
     }
-
   }
 
   return (
-
     <div className="forgot-password-page">
-
       <div className="forgot-password-card">
-
         {/* ============================================
             VOLVER
         ============================================ */}
@@ -50,29 +38,17 @@ export default function ForgotPassword({
           disabled={loading}
           className="forgot-password-back"
         >
-          ← {t(
-            'auth.forgotPassword.back',
-            'Volver'
-          )}
+          ← {t('auth.forgotPassword.back', 'Volver')}
         </button>
-
 
         {/* ============================================
             CABECERA
         ============================================ */}
 
         <div className="forgot-password-header">
+          <div className="forgot-password-icon">✉️</div>
 
-          <div className="forgot-password-icon">
-            ✉️
-          </div>
-
-          <h1>
-            {t(
-              'auth.forgotPassword.title',
-              'Recuperar contraseña'
-            )}
-          </h1>
+          <h1>{t('auth.forgotPassword.title', 'Recuperar contraseña')}</h1>
 
           <p>
             {t(
@@ -80,31 +56,19 @@ export default function ForgotPassword({
               'Ingresá tu email y te enviaremos un código para restablecer tu contraseña.'
             )}
           </p>
-
         </div>
-
 
         {/* ============================================
             FORMULARIO
         ============================================ */}
 
         <form onSubmit={handleSubmit}>
-
           <div className="forgot-password-field">
-
-            <label>
-              {t(
-                'auth.forgotPassword.email',
-                'Email'
-              )}
-            </label>
+            <label>{t('auth.forgotPassword.email', 'Email')}</label>
 
             <input
               type="email"
-              placeholder={t(
-                'auth.forgotPassword.emailPlaceholder',
-                'tu@email.com'
-              )}
+              placeholder={t('auth.forgotPassword.emailPlaceholder', 'tu@email.com')}
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value)
@@ -112,22 +76,13 @@ export default function ForgotPassword({
               autoComplete="email"
               disabled={loading}
             />
-
           </div>
-
 
           {/* =========================================
               ERROR
           ========================================= */}
 
-          {error && (
-
-            <div className="forgot-password-error">
-              ⚠️ {error}
-            </div>
-
-          )}
-
+          {error && <div className="forgot-password-error">⚠️ {error}</div>}
 
           {/* =========================================
               BOTÓN
@@ -135,35 +90,17 @@ export default function ForgotPassword({
 
           <button
             type="submit"
-            disabled={
-              loading ||
-              !email.trim()
-            }
+            disabled={loading || !email.trim()}
             className={`forgot-password-submit ${
-              loading || !email.trim()
-                ? 'disabled'
-                : ''
+              loading || !email.trim() ? 'disabled' : ''
             }`}
           >
-
             {loading
-              ? t(
-                  'auth.forgotPassword.loading',
-                  'Enviando...'
-                )
-              : t(
-                  'auth.forgotPassword.submit',
-                  'Enviar código'
-                )}
-
+              ? t('auth.forgotPassword.loading', 'Enviando...')
+              : t('auth.forgotPassword.submit', 'Enviar código')}
           </button>
-
         </form>
-
       </div>
-
     </div>
-
   )
-
 }

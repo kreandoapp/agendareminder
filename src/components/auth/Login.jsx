@@ -22,29 +22,17 @@ export default function Login({
 
   const { theme, setTheme } = useTheme()
 
-  const {
-    language,
-    supportedLanguages,
-    setLanguagePreference,
-    t,
-  } = useLanguage()
+  const { language, supportedLanguages, setLanguagePreference, t } = useLanguage()
 
   // --------------------------------------------------
   // VALIDATION
   // --------------------------------------------------
 
-  const isEmailValid =
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
-      email.trim()
-    )
+  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
 
-  const isPasswordValid =
-    password.length >= 8
+  const isPasswordValid = password.length >= 8
 
-  const canLogin =
-    isEmailValid &&
-    isPasswordValid &&
-    !loading
+  const canLogin = isEmailValid && isPasswordValid && !loading
 
   // --------------------------------------------------
   // LOGIN
@@ -69,10 +57,7 @@ export default function Login({
   // --------------------------------------------------
 
   const handleThemeToggle = () => {
-    const nextTheme =
-      theme === 'dark'
-        ? 'light'
-        : 'dark'
+    const nextTheme = theme === 'dark' ? 'light' : 'dark'
 
     setTheme(nextTheme)
   }
@@ -89,37 +74,26 @@ export default function Login({
 
   return (
     <div className="login-page">
-
       <div className="login-card">
-
         {/* ==========================================
             TOP CONTROLS
             ========================================== */}
 
         <div className="login-top-controls">
-
           {/* LANGUAGE - LEFT */}
 
           <div className="login-language">
-
             <select
               value={language}
               onChange={handleLanguageChange}
-              aria-label={t(
-                'auth.languageSelector',
-                'Idioma'
-              )}
+              aria-label={t('auth.languageSelector', 'Idioma')}
             >
               {supportedLanguages.map((item) => (
-                <option
-                  key={item.code}
-                  value={item.code}
-                >
+                <option key={item.code} value={item.code}>
                   {item.flag} {item.name}
                 </option>
               ))}
             </select>
-
           </div>
 
           {/* THEME - RIGHT */}
@@ -130,32 +104,17 @@ export default function Login({
             onClick={handleThemeToggle}
             aria-label={
               theme === 'dark'
-                ? t(
-                    'auth.changeToLightTheme',
-                    'Cambiar a tema claro'
-                  )
-                : t(
-                    'auth.changeToDarkTheme',
-                    'Cambiar a tema oscuro'
-                  )
+                ? t('auth.changeToLightTheme', 'Cambiar a tema claro')
+                : t('auth.changeToDarkTheme', 'Cambiar a tema oscuro')
             }
             title={
               theme === 'dark'
-                ? t(
-                    'auth.lightTheme',
-                    'Tema claro'
-                  )
-                : t(
-                    'auth.darkTheme',
-                    'Tema oscuro'
-                  )
+                ? t('auth.lightTheme', 'Tema claro')
+                : t('auth.darkTheme', 'Tema oscuro')
             }
           >
-            {theme === 'dark'
-              ? '☀️'
-              : '🌙'}
+            {theme === 'dark' ? '☀️' : '🌙'}
           </button>
-
         </div>
 
         {/* ==========================================
@@ -163,67 +122,33 @@ export default function Login({
             ========================================== */}
 
         <div className="login-header">
-
           <div className="wilbuk-brand">
-
-            <img
-              src={wilbukLogo}
-              alt="Wilbuk"
-              className="wilbuk-brand-icon"
-            />
+            <img src={wilbukLogo} alt="Wilbuk" className="wilbuk-brand-icon" />
 
             <div className="wilbuk-brand-name">
+              <span className="wilbuk-brand-wil">Wil</span>
 
-              <span className="wilbuk-brand-wil">
-                Wil
-              </span>
-
-              <span className="wilbuk-brand-buk">
-                buk
-              </span>
-
+              <span className="wilbuk-brand-buk">buk</span>
             </div>
-
           </div>
 
-          <p>
-            {t(
-              'auth.login.subtitle',
-              'Gestión inteligente de recordatorios'
-            )}
-          </p>
-
+          <p>{t('auth.login.subtitle', 'Gestión inteligente de recordatorios')}</p>
         </div>
 
         {/* ==========================================
             FORM
             ========================================== */}
 
-        <form
-          className="login-form"
-          onSubmit={handleSubmit}
-          noValidate
-        >
-
+        <form className="login-form" onSubmit={handleSubmit} noValidate>
           {/* ========================================
               EMAIL
               ======================================== */}
 
           <div className="login-field">
-
-            <label htmlFor="login-email">
-              {t(
-                'auth.login.email',
-                'Email'
-              )}
-            </label>
+            <label htmlFor="login-email">{t('auth.login.email', 'Email')}</label>
 
             <div className="login-input-wrapper">
-
-              <span
-                className="login-input-icon"
-                aria-hidden="true"
-              >
+              <span className="login-input-icon" aria-hidden="true">
                 👤
               </span>
 
@@ -232,22 +157,15 @@ export default function Login({
                 type="email"
                 inputMode="email"
                 autoComplete="email"
-                placeholder={t(
-                  'auth.login.emailPlaceholder',
-                  'tu@email.com'
-                )}
+                placeholder={t('auth.login.emailPlaceholder', 'tu@email.com')}
                 value={email}
-                onChange={(event) =>
-                  setEmail(event.target.value)
-                }
+                onChange={(event) => setEmail(event.target.value)}
                 onKeyDown={handleKeyDown}
                 disabled={loading}
                 autoCapitalize="none"
                 spellCheck="false"
               />
-
             </div>
-
           </div>
 
           {/* ========================================
@@ -255,36 +173,22 @@ export default function Login({
               ======================================== */}
 
           <div className="login-field login-password-field">
-
             <label htmlFor="login-password">
-              {t(
-                'auth.login.password',
-                'Contraseña'
-              )}
+              {t('auth.login.password', 'Contraseña')}
             </label>
 
             <div className="login-input-wrapper">
-
-              <span
-                className="login-input-icon"
-                aria-hidden="true"
-              >
+              <span className="login-input-icon" aria-hidden="true">
                 🔒
               </span>
 
               <input
                 id="login-password"
-                type={
-                  showPassword
-                    ? 'text'
-                    : 'password'
-                }
+                type={showPassword ? 'text' : 'password'}
                 autoComplete="current-password"
                 placeholder="••••••••"
                 value={password}
-                onChange={(event) =>
-                  setPassword(event.target.value)
-                }
+                onChange={(event) => setPassword(event.target.value)}
                 onKeyDown={handleKeyDown}
                 disabled={loading}
               />
@@ -292,32 +196,18 @@ export default function Login({
               <button
                 type="button"
                 className="login-password-toggle"
-                onClick={() =>
-                  setShowPassword(
-                    (previous) => !previous
-                  )
-                }
+                onClick={() => setShowPassword((previous) => !previous)}
                 aria-label={
                   showPassword
-                    ? t(
-                        'auth.login.hidePassword',
-                        'Ocultar contraseña'
-                      )
-                    : t(
-                        'auth.login.showPassword',
-                        'Mostrar contraseña'
-                      )
+                    ? t('auth.login.hidePassword', 'Ocultar contraseña')
+                    : t('auth.login.showPassword', 'Mostrar contraseña')
                 }
                 aria-pressed={showPassword}
                 disabled={loading}
               >
-                {showPassword
-                  ? '🙈'
-                  : '👁️'}
+                {showPassword ? '🙈' : '👁️'}
               </button>
-
             </div>
-
           </div>
 
           {/* ========================================
@@ -325,18 +215,9 @@ export default function Login({
               ======================================== */}
 
           <div className="login-forgot">
-
-            <button
-              type="button"
-              onClick={onForgotPassword}
-              disabled={loading}
-            >
-              {t(
-                'auth.login.forgotPassword',
-                '¿Olvidaste tu contraseña?'
-              )}
+            <button type="button" onClick={onForgotPassword} disabled={loading}>
+              {t('auth.login.forgotPassword', '¿Olvidaste tu contraseña?')}
             </button>
-
           </div>
 
           {/* ========================================
@@ -344,19 +225,10 @@ export default function Login({
               ======================================== */}
 
           {error && (
-            <div
-              className="login-error"
-              role="alert"
-            >
+            <div className="login-error" role="alert">
+              <span aria-hidden="true">⚠️</span>
 
-              <span aria-hidden="true">
-                ⚠️
-              </span>
-
-              <span>
-                {error}
-              </span>
-
+              <span>{error}</span>
             </div>
           )}
 
@@ -366,37 +238,21 @@ export default function Login({
 
           <button
             type="submit"
-            className={`login-submit ${
-              loading ? 'loading' : ''
-            }`}
+            className={`login-submit ${loading ? 'loading' : ''}`}
             disabled={!canLogin}
           >
             {loading ? (
               <>
-                <span
-                  className="login-submit-spinner"
-                  aria-hidden="true"
-                />
+                <span className="login-submit-spinner" aria-hidden="true" />
 
-                <span>
-                  {t(
-                    'auth.login.loading',
-                    'Ingresando...'
-                  )}
-                </span>
+                <span>{t('auth.login.loading', 'Ingresando...')}</span>
               </>
             ) : (
-              t(
-                'auth.login.submit',
-                'Iniciar sesión'
-              )
+              t('auth.login.submit', 'Iniciar sesión')
             )}
           </button>
-
         </form>
-
       </div>
-
     </div>
   )
 }

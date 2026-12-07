@@ -1,8 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import './AdminLayout.css'
+import './AdminTemplates.css'
 
-const API_URL = 'https://kreandoapp.com/api/index.php'
-
+import { API_URL } from '../../config/api'
 const TYPES = [
   ['confirmation', '✓', 'green', 'Confirmación de cita', 'Se envía al crear la cita'],
   ['24h', '🔔', 'blue', 'Recordatorio 24 horas', 'Se envía 24h antes'],
@@ -100,9 +99,7 @@ function Preview({ message }) {
               <small>10:30 ✓✓</small>
             </div>
           ) : (
-            <div className="at-empty-preview">
-              No hay traducción para este idioma.
-            </div>
+            <div className="at-empty-preview">No hay traducción para este idioma.</div>
           )}
         </div>
 
@@ -123,15 +120,17 @@ function Preview({ message }) {
         {Object.entries(SAMPLE).map(([key, value]) => (
           <div className="at-sample-row" key={key}>
             <span>
-              {{
-                name: 'Cliente',
-                date: 'Fecha',
-                time: 'Hora',
-                service: 'Servicio',
-                employee: 'Empleado',
-                business: 'Negocio',
-                review_url: 'URL de reseña',
-              }[key]}
+              {
+                {
+                  name: 'Cliente',
+                  date: 'Fecha',
+                  time: 'Hora',
+                  service: 'Servicio',
+                  employee: 'Empleado',
+                  business: 'Negocio',
+                  review_url: 'URL de reseña',
+                }[key]
+              }
             </span>
             <b>{value}</b>
           </div>
@@ -141,7 +140,7 @@ function Preview({ message }) {
   )
 }
 
-export default function AdminLayout() {
+export default function AdminTemplates() {
   const [type, setType] = useState('24h')
   const [selectedTemplateId, setSelectedTemplateId] = useState(null)
   const [lang, setLang] = useState('es')
@@ -168,17 +167,14 @@ export default function AdminLayout() {
       setLoading(true)
       setError('')
 
-      const response = await fetch(
-        `${API_URL}?action=message-templates`,
-        {
-          method: 'GET',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/json',
-          },
-          cache: 'no-store',
-        }
-      )
+      const response = await fetch(`${API_URL}?action=message-templates`, {
+        method: 'GET',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/json',
+        },
+        cache: 'no-store',
+      })
 
       const result = await response.json()
 
@@ -187,9 +183,7 @@ export default function AdminLayout() {
       }
 
       if (!response.ok || !result.success) {
-        throw new Error(
-          result.message || 'No se pudieron cargar las plantillas.'
-        )
+        throw new Error(result.message || 'No se pudieron cargar las plantillas.')
       }
 
       const data = Array.isArray(result.templates)
@@ -237,16 +231,15 @@ export default function AdminLayout() {
     }
 
     return templates.filter(
-      (template) =>
-        Number(template.automation_number) === automationNumber
+      (template) => Number(template.automation_number) === automationNumber
     )
   }, [templates, type])
 
   const selectedTemplate = useMemo(
     () =>
-      templates.find(
-        (template) => Number(template.id) === Number(selectedTemplateId)
-      ) || templatesForType[0] || null,
+      templates.find((template) => Number(template.id) === Number(selectedTemplateId)) ||
+      templatesForType[0] ||
+      null,
     [templates, selectedTemplateId, templatesForType]
   )
 
@@ -276,8 +269,7 @@ export default function AdminLayout() {
   }
 
   const insertVariable = (variable) => {
-    const separator =
-      currentMessage && !currentMessage.endsWith(' ') ? ' ' : ''
+    const separator = currentMessage && !currentMessage.endsWith(' ') ? ' ' : ''
 
     updateMessage(`${currentMessage}${separator}${variable}`)
     setEditing(true)
@@ -287,9 +279,7 @@ export default function AdminLayout() {
     if (!selectedTemplate) return
 
     const spanish =
-      drafts[`${selectedTemplate.id}:es`] ??
-      selectedTemplate.translations?.es ??
-      ''
+      drafts[`${selectedTemplate.id}:es`] ?? selectedTemplate.translations?.es ?? ''
 
     updateMessage(spanish)
     setEditing(true)
@@ -315,22 +305,19 @@ export default function AdminLayout() {
       setError('')
       setSaveMessage('')
 
-      const response = await fetch(
-        `${API_URL}?action=message-template-translation`,
-        {
-          method: 'PUT',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/json',
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            template_id: selectedTemplate.id,
-            language_code: lang,
-            message,
-          }),
-        }
-      )
+      const response = await fetch(`${API_URL}?action=message-template-translation`, {
+        method: 'PUT',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          template_id: selectedTemplate.id,
+          language_code: lang,
+          message,
+        }),
+      })
 
       const result = await response.json()
 
@@ -343,9 +330,7 @@ export default function AdminLayout() {
       }
 
       if (!response.ok || !result.success) {
-        throw new Error(
-          result.message || 'No se pudo guardar la traducción.'
-        )
+        throw new Error(result.message || 'No se pudo guardar la traducción.')
       }
 
       const updatedTemplate = result.template
@@ -385,8 +370,8 @@ export default function AdminLayout() {
     )
   }
 
-  const availableCount = filteredLanguages.filter(
-    ([code]) => languageMessage(code)
+  const availableCount = filteredLanguages.filter(([code]) =>
+    languageMessage(code)
   ).length
 
   return (
@@ -395,8 +380,7 @@ export default function AdminLayout() {
         <div>
           <h1>Plantillas de mensajes</h1>
           <p>
-            Gestiona los mensajes de WhatsApp para todas las empresas y todos
-            los idiomas
+            Gestiona los mensajes de WhatsApp para todas las empresas y todos los idiomas
           </p>
         </div>
 
@@ -454,19 +438,13 @@ export default function AdminLayout() {
                     setEditing(false)
                     setSaveMessage('')
                   }}
-                  className={`at-language ${
-                    lang === code ? 'selected' : ''
-                  }`}
+                  className={`at-language ${lang === code ? 'selected' : ''}`}
                 >
                   <span className="at-flag">{flag}</span>
 
                   <span className="at-language-info">
                     <strong>{name}</strong>
-                    <Status
-                      code={code}
-                      source={code === 'es'}
-                      message={message}
-                    />
+                    <Status code={code} source={code === 'es'} message={message} />
                   </span>
 
                   <small>{message ? 'Disponible' : '—'}</small>
@@ -485,9 +463,8 @@ export default function AdminLayout() {
                 <div className="at-empty-icon">✓</div>
                 <h2>Confirmación de cita</h2>
                 <p>
-                  El backend actual no devuelve todavía una plantilla para la
-                  confirmación inmediata. La consulta está limitada a
-                  automation_number 1, 2 y 3.
+                  El backend actual no devuelve todavía una plantilla para la confirmación
+                  inmediata. La consulta está limitada a automation_number 1, 2 y 3.
                 </p>
               </div>
             )}
@@ -496,9 +473,7 @@ export default function AdminLayout() {
               <div className="at-empty-state">
                 <div className="at-empty-icon">!</div>
                 <h2>Sin plantilla</h2>
-                <p>
-                  No hay una plantilla activa para este tipo de automatización.
-                </p>
+                <p>No hay una plantilla activa para este tipo de automatización.</p>
               </div>
             )}
 
@@ -530,24 +505,16 @@ export default function AdminLayout() {
 
                 <div className="at-editor-head">
                   <div className="at-editor-language">
-                    <span>
-                      {LANGS.find((item) => item[0] === lang)?.[1]}
-                    </span>
+                    <span>{LANGS.find((item) => item[0] === lang)?.[1]}</span>
 
-                    <h2>
-                      {LANGS.find((item) => item[0] === lang)?.[2]}
-                    </h2>
+                    <h2>{LANGS.find((item) => item[0] === lang)?.[2]}</h2>
 
                     {lang === 'es' && <b>Idioma fuente</b>}
                   </div>
 
                   <div className="at-template-meta">
-                    <span>
-                      {selectedTemplate.title}
-                    </span>
-                    <small>
-                      Plantilla #{selectedTemplate.id}
-                    </small>
+                    <span>{selectedTemplate.title}</span>
+                    <small>Plantilla #{selectedTemplate.id}</small>
                   </div>
                 </div>
 
@@ -566,9 +533,7 @@ export default function AdminLayout() {
                 <textarea
                   className="at-message"
                   value={currentMessage}
-                  onChange={(event) =>
-                    updateMessage(event.target.value)
-                  }
+                  onChange={(event) => updateMessage(event.target.value)}
                   readOnly={!editing}
                   spellCheck="false"
                   placeholder="No hay traducción para este idioma."
@@ -595,14 +560,12 @@ export default function AdminLayout() {
                 </div>
 
                 <div className="at-info">
-                  ⓘ &nbsp; Las variables se insertan automáticamente. No las
-                  escribas manualmente.
+                  ⓘ &nbsp; Las variables se insertan automáticamente. No las escribas
+                  manualmente.
                 </div>
 
                 <div className="at-translation-status">
-                  <span>
-                    ● &nbsp;{availableCount} idiomas con traducción
-                  </span>
+                  <span>● &nbsp;{availableCount} idiomas con traducción</span>
                   <span>
                     ● &nbsp;
                     {filteredLanguages.length - availableCount} sin traducción
@@ -627,11 +590,7 @@ export default function AdminLayout() {
 
                   {lang !== 'es' && (
                     <>
-                      <button
-                        type="button"
-                        className="secondary"
-                        onClick={copySpanish}
-                      >
+                      <button type="button" className="secondary" onClick={copySpanish}>
                         ▣ &nbsp; Copiar español
                       </button>
 

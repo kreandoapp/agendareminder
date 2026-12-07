@@ -1,8 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import './AdminDashboard.css'
 
-const API_URL = 'https://kreandoapp.com/api/index.php'
-
+import { API_URL } from '../../config/api'
 const emptySummary = {
   users: 0,
   onboardingCompleted: 0,
@@ -59,24 +58,19 @@ export default function AdminDashboard() {
         setLoading(true)
         setError('')
 
-        const response = await fetch(
-          `${API_URL}?action=admin-dashboard`,
-          {
-            method: 'GET',
-            headers: {
-              Authorization: `Bearer ${token}`,
-              Accept: 'application/json',
-            },
-            cache: 'no-store',
-          }
-        )
+        const response = await fetch(`${API_URL}?action=admin-dashboard`, {
+          method: 'GET',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/json',
+          },
+          cache: 'no-store',
+        })
 
         const result = await response.json()
 
         if (!response.ok || !result.success) {
-          throw new Error(
-            result.message || 'No se pudo cargar el dashboard.'
-          )
+          throw new Error(result.message || 'No se pudo cargar el dashboard.')
         }
 
         if (cancelled) return
@@ -136,25 +130,16 @@ export default function AdminDashboard() {
         const result = await response.json()
 
         if (!response.ok || !result.success) {
-          throw new Error(
-            result.message || 'No se pudieron cargar los clientes.'
-          )
+          throw new Error(result.message || 'No se pudieron cargar los clientes.')
         }
 
         if (cancelled) return
 
-        setCustomers(
-          Array.isArray(result.customers)
-            ? result.customers
-            : []
-        )
+        setCustomers(Array.isArray(result.customers) ? result.customers : [])
       } catch (loadError) {
         if (!cancelled) {
           setCustomers([])
-          setCustomersError(
-            loadError.message ||
-            'No se pudieron cargar los clientes.'
-          )
+          setCustomersError(loadError.message || 'No se pudieron cargar los clientes.')
         }
       } finally {
         if (!cancelled) {
@@ -174,15 +159,14 @@ export default function AdminDashboard() {
     const normalizedSearch = search.trim().toLowerCase()
 
     return users.filter((user) => {
-      const matchesSearch = !normalizedSearch || [
-        user.name,
-        user.email,
-        user.business_name,
-        user.country,
-        user.language,
-      ].some((value) =>
-        String(value || '').toLowerCase().includes(normalizedSearch)
-      )
+      const matchesSearch =
+        !normalizedSearch ||
+        [user.name, user.email, user.business_name, user.country, user.language].some(
+          (value) =>
+            String(value || '')
+              .toLowerCase()
+              .includes(normalizedSearch)
+        )
 
       const matchesOnboarding =
         onboardingFilter === 'all' ||
@@ -219,14 +203,54 @@ export default function AdminDashboard() {
       </header>
 
       <section className="ad-stats-grid">
-        <StatCard icon="👥" value={summary.users} label="Usuarios registrados" tone="blue" />
-        <StatCard icon="✓" value={summary.onboardingCompleted} label="Onboarding completado" tone="green" />
-        <StatCard icon="📅" value={summary.usersWithAppointments} label="Usuarios con citas" tone="purple" />
-        <StatCard icon="💬" value={summary.usersWithWhatsApp} label="Usuarios que enviaron WhatsApp" tone="orange" />
-        <StatCard icon="🗓️" value={summary.totalAppointments} label="Citas totales" tone="pink" />
-        <StatCard icon="👤" value={summary.totalClients} label="Clientes totales" tone="yellow" />
-        <StatCard icon="✂️" value={summary.totalServices} label="Servicios totales" tone="cyan" />
-        <StatCard icon="📤" value={summary.totalWhatsAppSent} label="WhatsApp enviados" tone="indigo" />
+        <StatCard
+          icon="👥"
+          value={summary.users}
+          label="Usuarios registrados"
+          tone="blue"
+        />
+        <StatCard
+          icon="✓"
+          value={summary.onboardingCompleted}
+          label="Onboarding completado"
+          tone="green"
+        />
+        <StatCard
+          icon="📅"
+          value={summary.usersWithAppointments}
+          label="Usuarios con citas"
+          tone="purple"
+        />
+        <StatCard
+          icon="💬"
+          value={summary.usersWithWhatsApp}
+          label="Usuarios que enviaron WhatsApp"
+          tone="orange"
+        />
+        <StatCard
+          icon="🗓️"
+          value={summary.totalAppointments}
+          label="Citas totales"
+          tone="pink"
+        />
+        <StatCard
+          icon="👤"
+          value={summary.totalClients}
+          label="Clientes totales"
+          tone="yellow"
+        />
+        <StatCard
+          icon="✂️"
+          value={summary.totalServices}
+          label="Servicios totales"
+          tone="cyan"
+        />
+        <StatCard
+          icon="📤"
+          value={summary.totalWhatsAppSent}
+          label="WhatsApp enviados"
+          tone="indigo"
+        />
       </section>
 
       <section className="ad-users-card">
@@ -247,13 +271,19 @@ export default function AdminDashboard() {
             />
           </div>
 
-          <select value={onboardingFilter} onChange={(event) => setOnboardingFilter(event.target.value)}>
+          <select
+            value={onboardingFilter}
+            onChange={(event) => setOnboardingFilter(event.target.value)}
+          >
             <option value="all">Onboarding: todos</option>
             <option value="completed">Completado</option>
             <option value="pending">Pendiente</option>
           </select>
 
-          <select value={whatsappFilter} onChange={(event) => setWhatsappFilter(event.target.value)}>
+          <select
+            value={whatsappFilter}
+            onChange={(event) => setWhatsappFilter(event.target.value)}
+          >
             <option value="all">WhatsApp: todos</option>
             <option value="sent">Ya envió</option>
             <option value="not-sent">Nunca envió</option>
@@ -427,18 +457,52 @@ export default function AdminDashboard() {
                   <small>{selectedUser.email}</small>
                 </div>
               </div>
-              <button type="button" className="ad-dialog-close" onClick={() => setSelectedUser(null)}>×</button>
+              <button
+                type="button"
+                className="ad-dialog-close"
+                onClick={() => setSelectedUser(null)}
+              >
+                ×
+              </button>
             </div>
 
             <div className="ad-dialog-grid">
-              <div><span>Negocio</span><strong>{selectedUser.business_name || '—'}</strong></div>
-              <div><span>País</span><strong>{selectedUser.country || '—'}</strong></div>
-              <div><span>Idioma</span><strong>{selectedUser.language || '—'}</strong></div>
-              <div><span>Onboarding</span><strong>{Number(selectedUser.onboarding_completed) === 1 ? 'Completado' : 'Pendiente'}</strong></div>
-              <div><span>Citas</span><strong>{Number(selectedUser.appointments_count || 0)}</strong></div>
-              <div><span>Clientes</span><strong>{Number(selectedUser.clients_count || 0)}</strong></div>
-              <div><span>Servicios</span><strong>{Number(selectedUser.services_count || 0)}</strong></div>
-              <div><span>WhatsApp enviados</span><strong>{Number(selectedUser.whatsapp_sent_count || 0)}</strong></div>
+              <div>
+                <span>Negocio</span>
+                <strong>{selectedUser.business_name || '—'}</strong>
+              </div>
+              <div>
+                <span>País</span>
+                <strong>{selectedUser.country || '—'}</strong>
+              </div>
+              <div>
+                <span>Idioma</span>
+                <strong>{selectedUser.language || '—'}</strong>
+              </div>
+              <div>
+                <span>Onboarding</span>
+                <strong>
+                  {Number(selectedUser.onboarding_completed) === 1
+                    ? 'Completado'
+                    : 'Pendiente'}
+                </strong>
+              </div>
+              <div>
+                <span>Citas</span>
+                <strong>{Number(selectedUser.appointments_count || 0)}</strong>
+              </div>
+              <div>
+                <span>Clientes</span>
+                <strong>{Number(selectedUser.clients_count || 0)}</strong>
+              </div>
+              <div>
+                <span>Servicios</span>
+                <strong>{Number(selectedUser.services_count || 0)}</strong>
+              </div>
+              <div>
+                <span>WhatsApp enviados</span>
+                <strong>{Number(selectedUser.whatsapp_sent_count || 0)}</strong>
+              </div>
             </div>
 
             <div className="ad-dialog-whatsapp">
@@ -460,9 +524,7 @@ export default function AdminDashboard() {
               </div>
 
               {customersLoading ? (
-                <div className="ad-dialog-customers-state">
-                  Cargando clientes...
-                </div>
+                <div className="ad-dialog-customers-state">Cargando clientes...</div>
               ) : customersError ? (
                 <div className="ad-dialog-customers-state ad-dialog-customers-error">
                   {customersError}
@@ -474,18 +536,13 @@ export default function AdminDashboard() {
               ) : (
                 <div className="ad-dialog-customers-list">
                   {customers.map((customer) => (
-                    <div
-                      className="ad-dialog-customer"
-                      key={customer.id}
-                    >
+                    <div className="ad-dialog-customer" key={customer.id}>
                       <div className="ad-dialog-customer-avatar">
                         {(customer.full_name || 'C').charAt(0).toUpperCase()}
                       </div>
 
                       <div className="ad-dialog-customer-info">
-                        <strong>
-                          {customer.full_name || 'Sin nombre'}
-                        </strong>
+                        <strong>{customer.full_name || 'Sin nombre'}</strong>
 
                         <div className="ad-dialog-customer-meta">
                           {customer.dial_code || customer.phone_number ? (
@@ -495,9 +552,7 @@ export default function AdminDashboard() {
                             </span>
                           ) : null}
 
-                          {customer.email ? (
-                            <span>✉️ {customer.email}</span>
-                          ) : null}
+                          {customer.email ? <span>✉️ {customer.email}</span> : null}
 
                           {customer.language_code ? (
                             <span>🌐 {customer.language_code}</span>

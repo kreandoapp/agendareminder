@@ -1,0 +1,828 @@
+/* =====================================================
+   WILBUK — SUBSCRIPTION CARD
+   Diseño profesional, responsive y accesible
+===================================================== */
+
+.subscription-card,
+.usage-card {
+  box-sizing: border-box;
+  width: 100%;
+  color: #edf5f7;
+  background: linear-gradient(145deg, #0e2025 0%, #09171c 100%);
+  border: 1px solid rgba(99, 153, 165, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.12);
+}
+
+.subscription-card *,
+.usage-card * {
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   SUSCRIPCIÓN
+===================================================== */
+
+.subscription-card {
+  padding: 26px;
+}
+
+.subscription-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.subscription-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  min-width: 0;
+}
+
+.subscription-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  color: #00dcb1;
+  background: rgba(0, 220, 177, 0.1);
+  border: 1px solid rgba(0, 220, 177, 0.24);
+  border-radius: 16px;
+  font-size: 28px;
+}
+
+.subscription-information {
+  min-width: 0;
+}
+
+.subscription-eyebrow {
+  display: block;
+  margin-bottom: 9px;
+  color: #00dcb1;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.subscription-information h2 {
+  margin: 0;
+  color: #f5f8fa;
+  font-size: clamp(22px, 2.2vw, 29px);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+}
+
+.subscription-information p {
+  margin: 10px 0 0;
+  color: #9db1ba;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.subscription-details {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  text-align: right;
+}
+
+.subscription-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  color: #57e5b8;
+  background: rgba(0, 220, 177, 0.09);
+  border: 1px solid rgba(0, 220, 177, 0.18);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.status-trialing {
+  color: #83baff;
+  background: rgba(76, 142, 255, 0.1);
+  border-color: rgba(76, 142, 255, 0.22);
+}
+
+.status-past_due,
+.status-unpaid,
+.status-incomplete,
+.status-incomplete_expired {
+  color: #ffbd69;
+  background: rgba(255, 174, 64, 0.09);
+  border-color: rgba(255, 174, 64, 0.2);
+}
+
+.status-canceled,
+.status-paused {
+  color: #b3c0c8;
+  background: rgba(179, 192, 200, 0.08);
+  border-color: rgba(179, 192, 200, 0.17);
+}
+
+.status-scheduled {
+  color: #ffbd69;
+  background: rgba(255, 174, 64, 0.09);
+  border-color: rgba(255, 174, 64, 0.2);
+}
+
+.subscription-price {
+  color: #f6f9fa;
+  font-size: clamp(23px, 2.1vw, 30px);
+  font-weight: 850;
+  letter-spacing: -0.8px;
+  white-space: nowrap;
+}
+
+.renewal-information {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.renewal-label {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  color: #9db1ba;
+  font-size: 11px;
+}
+
+.renewal-icon {
+  color: #00dcb1;
+}
+
+.renewal-date {
+  color: #edf5f7;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Características del plan */
+
+.subscription-features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 25px;
+  padding-top: 21px;
+  border-top: 1px solid rgba(143, 177, 188, 0.15);
+}
+
+.subscription-feature {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  color: #c2d0d6;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.feature-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: #00dcb1;
+  background: rgba(0, 220, 177, 0.08);
+  border-radius: 9px;
+  font-size: 16px;
+}
+
+/* Cancelación programada */
+
+.subscription-cancellation-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-top: 22px;
+  padding: 16px;
+  background: rgba(255, 174, 64, 0.07);
+  border: 1px solid rgba(255, 174, 64, 0.22);
+  border-radius: 13px;
+}
+
+.cancellation-notice-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: #ffbd69;
+  background: rgba(255, 174, 64, 0.12);
+  border-radius: 9px;
+}
+
+.subscription-cancellation-notice strong {
+  color: #ffbd69;
+  font-size: 13px;
+}
+
+.subscription-cancellation-notice p {
+  margin: 6px 0 0;
+  color: #c2d0d6;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* Acciones */
+
+.subscription-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 24px;
+  padding-top: 21px;
+  border-top: 1px solid rgba(143, 177, 188, 0.15);
+}
+
+.subscription-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 15px;
+  color: #f0f6f8;
+  background: rgba(16, 43, 49, 0.75);
+  border: 1px solid rgba(99, 153, 165, 0.2);
+  border-radius: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.subscription-action:hover {
+  background: rgba(20, 57, 62, 0.85);
+  border-color: rgba(0, 220, 177, 0.4);
+  transform: translateY(-1px);
+}
+
+.action-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: #00dcb1;
+  background: rgba(0, 220, 177, 0.09);
+  border-radius: 10px;
+  font-size: 21px;
+}
+
+.cancel-plan-button .action-icon {
+  color: #ff8a98;
+  background: rgba(255, 86, 110, 0.09);
+}
+
+.action-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.action-content strong {
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.action-content > span {
+  color: #9db1ba;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.action-arrow {
+  flex-shrink: 0;
+  color: #819ba6;
+  font-size: 22px;
+}
+
+/* =====================================================
+   CONSUMO DEL PLAN
+===================================================== */
+
+.usage-card {
+  margin-top: 25px;
+  padding: 25px;
+}
+
+.usage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 21px;
+  border-bottom: 1px solid rgba(143, 177, 188, 0.15);
+}
+
+.usage-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.usage-heading-icon {
+  color: #00dcb1;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.usage-heading h2 {
+  margin: 0;
+  color: #f4f8fa;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.usage-subtitle {
+  margin: 5px 0 0;
+  color: #8fa6b0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.usage-period {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  color: #9db1ba;
+  font-size: 11px;
+  text-align: right;
+}
+
+/* Alerta global de límite */
+
+.usage-limit-alert {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0;
+  padding: 18px;
+  background: linear-gradient(110deg, rgba(229, 48, 76, 0.14), rgba(229, 48, 76, 0.055));
+  border: 1px solid rgba(255, 66, 91, 0.62);
+  border-radius: 15px;
+}
+
+.usage-limit-alert-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  color: #fff;
+  background: #e5485d;
+  border-radius: 12px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.usage-limit-alert-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.usage-alert-eyebrow {
+  display: block;
+  margin-bottom: 5px;
+  color: #ff7185;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.2px;
+}
+
+.usage-limit-alert-content h3 {
+  margin: 0;
+  color: #fff0f2;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.usage-limit-alert-content p {
+  margin: 6px 0 0;
+  color: #c6b7bd;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.usage-upgrade-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 16px;
+  color: #fff;
+  background: linear-gradient(135deg, #f0445f, #d92749);
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.usage-upgrade-button:hover:not(:disabled) {
+  box-shadow: 0 5px 17px rgba(233, 34, 70, 0.25);
+  transform: translateY(-1px);
+}
+
+.usage-upgrade-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Cuadrícula de recursos */
+
+.usage-resources {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  padding-top: 19px;
+}
+
+.usage-resource {
+  min-width: 0;
+  padding: 16px;
+  background: linear-gradient(145deg, #102329, #0c1c22);
+  border: 1px solid rgba(99, 153, 165, 0.2);
+  border-radius: 14px;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.usage-resource:hover {
+  border-color: rgba(0, 220, 177, 0.35);
+  transform: translateY(-1px);
+}
+
+.usage-resource-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.usage-resource-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  color: #00dcb1;
+  background: rgba(0, 220, 177, 0.08);
+  border-radius: 9px;
+  font-size: 17px;
+}
+
+.usage-resource-label {
+  overflow: hidden;
+  color: #dce7eb;
+  font-size: 11px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.usage-resource-alert-dot {
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  background: #ff526d;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(255, 82, 109, 0.1);
+}
+
+.usage-resource-numbers {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 15px 0 12px;
+}
+
+.usage-resource-numbers strong {
+  color: #f5f8fa;
+  font-size: 20px;
+  font-weight: 850;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.usage-resource-numbers > span {
+  color: #91a7b1;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.usage-resource-numbers .usage-resource-percentage {
+  margin-left: auto;
+  color: #91a7b1;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.usage-progress {
+  overflow: hidden;
+  width: 100%;
+  height: 6px;
+  background: #203941;
+  border-radius: 999px;
+}
+
+.usage-progress-fill {
+  display: block;
+  height: 100%;
+  max-width: 100%;
+  background: linear-gradient(90deg, #00dcb1, #00b995);
+  border-radius: inherit;
+  transition: width 0.35s ease;
+}
+
+.usage-resource-status {
+  display: block;
+  margin: -3px 0 9px;
+  color: #ff7185;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+/* Recurso que alcanzó el límite */
+
+.usage-resource-exhausted {
+  background: linear-gradient(145deg, rgba(111, 26, 44, 0.38), rgba(42, 19, 29, 0.68));
+  border-color: rgba(255, 72, 98, 0.78);
+  box-shadow: inset 0 0 0 1px rgba(255, 72, 98, 0.04);
+}
+
+.usage-resource-exhausted:hover {
+  border-color: #ff7185;
+}
+
+.usage-resource-exhausted .usage-resource-icon {
+  color: #ff7185;
+  background: rgba(255, 72, 98, 0.12);
+}
+
+.usage-resource-exhausted .usage-resource-label,
+.usage-resource-exhausted .usage-resource-numbers strong {
+  color: #ff8192;
+}
+
+.usage-resource-exhausted .usage-resource-numbers .usage-resource-percentage {
+  color: #ff8192;
+}
+
+.usage-resource-exhausted .usage-progress {
+  background: rgba(255, 72, 98, 0.15);
+}
+
+.usage-resource-exhausted .usage-progress-fill,
+.usage-progress-fill.usage-progress-full {
+  background: linear-gradient(90deg, #ff536d, #e52649);
+}
+
+/* Cerca del límite */
+
+.usage-resource-near-limit .usage-resource-numbers .usage-resource-percentage,
+.usage-resource-near-limit .usage-resource-status {
+  color: #f3b55e;
+}
+
+.usage-progress-fill.usage-progress-warning {
+  background: linear-gradient(90deg, #f3b55e, #e99831);
+}
+
+/* Pie de información */
+
+.usage-footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 19px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(143, 177, 188, 0.12);
+}
+
+.usage-footer-icon {
+  color: #7f9ba6;
+  font-size: 14px;
+}
+
+.usage-footer p {
+  margin: 0;
+  color: #849ba5;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* Estados de carga y error */
+
+.usage-card .subscription-message,
+.usage-card > p {
+  color: #a7bac4;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.usage-card .subscription-error {
+  color: #ff8494;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1050px) {
+  .subscription-top {
+    gap: 20px;
+  }
+
+  .subscription-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .usage-resources {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .usage-limit-alert {
+    flex-wrap: wrap;
+  }
+
+  .usage-upgrade-button {
+    margin-left: 59px;
+  }
+}
+
+@media (max-width: 650px) {
+  .subscription-card,
+  .usage-card {
+    padding: 17px;
+    border-radius: 16px;
+  }
+
+  .subscription-top {
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .subscription-main {
+    gap: 12px;
+  }
+
+  .subscription-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    font-size: 23px;
+  }
+
+  .subscription-information h2 {
+    font-size: 23px;
+  }
+
+  .subscription-information p {
+    font-size: 12px;
+  }
+
+  .subscription-details {
+    align-items: flex-start;
+    width: 100%;
+    text-align: left;
+  }
+
+  .renewal-label {
+    justify-content: flex-start;
+  }
+
+  .subscription-features {
+    gap: 13px 10px;
+    margin-top: 20px;
+    padding-top: 17px;
+  }
+
+  .subscription-feature {
+    align-items: flex-start;
+    font-size: 10px;
+  }
+
+  .feature-icon {
+    width: 27px;
+    height: 27px;
+    font-size: 14px;
+  }
+
+  .subscription-actions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 17px;
+  }
+
+  .subscription-action {
+    padding: 13px;
+  }
+
+  .usage-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .usage-heading h2 {
+    font-size: 18px;
+  }
+
+  .usage-period {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .usage-resources {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding-top: 14px;
+  }
+
+  .usage-resource {
+    padding: 15px;
+  }
+
+  .usage-resource-numbers strong {
+    font-size: 19px;
+  }
+
+  .usage-limit-alert {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .usage-limit-alert-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 20px;
+  }
+
+  .usage-limit-alert-content {
+    flex-basis: calc(100% - 50px);
+  }
+
+  .usage-limit-alert-content h3 {
+    font-size: 14px;
+  }
+
+  .usage-upgrade-button {
+    width: 100%;
+    margin: 5px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subscription-action,
+  .usage-resource,
+  .usage-progress-fill,
+  .usage-upgrade-button {
+    transition: none;
+  }
+}

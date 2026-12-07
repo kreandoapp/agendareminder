@@ -24,7 +24,6 @@
     color 0.2s ease;
 }
 
-
 /* =========================================================
    HEADER
 ========================================================= */
@@ -42,15 +41,12 @@
 
   padding: 14px 16px;
 
-  border-bottom:
-    1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 
-  background:
-    var(--color-surface);
+  background: var(--color-surface);
 
   box-sizing: border-box;
 }
-
 
 .calendar-navigation {
   display: flex;
@@ -60,18 +56,14 @@
   gap: 7px;
 }
 
-
 .calendar-nav-button,
 .calendar-today-button,
 .calendar-view-switcher button {
-  border:
-    1px solid var(--color-border);
+  border: 1px solid var(--color-border);
 
-  background:
-    var(--color-surface-secondary);
+  background: var(--color-surface-secondary);
 
-  color:
-    var(--color-text-secondary);
+  color: var(--color-text-secondary);
 
   font-family: inherit;
 
@@ -83,20 +75,15 @@
     color 0.15s ease;
 }
 
-
 .calendar-nav-button:hover,
 .calendar-today-button:hover,
 .calendar-view-switcher button:hover {
-  background:
-    var(--color-primary-soft);
+  background: var(--color-primary-soft);
 
-  border-color:
-    var(--color-primary);
+  border-color: var(--color-primary);
 
-  color:
-    var(--color-text);
+  color: var(--color-text);
 }
-
 
 .calendar-nav-button {
   width: 36px;
@@ -116,7 +103,6 @@
   line-height: 1;
 }
 
-
 .calendar-today-button {
   height: 36px;
 
@@ -129,10 +115,8 @@
   font-weight: 700;
 }
 
-
 .calendar-current-title {
-  color:
-    var(--color-text);
+  color: var(--color-text);
 
   font-size: 15px;
 
@@ -145,7 +129,6 @@
   white-space: nowrap;
 }
 
-
 .calendar-view-switcher {
   display: flex;
 
@@ -153,7 +136,6 @@
 
   gap: 4px;
 }
-
 
 .calendar-view-switcher button {
   min-width: 54px;
@@ -169,18 +151,13 @@
   font-weight: 700;
 }
 
-
 .calendar-view-switcher button.active {
-  border-color:
-    rgba(34, 197, 94, 0.45);
+  border-color: rgba(34, 197, 94, 0.45);
 
-  background:
-    var(--color-primary-soft);
+  background: var(--color-primary-soft);
 
-  color:
-    var(--color-primary);
+  color: var(--color-primary);
 }
-
 
 /* =========================================================
    👤 EMPLOYEE FILTER
@@ -197,11 +174,9 @@
 
   padding: 11px 18px;
 
-  border-bottom:
-    1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 
-  background:
-    var(--color-surface);
+  background: var(--color-surface);
 
   box-sizing: border-box;
 
@@ -209,7 +184,6 @@
     background-color 0.2s ease,
     border-color 0.2s ease;
 }
-
 
 .calendar-employee-filter-label {
   display: inline-flex;
@@ -220,8 +194,7 @@
 
   flex: 0 0 auto;
 
-  color:
-    var(--color-text-secondary);
+  color: var(--color-text-secondary);
 
   font-size: 11px;
 
@@ -230,13 +203,11 @@
   white-space: nowrap;
 }
 
-
 .calendar-employee-filter-label-icon {
   font-size: 14px;
 
   line-height: 1;
 }
-
 
 .calendar-employee-picker {
   position: relative;
@@ -245,7 +216,6 @@
 
   max-width: 100%;
 }
-
 
 .calendar-employee-picker-trigger {
   width: 100%;
@@ -284,19 +254,14 @@
     box-shadow 0.15s ease;
 }
 
-
 .calendar-employee-picker-trigger:hover,
 .calendar-employee-picker-trigger.open {
-  border-color:
-    rgba(34, 197, 94, 0.55);
+  border-color: rgba(34, 197, 94, 0.55);
 
-  background:
-    var(--color-surface);
+  background: var(--color-surface);
 
-  box-shadow:
-    0 0 0 3px var(--color-primary-soft);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
 }
-
 
 .calendar-employee-picker-current {
   min-width: 0;
@@ -307,7 +272,6 @@
 
   gap: 9px;
 }
-
 
 .calendar-employee-picker-avatar,
 .calendar-employee-option-avatar {
@@ -333,19 +297,14 @@
   line-height: 1;
 }
 
-
 .calendar-employee-picker-avatar.all,
 .calendar-employee-option-avatar.all {
-  background:
-    var(--color-primary-soft);
+  background: var(--color-primary-soft);
 
-  color:
-    var(--color-primary);
+  color: var(--color-primary);
 
-  box-shadow:
-    none;
+  box-shadow: none;
 }
-
 
 .calendar-employee-picker-text {
   min-width: 0;
@@ -357,7 +316,6 @@
   gap: 2px;
 }
 
-
 .calendar-employee-picker-text strong {
   overflow: hidden;
 
@@ -365,54 +323,42 @@
 
   white-space: nowrap;
 
-  color:
-    var(--color-text);
+  color: var(--color-text);
 
   font-size: 11px;
 
   font-weight: 750;
 }
 
-
 .calendar-employee-picker-text small {
-  color:
-    var(--color-text-muted);
+  color: var(--color-text-muted);
 
   font-size: 9px;
 
   font-weight: 600;
 }
 
-
 .calendar-employee-picker-chevron {
   flex: 0 0 auto;
 
-  color:
-    var(--color-text-muted);
+  color: var(--color-text-muted);
 
   font-size: 17px;
 
   line-height: 1;
 
-  transform:
-    translateY(-2px);
+  transform: translateY(-2px);
 
   transition:
     transform 0.15s ease,
     color 0.15s ease;
 }
 
+.calendar-employee-picker-trigger.open .calendar-employee-picker-chevron {
+  color: var(--color-primary);
 
-.calendar-employee-picker-trigger.open
-.calendar-employee-picker-chevron {
-  color:
-    var(--color-primary);
-
-  transform:
-    rotate(180deg)
-    translateY(2px);
+  transform: rotate(180deg) translateY(2px);
 }
-
 
 .calendar-employee-picker-menu {
   position: absolute;
@@ -437,16 +383,12 @@
 
   background: var(--color-surface);
 
-  box-shadow:
-    0 18px 45px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.14);
 
   box-sizing: border-box;
 
-  animation:
-    employeePickerIn
-    0.14s ease-out;
+  animation: employeePickerIn 0.14s ease-out;
 }
-
 
 .calendar-employee-picker-heading {
   display: flex;
@@ -457,8 +399,7 @@
 
   padding: 8px 9px 7px;
 
-  color:
-    var(--color-text-muted);
+  color: var(--color-text-muted);
 
   font-size: 9px;
 
@@ -466,7 +407,6 @@
 
   letter-spacing: 0.7px;
 }
-
 
 .calendar-employee-picker-heading span:last-child {
   min-width: 20px;
@@ -480,17 +420,14 @@
 
   border-radius: 99px;
 
-  background:
-    var(--color-surface-secondary);
+  background: var(--color-surface-secondary);
 
-  color:
-    var(--color-text-secondary);
+  color: var(--color-text-secondary);
 
   font-size: 9px;
 
   letter-spacing: 0;
 }
-
 
 .calendar-employee-option {
   width: 100%;
@@ -521,28 +458,20 @@
 
   box-sizing: border-box;
 
-  transition:
-    background-color 0.12s ease;
+  transition: background-color 0.12s ease;
 }
-
 
 .calendar-employee-option:hover {
-  background:
-    var(--color-surface-secondary);
+  background: var(--color-surface-secondary);
 }
-
 
 .calendar-employee-option.selected {
-  background:
-    var(--color-primary-soft);
+  background: var(--color-primary-soft);
 }
-
 
 .calendar-employee-option.selected:hover {
-  background:
-    var(--color-primary-soft);
+  background: var(--color-primary-soft);
 }
-
 
 .calendar-employee-option-info {
   min-width: 0;
@@ -556,7 +485,6 @@
   gap: 2px;
 }
 
-
 .calendar-employee-option-info strong {
   overflow: hidden;
 
@@ -564,24 +492,20 @@
 
   white-space: nowrap;
 
-  color:
-    var(--color-text);
+  color: var(--color-text);
 
   font-size: 11px;
 
   font-weight: 700;
 }
 
-
 .calendar-employee-option-info small {
-  color:
-    var(--color-text-muted);
+  color: var(--color-text-muted);
 
   font-size: 9px;
 
   font-weight: 600;
 }
-
 
 .calendar-employee-option-check {
   width: 22px;
@@ -596,51 +520,38 @@
 
   border-radius: 50%;
 
-  color:
-    var(--color-primary);
+  color: var(--color-primary);
 
   font-size: 13px;
 
   font-weight: 900;
 }
 
-
 .calendar-employee-options-divider {
   height: 1px;
 
   margin: 5px 8px;
 
-  background:
-    var(--color-border);
+  background: var(--color-border);
 }
 
-
 @keyframes employeePickerIn {
-
   from {
     opacity: 0;
 
-    transform:
-      translateY(-4px)
-      scale(0.99);
+    transform: translateY(-4px) scale(0.99);
   }
 
   to {
     opacity: 1;
 
-    transform:
-      translateY(0)
-      scale(1);
+    transform: translateY(0) scale(1);
   }
-
 }
 
-
-[data-theme="dark"] .calendar-employee-picker-menu {
-  box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.42);
+[data-theme='dark'] .calendar-employee-picker-menu {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
 }
-
 
 /* =========================================================
    👥 EMPLOYEE DAY GRID
@@ -653,10 +564,8 @@
 
   overflow-y: hidden;
 
-  background:
-    var(--color-surface);
+  background: var(--color-surface);
 }
-
 
 .employee-day-grid.empty {
   min-height: 420px;
@@ -667,7 +576,6 @@
 
   justify-content: center;
 }
-
 
 .employee-day-empty {
   padding: 40px;
@@ -680,35 +588,28 @@
 
   gap: 8px;
 
-  color:
-    var(--color-text-secondary);
+  color: var(--color-text-secondary);
 
   text-align: center;
 }
 
-
 .employee-day-empty strong {
-  color:
-    var(--color-text);
+  color: var(--color-text);
 
   font-size: 14px;
 }
 
-
 .employee-day-empty span {
-  color:
-    var(--color-text-muted);
+  color: var(--color-text-muted);
 
   font-size: 12px;
 }
-
 
 .business-closed-lock {
   font-size: 24px;
 
   line-height: 1;
 }
-
 
 /* =========================================================
    👥 EMPLOYEE HEADER
@@ -717,32 +618,22 @@
 .employee-day-header {
   display: grid;
 
-  grid-template-columns:
-    72px repeat(
-      var(--employee-count),
-      minmax(260px, 1fr)
-    );
+  grid-template-columns: 72px repeat(var(--employee-count), minmax(260px, 1fr));
 
   min-width: max-content;
 
-  border-bottom:
-    1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 
-  background:
-    var(--color-surface);
+  background: var(--color-surface);
 }
-
 
 .employee-time-header {
   min-height: 88px;
 
-  border-right:
-    1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
 
-  background:
-    var(--color-surface);
+  background: var(--color-surface);
 }
-
 
 .employee-column-header {
   min-height: 88px;
@@ -757,20 +648,16 @@
 
   gap: 12px;
 
-  border-right:
-    1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
 
   box-sizing: border-box;
 
-  background:
-    var(--color-surface);
+  background: var(--color-surface);
 }
-
 
 .employee-column-header:last-child {
   border-right: 0;
 }
-
 
 /* =========================================================
    👤 AVATAR
@@ -801,7 +688,6 @@
   box-sizing: border-box;
 }
 
-
 /* =========================================================
    👤 INFO
 ========================================================= */
@@ -816,7 +702,6 @@
   gap: 4px;
 }
 
-
 .employee-column-info strong {
   overflow: hidden;
 
@@ -824,24 +709,20 @@
 
   white-space: nowrap;
 
-  color:
-    var(--color-text);
+  color: var(--color-text);
 
   font-size: 14px;
 
   font-weight: 750;
 }
 
-
 .employee-column-info span {
-  color:
-    var(--color-text-secondary);
+  color: var(--color-text-secondary);
 
   font-size: 11px;
 
   font-weight: 600;
 }
-
 
 /* =========================================================
    🟢 EMPLOYEE STATUS
@@ -852,16 +733,13 @@
 
   padding: 4px 7px;
 
-  border:
-    1px solid rgba(34, 197, 94, 0.35);
+  border: 1px solid rgba(34, 197, 94, 0.35);
 
   border-radius: 5px;
 
-  background:
-    rgba(34, 197, 94, 0.08);
+  background: rgba(34, 197, 94, 0.08);
 
-  color:
-    var(--color-success);
+  color: var(--color-success);
 
   font-size: 9px;
 
@@ -870,7 +748,6 @@
   text-transform: uppercase;
 }
 
-
 /* =========================================================
    🕐 EMPLOYEE DAY BODY
 ========================================================= */
@@ -878,27 +755,19 @@
 .employee-day-body {
   display: grid;
 
-  grid-template-columns:
-    72px repeat(
-      var(--employee-count),
-      minmax(260px, 1fr)
-    );
+  grid-template-columns: 72px repeat(var(--employee-count), minmax(260px, 1fr));
 
   min-width: max-content;
 }
 
-
 .employee-time-axis {
-  border-right:
-    1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
 
-  background:
-    var(--color-surface-secondary);
+  background: var(--color-surface-secondary);
 }
 
-
 .employee-time-label {
-  height: 56px;
+  height: var(--slot-height, 56px);
 
   padding-right: 10px;
 
@@ -912,17 +781,14 @@
 
   box-sizing: border-box;
 
-  border-bottom:
-    1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 
-  color:
-    var(--color-text-muted);
+  color: var(--color-text-muted);
 
   font-size: 10px;
 
   font-weight: 600;
 }
-
 
 /* =========================================================
    👤 EMPLOYEE COLUMN
@@ -933,18 +799,14 @@
 
   min-width: 260px;
 
-  border-right:
-    1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
 
-  background:
-    var(--color-surface);
+  background: var(--color-surface);
 }
-
 
 .employee-day-column:last-child {
   border-right: 0;
 }
-
 
 /* =========================================================
    🕐 EMPLOYEE CELLS
@@ -955,32 +817,26 @@
 
   width: 100%;
 
-  height: 56px;
+  height: var(--slot-height, 56px);
 
   padding: 0;
 
   border: 0;
 
-  border-bottom:
-    1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 
-  background:
-    var(--color-surface);
+  background: var(--color-surface);
 
   cursor: pointer;
 
-  transition:
-    background-color 0.12s ease;
+  transition: background-color 0.12s ease;
 
   box-sizing: border-box;
 }
 
-
 .employee-time-cell:hover {
-  background:
-    var(--color-primary-soft);
+  background: var(--color-primary-soft);
 }
-
 
 /* =========================================================
    📅 APPOINTMENT CARD
@@ -994,21 +850,17 @@
 
   z-index: 5;
 
-  padding:
-    7px 8px 7px 38px;
+  padding: 7px 8px 7px 38px;
 
   overflow: hidden;
 
-  border:
-    1px solid rgba(34, 197, 94, 0.42);
+  border: 1px solid rgba(34, 197, 94, 0.42);
 
   border-radius: 8px;
 
-  background:
-    rgba(34, 197, 94, 0.13);
+  background: rgba(34, 197, 94, 0.13);
 
-  color:
-    var(--color-text);
+  color: var(--color-text);
 
   text-align: left;
 
@@ -1021,29 +873,23 @@
     border-color 0.15s ease;
 }
 
-
 .appointment-card:hover {
-  background:
-    rgba(34, 197, 94, 0.20);
+  background: rgba(34, 197, 94, 0.2);
 
-  border-color:
-    rgba(34, 197, 94, 0.60);
+  border-color: rgba(34, 197, 94, 0.6);
 }
-
 
 .appointment-card > span {
   display: block;
 
   margin-top: 4px;
 
-  color:
-    var(--color-success);
+  color: var(--color-success);
 
   font-size: 9px;
 
   font-weight: 600;
 }
-
 
 .appointment-employee {
   display: flex;
@@ -1053,7 +899,6 @@
   min-width: 0;
 }
 
-
 .appointment-employee strong {
   overflow: hidden;
 
@@ -1061,14 +906,12 @@
 
   white-space: nowrap;
 
-  color:
-    var(--color-text);
+  color: var(--color-text);
 
   font-size: 10px;
 
   font-weight: 750;
 }
-
 
 .appointment-employee-avatar {
   position: absolute;
@@ -1097,22 +940,19 @@
   font-weight: 800;
 }
 
-
 /* =========================================================
    🔒 CERRADO — SEMANA
 ========================================================= */
 
 .business-closed-header {
-  background:
-    repeating-linear-gradient(
-      -45deg,
-      var(--color-surface),
-      var(--color-surface) 8px,
-      var(--color-surface-secondary) 8px,
-      var(--color-surface-secondary) 16px
-    );
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-surface),
+    var(--color-surface) 8px,
+    var(--color-surface-secondary) 8px,
+    var(--color-surface-secondary) 16px
+  );
 }
-
 
 .business-closed-label {
   display: inline-flex;
@@ -1127,11 +967,9 @@
 
   border-radius: 5px;
 
-  background:
-    rgba(127, 127, 127, 0.08);
+  background: rgba(127, 127, 127, 0.08);
 
-  color:
-    var(--color-text-muted);
+  color: var(--color-text-muted);
 
   font-size: 9px;
 
@@ -1142,53 +980,45 @@
   letter-spacing: 0.4px;
 }
 
-
 .business-closed-column {
   position: relative;
 
-  background:
-    repeating-linear-gradient(
-      -45deg,
-      var(--color-surface-secondary),
-      var(--color-surface-secondary) 8px,
-      var(--color-bg) 8px,
-      var(--color-bg) 16px
-    );
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-surface-secondary),
+    var(--color-surface-secondary) 8px,
+    var(--color-bg) 8px,
+    var(--color-bg) 16px
+  );
 }
 
-
 .business-closed-cell {
-  background:
-    repeating-linear-gradient(
-      -45deg,
-      var(--color-surface-secondary),
-      var(--color-surface-secondary) 8px,
-      var(--color-bg) 8px,
-      var(--color-bg) 16px
-    ) !important;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-surface-secondary),
+    var(--color-surface-secondary) 8px,
+    var(--color-bg) 8px,
+    var(--color-bg) 16px
+  ) !important;
 
   cursor: not-allowed !important;
 
   opacity: 0.45;
 }
 
-
 .business-closed-cell:hover {
-  background:
-    repeating-linear-gradient(
-      -45deg,
-      var(--color-surface-secondary),
-      var(--color-surface-secondary) 8px,
-      var(--color-bg) 8px,
-      var(--color-bg) 16px
-    ) !important;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-surface-secondary),
+    var(--color-surface-secondary) 8px,
+    var(--color-bg) 8px,
+    var(--color-bg) 16px
+  ) !important;
 }
-
 
 .time-cell:disabled {
   cursor: not-allowed;
 }
-
 
 .business-closed-overlay {
   position: absolute;
@@ -1209,22 +1039,18 @@
 
   pointer-events: none;
 
-  color:
-    var(--color-text-muted);
+  color: var(--color-text-muted);
 }
-
 
 .business-closed-overlay .business-closed-lock {
   font-size: 24px;
 }
-
 
 .business-closed-overlay strong {
   font-size: 12px;
 
   font-weight: 650;
 }
-
 
 /* =========================================================
    📅 WEEK GRID
@@ -1237,37 +1063,26 @@
 
   overflow-y: hidden;
 
-  background:
-    var(--color-surface);
+  background: var(--color-surface);
 }
-
 
 .time-grid-header {
   display: grid;
 
-  grid-template-columns:
-    72px repeat(
-      var(--day-count),
-      minmax(150px, 1fr)
-    );
+  grid-template-columns: 72px repeat(var(--day-count), minmax(150px, 1fr));
 
   min-width: max-content;
 
-  border-bottom:
-    1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 
-  background:
-    var(--color-surface);
+  background: var(--color-surface);
 }
-
 
 .time-axis-header {
   min-height: 68px;
 
-  border-right:
-    1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
 }
-
 
 .day-header {
   min-height: 68px;
@@ -1284,21 +1099,17 @@
 
   gap: 4px;
 
-  border-right:
-    1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
 
   box-sizing: border-box;
 }
-
 
 .day-header:last-child {
   border-right: 0;
 }
 
-
 .day-header-name {
-  color:
-    var(--color-text-secondary);
+  color: var(--color-text-secondary);
 
   font-size: 10px;
 
@@ -1307,28 +1118,21 @@
   text-transform: uppercase;
 }
 
-
 .day-header-number {
-  color:
-    var(--color-text);
+  color: var(--color-text);
 
   font-size: 18px;
 
   font-weight: 800;
 }
 
-
 .day-header.today {
-  background:
-    var(--color-primary-soft);
+  background: var(--color-primary-soft);
 }
-
 
 .day-header.today .day-header-number {
-  color:
-    var(--color-primary);
+  color: var(--color-primary);
 }
-
 
 /* =========================================================
    WEEK BODY
@@ -1337,27 +1141,19 @@
 .time-grid-body {
   display: grid;
 
-  grid-template-columns:
-    72px repeat(
-      var(--day-count),
-      minmax(150px, 1fr)
-    );
+  grid-template-columns: 72px repeat(var(--day-count), minmax(150px, 1fr));
 
   min-width: max-content;
 }
 
-
 .time-axis {
-  border-right:
-    1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
 
-  background:
-    var(--color-surface-secondary);
+  background: var(--color-surface-secondary);
 }
 
-
 .time-label {
-  height: 56px;
+  height: var(--slot-height, 56px);
 
   padding-right: 10px;
 
@@ -1371,67 +1167,54 @@
 
   box-sizing: border-box;
 
-  border-bottom:
-    1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 
-  color:
-    var(--color-text-muted);
+  color: var(--color-text-muted);
 
   font-size: 10px;
 
   font-weight: 600;
 }
 
-
 .day-column {
   position: relative;
 
   min-width: 150px;
 
-  border-right:
-    1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
 
-  background:
-    var(--color-surface);
+  background: var(--color-surface);
 }
-
 
 .day-column:last-child {
   border-right: 0;
 }
-
 
 .time-cell {
   display: block;
 
   width: 100%;
 
-  height: 56px;
+  height: var(--slot-height, 56px);
 
   padding: 0;
 
   border: 0;
 
-  border-bottom:
-    1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 
-  background:
-    var(--color-surface);
+  background: var(--color-surface);
 
   cursor: pointer;
 
   box-sizing: border-box;
 
-  transition:
-    background-color 0.12s ease;
+  transition: background-color 0.12s ease;
 }
-
 
 .time-cell:hover {
-  background:
-    var(--color-primary-soft);
+  background: var(--color-primary-soft);
 }
-
 
 /* =========================================================
    📅 MES
@@ -1440,13 +1223,10 @@
 .month-grid {
   display: grid;
 
-  grid-template-columns:
-    repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
 
-  background:
-    var(--color-surface);
+  background: var(--color-surface);
 }
-
 
 .month-weekday {
   min-height: 38px;
@@ -1457,23 +1237,18 @@
 
   justify-content: center;
 
-  border-right:
-    1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
 
-  border-bottom:
-    1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 
-  background:
-    var(--color-surface-secondary);
+  background: var(--color-surface-secondary);
 
-  color:
-    var(--color-text-secondary);
+  color: var(--color-text-secondary);
 
   font-size: 11px;
 
   font-weight: 700;
 }
-
 
 .month-cell {
   min-height: 120px;
@@ -1492,17 +1267,13 @@
 
   border: 0;
 
-  border-right:
-    1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
 
-  border-bottom:
-    1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 
-  background:
-    var(--color-surface);
+  background: var(--color-surface);
 
-  color:
-    var(--color-text);
+  color: var(--color-text);
 
   text-align: left;
 
@@ -1511,18 +1282,13 @@
   box-sizing: border-box;
 }
 
-
 .month-cell:hover {
-  background:
-    var(--color-primary-soft);
+  background: var(--color-primary-soft);
 }
-
 
 .month-cell.today {
-  background:
-    var(--color-primary-soft);
+  background: var(--color-primary-soft);
 }
-
 
 .month-day-number {
   width: 26px;
@@ -1535,62 +1301,50 @@
 
   border-radius: 50%;
 
-  color:
-    var(--color-text-secondary);
+  color: var(--color-text-secondary);
 
   font-size: 12px;
 
   font-weight: 700;
 }
 
-
 .month-cell.today .month-day-number {
-  background:
-    var(--color-primary);
+  background: var(--color-primary);
 
-  color:
-    #ffffff;
+  color: #ffffff;
 }
-
 
 /* =========================================================
    🔒 MES — CERRADO
 ========================================================= */
 
 .business-closed-month {
-  background:
-    repeating-linear-gradient(
-      -45deg,
-      var(--color-surface-secondary),
-      var(--color-surface-secondary) 8px,
-      var(--color-bg) 8px,
-      var(--color-bg) 16px
-    ) !important;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-surface-secondary),
+    var(--color-surface-secondary) 8px,
+    var(--color-bg) 8px,
+    var(--color-bg) 16px
+  ) !important;
 
-  color:
-    var(--color-text-muted);
+  color: var(--color-text-muted);
 
   cursor: not-allowed;
 }
 
-
 .business-closed-month:hover {
-  background:
-    repeating-linear-gradient(
-      -45deg,
-      var(--color-surface-secondary),
-      var(--color-surface-secondary) 8px,
-      var(--color-bg) 8px,
-      var(--color-bg) 16px
-    ) !important;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-surface-secondary),
+    var(--color-surface-secondary) 8px,
+    var(--color-bg) 8px,
+    var(--color-bg) 16px
+  ) !important;
 }
-
 
 .business-closed-month .month-day-number {
-  color:
-    var(--color-text-muted);
+  color: var(--color-text-muted);
 }
-
 
 .month-closed-label {
   margin-top: 2px;
@@ -1599,17 +1353,14 @@
 
   border-radius: 5px;
 
-  background:
-    rgba(127, 127, 127, 0.08);
+  background: rgba(127, 127, 127, 0.08);
 
-  color:
-    var(--color-text-muted);
+  color: var(--color-text-muted);
 
   font-size: 9px;
 
   font-weight: 700;
 }
-
 
 /* =========================================================
    📅 CITAS MES
@@ -1626,16 +1377,13 @@
 
   white-space: nowrap;
 
-  border:
-    1px solid rgba(34, 197, 94, 0.42);
+  border: 1px solid rgba(34, 197, 94, 0.42);
 
   border-radius: 6px;
 
-  background:
-    rgba(34, 197, 94, 0.13);
+  background: rgba(34, 197, 94, 0.13);
 
-  color:
-    var(--color-success);
+  color: var(--color-success);
 
   font-size: 10px;
 
@@ -1646,12 +1394,9 @@
   cursor: pointer;
 }
 
-
 .month-appointment:hover {
-  background:
-    rgba(34, 197, 94, 0.20);
+  background: rgba(34, 197, 94, 0.2);
 }
-
 
 /* =========================================================
    🔄 REFRESH
@@ -1667,25 +1412,20 @@
 
   padding: 9px 13px;
 
-  border:
-    1px solid var(--color-border);
+  border: 1px solid var(--color-border);
 
   border-radius: 8px;
 
-  background:
-    var(--color-surface);
+  background: var(--color-surface);
 
-  color:
-    var(--color-text-secondary);
+  color: var(--color-text-secondary);
 
   font-size: 11px;
 
   font-weight: 600;
 
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
-
 
 /* =========================================================
    ⏳ LOADING
@@ -1708,20 +1448,16 @@
 
   box-sizing: border-box;
 
-  border:
-    1px solid var(--color-border);
+  border: 1px solid var(--color-border);
 
   border-radius: 16px;
 
-  background:
-    var(--color-surface);
+  background: var(--color-surface);
 
-  color:
-    var(--color-text);
+  color: var(--color-text);
 
   text-align: center;
 }
-
 
 .calendar-loading-icon {
   width: 72px;
@@ -1734,47 +1470,38 @@
   align-items: center;
   justify-content: center;
 
-  border:
-    1px solid var(--color-border);
+  border: 1px solid var(--color-border);
 
   border-radius: 18px;
 
-  background:
-    var(--color-surface-secondary);
+  background: var(--color-surface-secondary);
 
   font-size: 30px;
 }
 
-
 .calendar-loading h2 {
   margin: 0;
 
-  color:
-    var(--color-text);
+  color: var(--color-text);
 
   font-size: 18px;
 }
 
-
 .calendar-loading p {
   margin: 7px 0 15px;
 
-  color:
-    var(--color-text-secondary);
+  color: var(--color-text-secondary);
 
   font-size: 12px;
 }
 
-
 .calendar-loading > span {
   margin-top: 9px;
 
-  color:
-    var(--color-text-muted);
+  color: var(--color-text-muted);
 
   font-size: 10px;
 }
-
 
 .calendar-loading-bar {
   width: 180px;
@@ -1785,10 +1512,8 @@
 
   border-radius: 99px;
 
-  background:
-    var(--color-border);
+  background: var(--color-border);
 }
-
 
 .calendar-loading-progress {
   width: 45%;
@@ -1797,85 +1522,65 @@
 
   border-radius: inherit;
 
-  background:
-    var(--color-primary);
+  background: var(--color-primary);
 
-  animation:
-    calendar-loading-animation
-    1.2s ease-in-out infinite;
+  animation: calendar-loading-animation 1.2s ease-in-out infinite;
 }
 
-
 @keyframes calendar-loading-animation {
-
   0% {
-    transform:
-      translateX(-100%);
+    transform: translateX(-100%);
   }
 
   100% {
-    transform:
-      translateX(350%);
+    transform: translateX(350%);
   }
-
 }
-
 
 /* =========================================================
    📱 TABLET
 ========================================================= */
 
 @media (max-width: 900px) {
-
   .calendar-header {
     grid-template-columns: 1fr;
 
     gap: 10px;
   }
 
-
   .calendar-current-title {
     order: -1;
   }
-
 
   .calendar-navigation {
     justify-content: center;
   }
 
-
   .calendar-view-switcher {
     justify-content: center;
   }
 
-
   .calendar-employee-filter {
     justify-content: center;
   }
-
 }
-
 
 /* =========================================================
    📱 MOBILE
 ========================================================= */
 
 @media (max-width: 600px) {
-
   .calendar {
     border-radius: 12px;
   }
-
 
   .calendar-header {
     padding: 12px;
   }
 
-
   .calendar-current-title {
     font-size: 13px;
   }
-
 
   .calendar-employee-filter {
     align-items: stretch;
@@ -1887,16 +1592,13 @@
     padding: 11px 12px;
   }
 
-
   .calendar-employee-filter-label {
     font-size: 10px;
   }
 
-
   .calendar-employee-picker {
     width: 100%;
   }
-
 
   .calendar-employee-picker-trigger {
     min-height: 46px;
@@ -1904,17 +1606,13 @@
     border-radius: 10px;
   }
 
-
   .calendar-employee-picker-menu {
-    max-height:
-      min(330px, 55vh);
+    max-height: min(330px, 55vh);
 
     border-radius: 12px;
 
-    box-shadow:
-      0 16px 40px rgba(0, 0, 0, 0.16);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
   }
-
 
   /* =======================================================
      EMPLOYEE DAY
@@ -1922,25 +1620,18 @@
 
   .employee-day-header,
   .employee-day-body {
-    grid-template-columns:
-      58px repeat(
-        var(--employee-count),
-        minmax(240px, 1fr)
-      );
+    grid-template-columns: 58px repeat(var(--employee-count), minmax(240px, 1fr));
   }
-
 
   .employee-time-header {
     min-height: 82px;
   }
-
 
   .employee-column-header {
     min-height: 82px;
 
     padding: 10px;
   }
-
 
   .employee-column-avatar {
     width: 38px;
@@ -1952,26 +1643,21 @@
     font-size: 12px;
   }
 
-
   .employee-column-info strong {
     font-size: 12px;
   }
-
 
   .employee-column-info span {
     font-size: 10px;
   }
 
-
   .employee-column-status {
     display: none;
   }
 
-
   .employee-day-column {
     min-width: 240px;
   }
-
 
   .employee-time-label {
     padding-right: 7px;
@@ -1979,11 +1665,9 @@
     font-size: 9px;
   }
 
-
   .employee-time-cell {
-    height: 56px;
+    height: var(--slot-height, 56px);
   }
-
 
   .appointment-card {
     left: 4px;
@@ -1992,7 +1676,6 @@
 
     padding-left: 35px;
   }
-
 
   .appointment-employee-avatar {
     left: -27px;
@@ -2006,25 +1689,18 @@
     font-size: 7px;
   }
 
-
   /* =====================================================
      WEEK
   ===================================================== */
 
   .time-grid-header,
   .time-grid-body {
-    grid-template-columns:
-      58px repeat(
-        var(--day-count),
-        minmax(150px, 1fr)
-      );
+    grid-template-columns: 58px repeat(var(--day-count), minmax(150px, 1fr));
   }
-
 
   .time-axis-header {
     min-height: 64px;
   }
-
 
   .day-header {
     min-height: 64px;
@@ -2032,18 +1708,15 @@
     padding: 7px;
   }
 
-
   .day-header-number {
     font-size: 15px;
   }
-
 
   .time-label {
     padding-right: 7px;
 
     font-size: 9px;
   }
-
 
   /* =====================================================
      MONTH
@@ -2055,7 +1728,6 @@
     padding: 5px;
   }
 
-
   .month-day-number {
     width: 23px;
     height: 23px;
@@ -2063,33 +1735,27 @@
     font-size: 10px;
   }
 
-
   .month-closed-label {
     font-size: 8px;
 
     padding: 2px 4px;
   }
 
-
   .month-appointment {
     padding: 4px 5px;
 
     font-size: 9px;
   }
-
 }
-
 
 /* =========================================================
    📱 SMALL PHONES
 ========================================================= */
 
 @media (max-width: 380px) {
-
   .calendar-header {
     gap: 8px;
   }
-
 
   .calendar-nav-button {
     width: 34px;
@@ -2097,13 +1763,11 @@
     height: 34px;
   }
 
-
   .calendar-today-button {
     height: 34px;
 
     padding: 0 10px;
   }
-
 
   .calendar-view-switcher button {
     min-width: 48px;
@@ -2111,36 +1775,29 @@
     padding: 0 8px;
   }
 
-
   .calendar-current-title {
     font-size: 12px;
   }
-
 
   .calendar-employee-picker-text strong {
     font-size: 10px;
   }
 
-
   .calendar-employee-picker-text small {
     font-size: 8px;
   }
-
 
   .calendar-employee-option-info strong {
     font-size: 10px;
   }
 
-
   .calendar-employee-option-info small {
     font-size: 8px;
   }
 
-
   .employee-column-header {
     padding: 9px;
   }
-
 
   .employee-column-avatar {
     width: 34px;
@@ -2150,39 +1807,29 @@
     min-height: 34px;
   }
 
-
   .month-cell {
     min-height: 78px;
 
     padding: 4px;
   }
 
-
   .month-appointment {
     font-size: 8px;
   }
-
 }
-
 
 /* =========================================================
    ♿ ACCESSIBILITY
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
   .calendar *,
   .calendar *::before,
   .calendar *::after {
+    animation-duration: 0.01ms !important;
 
-    animation-duration:
-      0.01ms !important;
+    animation-iteration-count: 1 !important;
 
-    animation-iteration-count:
-      1 !important;
-
-    transition-duration:
-      0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
-
 }

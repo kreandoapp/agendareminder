@@ -8,19 +8,13 @@ export default function SubscriptionPage({
   return (
     <div className="subscription-page">
       <section className="subscription-card">
-        <div className="subscription-logo">
-          W
-        </div>
+        <div className="subscription-logo">W</div>
 
-        <h1 className="subscription-title">
-          Suscripción
-        </h1>
+        <h1 className="subscription-title">Suscripción</h1>
 
         {hasSubscriptionAccess ? (
           <>
-            <p className="subscription-description">
-              Tu cuenta tiene acceso a Wilbuk.
-            </p>
+            <p className="subscription-description">Tu cuenta tiene acceso a Wilbuk.</p>
 
             <button
               type="button"
@@ -33,8 +27,8 @@ export default function SubscriptionPage({
         ) : (
           <>
             <p className="subscription-description">
-              Tu cuenta todavía no tiene una suscripción activa.
-              Elegí un plan para continuar utilizando Wilbuk.
+              Tu cuenta todavía no tiene una suscripción activa. Elegí un plan para
+              continuar utilizando Wilbuk.
             </p>
 
             <button
@@ -50,11 +44,7 @@ export default function SubscriptionPage({
         )}
 
         {onLogout && (
-          <button
-            type="button"
-            className="subscription-logout-button"
-            onClick={onLogout}
-          >
+          <button type="button" className="subscription-logout-button" onClick={onLogout}>
             Cerrar sesión
           </button>
         )}

@@ -2,9 +2,7 @@ import { useEffect, useState } from 'react'
 import { useLanguage } from '../../context/LanguageContext'
 import './Hours.css'
 
-const API_URL =
-  'https://kreandoapp.com/api/index.php'
-
+import { API_URL } from '../../config/api'
 const DEFAULT_OPEN_TIME = '09:00'
 const DEFAULT_CLOSE_TIME = '20:00'
 
@@ -18,207 +16,144 @@ const WEEK_DAYS = [
   { value: 7, key: 'sunday' },
 ]
 
-function normalizeTime(time, fallback = '') {
-  if (!time) {
-    return fallback
-  }
+const createBlock = (open_time = DEFAULT_OPEN_TIME, close_time = DEFAULT_CLOSE_TIME) => ({
+  open_time,
+  close_time,
+})
 
-  return String(time).slice(0, 5)
+function normalizeTime(time, fallback = '') {
+  return time ? String(time).slice(0, 5) : fallback
 }
 
 function createDefaultDays() {
-  return WEEK_DAYS.map((day) => ({
-    day_of_week: day.value,
+  return WEEK_DAYS.map(({ value }) => ({
+    day_of_week: value,
     is_open: true,
     open_time: DEFAULT_OPEN_TIME,
     close_time: DEFAULT_CLOSE_TIME,
+    blocks: [createBlock()],
   }))
 }
 
 function normalizeDays(data) {
-  const source = Array.isArray(data)
-    ? data
-    : []
+  const source = Array.isArray(data) ? data : []
 
-  return WEEK_DAYS.map((day) => {
-    const existing = source.find(
-      (item) =>
-        Number(item.day_of_week) ===
-        day.value
-    )
+  return WEEK_DAYS.map(({ value }) => {
+    const existing = source.find((item) => Number(item.day_of_week) === value)
 
     if (!existing) {
       return {
-        day_of_week: day.value,
+        day_of_week: value,
         is_open: true,
         open_time: DEFAULT_OPEN_TIME,
         close_time: DEFAULT_CLOSE_TIME,
+        blocks: [createBlock()],
       }
     }
 
+    const isOpen = Number(existing.is_open) === 1 || existing.is_open === true
+    let blocks = Array.isArray(existing.blocks)
+      ? existing.blocks.map((block) => ({
+          open_time: normalizeTime(block.open_time, DEFAULT_OPEN_TIME),
+          close_time: normalizeTime(block.close_time, DEFAULT_CLOSE_TIME),
+        }))
+      : []
+
+    // Compatibilidad con registros antiguos sin bloques.
+    if (isOpen && blocks.length === 0) {
+      blocks = [
+        createBlock(
+          normalizeTime(existing.open_time, DEFAULT_OPEN_TIME),
+          normalizeTime(existing.close_time, DEFAULT_CLOSE_TIME)
+        ),
+      ]
+    }
+
     return {
-      day_of_week: day.value,
-
-      is_open: Boolean(
-        Number(existing.is_open) === 1 ||
-        existing.is_open === true
-      ),
-
-      open_time: normalizeTime(
-        existing.open_time,
-        DEFAULT_OPEN_TIME
-      ),
-
-      close_time: normalizeTime(
-        existing.close_time,
-        DEFAULT_CLOSE_TIME
-      ),
+      day_of_week: value,
+      is_open: isOpen,
+      open_time: normalizeTime(existing.open_time, DEFAULT_OPEN_TIME),
+      close_time: normalizeTime(existing.close_time, DEFAULT_CLOSE_TIME),
+      blocks: isOpen ? blocks : [],
     }
   })
 }
 
 function preparePayload(days) {
   return {
-    days: days.map((day) => ({
-      day_of_week: Number(
-        day.day_of_week
-      ),
+    days: days.map((day) => {
+      const blocks = day.is_open
+        ? day.blocks.map((block) => ({
+            open_time: normalizeTime(block.open_time),
+            close_time: normalizeTime(block.close_time),
+          }))
+        : []
 
-      is_open: Boolean(
-        day.is_open
-      ),
-
-      open_time: day.is_open
-        ? normalizeTime(
-            day.open_time
-          )
-        : null,
-
-      close_time: day.is_open
-        ? normalizeTime(
-            day.close_time
-          )
-        : null,
-    })),
+      return {
+        day_of_week: Number(day.day_of_week),
+        is_open: Boolean(day.is_open),
+        // Campos heredados para mantener compatibilidad con el esquema anterior.
+        open_time: blocks[0]?.open_time ?? null,
+        close_time: blocks.length ? blocks[blocks.length - 1].close_time : null,
+        blocks,
+      }
+    }),
   }
 }
 
 export default function Hours() {
   const { t } = useLanguage()
 
-  const [days, setDays] =
-    useState(createDefaultDays())
+  const [days, setDays] = useState(createDefaultDays())
+  const [applyOpenTime, setApplyOpenTime] = useState(DEFAULT_OPEN_TIME)
+  const [applyCloseTime, setApplyCloseTime] = useState(DEFAULT_CLOSE_TIME)
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
+  const [applyingAll, setApplyingAll] = useState(false)
+  const [error, setError] = useState('')
+  const [success, setSuccess] = useState('')
 
-  const [
-    applyOpenTime,
-    setApplyOpenTime,
-  ] = useState(
-    DEFAULT_OPEN_TIME
-  )
-
-  const [
-    applyCloseTime,
-    setApplyCloseTime,
-  ] = useState(
-    DEFAULT_CLOSE_TIME
-  )
-
-  const [loading, setLoading] =
-    useState(true)
-
-  const [saving, setSaving] =
-    useState(false)
-
-  const [
-    applyingAll,
-    setApplyingAll,
-  ] = useState(false)
-
-  const [error, setError] =
-    useState('')
-
-  const [success, setSuccess] =
-    useState('')
-
-  /*
-   * =====================================================
-   * TOKEN
-   * =====================================================
-   */
-
-  const getToken = () => {
-    return localStorage.getItem(
-      'access_token'
-    )
-  }
-
-  /*
-   * =====================================================
-   * NOMBRE DEL DÍA
-   * =====================================================
-   */
+  const getToken = () => localStorage.getItem('access_token')
 
   const getDayName = (dayOfWeek) => {
-    const day = WEEK_DAYS.find(
-      (item) =>
-        item.value ===
-        Number(dayOfWeek)
-    )
-
-    return day
-      ? t(`hours.days.${day.key}`)
-      : t('hours.thisDay')
+    const day = WEEK_DAYS.find((item) => item.value === Number(dayOfWeek))
+    return day ? t(`hours.days.${day.key}`) : t('hours.thisDay')
   }
 
-  /*
-   * =====================================================
-   * VALIDAR HORARIOS
-   * =====================================================
-   */
+  const isValidTime = (value) =>
+    typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value)
 
   const validateDays = (currentDays) => {
     for (const day of currentDays) {
-      if (!day.is_open) {
-        continue
+      if (!day.is_open) continue
+
+      if (!Array.isArray(day.blocks) || day.blocks.length === 0) {
+        return `${getDayName(day.day_of_week)}: añadí al menos un horario.`
       }
 
-      if (
-        !day.open_time ||
-        !day.close_time
-      ) {
-        return t(
-          'hours.errors.completeDay',
-          {
-            day: getDayName(
-              day.day_of_week
-            ),
-          }
-        )
+      const sorted = [...day.blocks].sort((a, b) =>
+        String(a.open_time).localeCompare(String(b.open_time))
+      )
+
+      for (const block of sorted) {
+        if (!isValidTime(block.open_time) || !isValidTime(block.close_time)) {
+          return `${getDayName(day.day_of_week)}: completá correctamente las horas.`
+        }
+
+        if (block.open_time >= block.close_time) {
+          return `${getDayName(day.day_of_week)}: la apertura debe ser anterior al cierre.`
+        }
       }
 
-      if (
-        day.open_time >=
-        day.close_time
-      ) {
-        return t(
-          'hours.errors.openBeforeClose',
-          {
-            day: getDayName(
-              day.day_of_week
-            ),
-          }
-        )
+      for (let index = 1; index < sorted.length; index += 1) {
+        if (sorted[index].open_time < sorted[index - 1].close_time) {
+          return `${getDayName(day.day_of_week)}: los horarios no pueden superponerse.`
+        }
       }
     }
 
     return null
   }
-
-  /*
-   * =====================================================
-   * CARGAR HORARIOS
-   * =====================================================
-   */
 
   const loadHours = async () => {
     setLoading(true)
@@ -226,76 +161,29 @@ export default function Hours() {
 
     try {
       const token = getToken()
+      if (!token) throw new Error(t('hours.errors.sessionExpired'))
 
-      if (!token) {
-        throw new Error(
-          t('hours.errors.sessionExpired')
-        )
+      const response = await fetch(`${API_URL}?action=business-hours`, {
+        method: 'GET',
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      const result = await response.json()
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || t('hours.errors.loadHours'))
       }
 
-      const response =
-        await fetch(
-          `${API_URL}?action=business-hours`,
-          {
-            method: 'GET',
-
-            headers: {
-              Authorization:
-                `Bearer ${token}`,
-            },
-          }
-        )
-
-      const result =
-        await response.json()
-
-      if (
-        !response.ok ||
-        !result.success
-      ) {
-        throw new Error(
-          result.message ||
-            t('hours.errors.loadHours')
-        )
-      }
-
-      const normalized =
-        normalizeDays(
-          result.data
-        )
-
+      const normalized = normalizeDays(result.data)
       setDays(normalized)
 
-      const firstOpenDay =
-        normalized.find(
-          (day) => day.is_open
-        )
-
+      const firstOpenDay = normalized.find((day) => day.is_open && day.blocks.length)
       if (firstOpenDay) {
-        setApplyOpenTime(
-          normalizeTime(
-            firstOpenDay.open_time,
-            DEFAULT_OPEN_TIME
-          )
-        )
-
-        setApplyCloseTime(
-          normalizeTime(
-            firstOpenDay.close_time,
-            DEFAULT_CLOSE_TIME
-          )
-        )
+        setApplyOpenTime(firstOpenDay.blocks[0].open_time)
+        setApplyCloseTime(firstOpenDay.blocks[firstOpenDay.blocks.length - 1].close_time)
       }
     } catch (err) {
-      console.error(
-        'Error loading business hours:',
-        err
-      )
-
-      setError(
-        err.message ||
-          t('hours.errors.loadHours')
-      )
+      console.error('Error loading business hours:', err)
+      setError(err.message || t('hours.errors.loadHours'))
     } finally {
       setLoading(false)
     }
@@ -303,92 +191,63 @@ export default function Hours() {
 
   useEffect(() => {
     loadHours()
+    // La carga inicial se ejecuta al montar el componente.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  /*
-   * =====================================================
-   * CAMBIAR APERTURA / CIERRE
-   * =====================================================
-   */
-
-  const handleTimeChange = (
-    dayOfWeek,
-    field,
-    value
-  ) => {
+  const updateDay = (dayOfWeek, updater) => {
     setSuccess('')
     setError('')
-
-    setDays(
-      (currentDays) =>
-        currentDays.map((day) =>
-          Number(
-            day.day_of_week
-          ) === Number(dayOfWeek)
-            ? {
-                ...day,
-                [field]: value,
-              }
-            : day
-        )
+    setDays((current) =>
+      current.map((day) =>
+        Number(day.day_of_week) === Number(dayOfWeek) ? updater(day) : day
+      )
     )
   }
 
-  /*
-   * =====================================================
-   * ABRIR / CERRAR DÍA
-   * =====================================================
-   */
-
-  const handleToggleDay = (
-    dayOfWeek
-  ) => {
-    setSuccess('')
-    setError('')
-
-    setDays(
-      (currentDays) =>
-        currentDays.map((day) =>
-          Number(
-            day.day_of_week
-          ) === Number(dayOfWeek)
-            ? {
-                ...day,
-
-                is_open:
-                  !day.is_open,
-
-                open_time:
-                  !day.is_open &&
-                  !day.open_time
-                    ? DEFAULT_OPEN_TIME
-                    : day.open_time,
-
-                close_time:
-                  !day.is_open &&
-                  !day.close_time
-                    ? DEFAULT_CLOSE_TIME
-                    : day.close_time,
-              }
-            : day
-        )
-    )
+  const handleBlockChange = (dayOfWeek, blockIndex, field, value) => {
+    updateDay(dayOfWeek, (day) => ({
+      ...day,
+      blocks: day.blocks.map((block, index) =>
+        index === blockIndex ? { ...block, [field]: value } : block
+      ),
+    }))
   }
 
-  /*
-   * =====================================================
-   * GUARDAR EN API
-   * =====================================================
-   */
+  const handleAddBlock = (dayOfWeek) => {
+    updateDay(dayOfWeek, (day) => {
+      const last = day.blocks[day.blocks.length - 1]
+      return {
+        ...day,
+        blocks: [
+          ...day.blocks,
+          createBlock(last?.close_time || DEFAULT_OPEN_TIME, DEFAULT_CLOSE_TIME),
+        ],
+      }
+    })
+  }
 
-  const saveDays = async (
-    nextDays,
-    successMessage
-  ) => {
+  const handleRemoveBlock = (dayOfWeek, blockIndex) => {
+    updateDay(dayOfWeek, (day) => ({
+      ...day,
+      blocks: day.blocks.filter((_, index) => index !== blockIndex),
+    }))
+  }
+
+  const handleToggleDay = (dayOfWeek) => {
+    updateDay(dayOfWeek, (day) => {
+      const isOpen = !day.is_open
+      return {
+        ...day,
+        is_open: isOpen,
+        blocks: isOpen ? (day.blocks.length ? day.blocks : [createBlock()]) : [],
+      }
+    })
+  }
+
+  const saveDays = async (nextDays, successMessage) => {
     setError('')
-
-    const validationError =
-      validateDays(nextDays)
+    const validationError = validateDays(nextDays)
 
     if (validationError) {
       setError(validationError)
@@ -396,615 +255,301 @@ export default function Hours() {
     }
 
     const token = getToken()
-
     if (!token) {
-      setError(
-        t('hours.errors.sessionExpiredSave')
-      )
-
+      setError(t('hours.errors.sessionExpiredSave'))
       return false
     }
 
     try {
-      const payload =
-        preparePayload(nextDays)
+      const payload = preparePayload(nextDays)
+      const response = await fetch(`${API_URL}?action=business-hours`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(payload),
+      })
+      const result = await response.json()
 
-      console.log(
-        'Guardando horarios:',
-        payload
-      )
-
-      const response =
-        await fetch(
-          `${API_URL}?action=business-hours`,
-          {
-            method: 'PUT',
-
-            headers: {
-              'Content-Type':
-                'application/json',
-
-              Authorization:
-                `Bearer ${token}`,
-            },
-
-            body: JSON.stringify(
-              payload
-            ),
-          }
-        )
-
-      const result =
-        await response.json()
-
-      console.log(
-        'Respuesta horarios:',
-        result
-      )
-
-      if (
-        !response.ok ||
-        !result.success
-      ) {
-        throw new Error(
-          result.message ||
-            t('hours.errors.saveHours')
-        )
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || t('hours.errors.saveHours'))
       }
 
-      if (
-        Array.isArray(
-          result.data
-        )
-      ) {
-        const normalized =
-          normalizeDays(
-            result.data
-          )
-
-        setDays(normalized)
-      }
-
-      setSuccess(
-        successMessage ||
-          t('hours.success.saved')
-      )
-
+      setDays(normalizeDays(Array.isArray(result.data) ? result.data : payload.days))
+      setSuccess(successMessage || t('hours.success.saved'))
       return true
     } catch (err) {
-      console.error(
-        'Error saving business hours:',
-        err
-      )
-
-      setError(
-        err.message ||
-          t('hours.errors.saveHours')
-      )
-
+      console.error('Error saving business hours:', err)
+      setError(err.message || t('hours.errors.saveHours'))
       return false
     }
   }
-
-  /*
-   * =====================================================
-   * GUARDAR HORARIOS
-   * =====================================================
-   */
 
   const handleSave = async () => {
     setSaving(true)
     setSuccess('')
     setError('')
-
     try {
-      await saveDays(
-        days,
-        t('hours.success.saved')
-      )
+      await saveDays(days, t('hours.success.saved'))
     } finally {
       setSaving(false)
     }
   }
 
-  /*
-   * =====================================================
-   * APLICAR HORARIO A TODOS
-   * =====================================================
-   */
+  const handleApplyToAll = async () => {
+    setApplyingAll(true)
+    setSuccess('')
+    setError('')
 
-  const handleApplyToAll =
-    async () => {
-      setApplyingAll(true)
-      setSuccess('')
-      setError('')
-
-      try {
-        if (
-          !applyOpenTime ||
-          !applyCloseTime
-        ) {
-          setError(
-            t('hours.errors.selectTimes')
-          )
-
-          return
-        }
-
-        if (
-          applyOpenTime >=
-          applyCloseTime
-        ) {
-          setError(
-            t('hours.errors.openBeforeCloseGlobal')
-          )
-
-          return
-        }
-
-        const nextDays =
-          WEEK_DAYS.map((day) => ({
-            day_of_week:
-              day.value,
-
-            is_open: true,
-
-            open_time:
-              normalizeTime(
-                applyOpenTime
-              ),
-
-            close_time:
-              normalizeTime(
-                applyCloseTime
-              ),
-          }))
-
-        setDays(nextDays)
-
-        const saved =
-          await saveDays(
-            nextDays,
-            t('hours.success.appliedToAll')
-          )
-
-        if (!saved) {
-          await loadHours()
-        }
-      } finally {
-        setApplyingAll(false)
+    try {
+      if (!isValidTime(applyOpenTime) || !isValidTime(applyCloseTime)) {
+        setError(t('hours.errors.selectTimes'))
+        return
       }
-    }
 
-  /*
-   * =====================================================
-   * LOADING
-   * =====================================================
-   */
+      if (applyOpenTime >= applyCloseTime) {
+        setError(t('hours.errors.openBeforeCloseGlobal'))
+        return
+      }
+
+      const nextDays = WEEK_DAYS.map(({ value }) => ({
+        day_of_week: value,
+        is_open: true,
+        open_time: applyOpenTime,
+        close_time: applyCloseTime,
+        blocks: [createBlock(applyOpenTime, applyCloseTime)],
+      }))
+
+      setDays(nextDays)
+      const saved = await saveDays(nextDays, t('hours.success.appliedToAll'))
+      if (!saved) await loadHours()
+    } finally {
+      setApplyingAll(false)
+    }
+  }
 
   if (loading) {
     return (
       <div className="hours-page">
-
         <div className="hours-loading">
-
           <div className="hours-spinner" />
-
-          <span>
-            {t('hours.loading')}
-          </span>
-
+          <span>{t('hours.loading')}</span>
         </div>
-
       </div>
     )
   }
 
-  /*
-   * =====================================================
-   * UI
-   * =====================================================
-   */
-
   return (
     <div className="hours-page">
-
-      {/* =================================================
-          HEADER
-          ================================================= */}
-
       <div className="hours-header">
-
         <div className="hours-heading">
-
-          <div className="hours-eyebrow">
-            {t('hours.eyebrow')}
-          </div>
-
+          <div className="hours-eyebrow">{t('hours.eyebrow')}</div>
           <h1 className="hours-title">
-
-            <span
-              className="hours-title-icon"
-              aria-hidden="true"
-            >
+            <span className="hours-title-icon" aria-hidden="true">
               🕐
             </span>
-
-            <span>
-              {t('hours.title')}
-            </span>
-
+            <span>{t('hours.title')}</span>
           </h1>
-
-          <p className="hours-description">
-            {t('hours.description')}
-          </p>
-
+          <p className="hours-description">{t('hours.description')}</p>
         </div>
 
         <button
           type="button"
           className="hours-save-button"
           onClick={handleSave}
-          disabled={
-            saving ||
-            applyingAll
-          }
+          disabled={saving || applyingAll}
         >
-          {saving
-            ? t('common.saving')
-            : t('hours.saveButton')}
+          {saving ? t('common.saving') : t('hours.saveButton')}
         </button>
-
       </div>
 
-
-      {/* =================================================
-          MENSAJES
-          ================================================= */}
-
       {error && (
-        <div className="hours-message hours-message-error">
-
+        <div className="hours-message hours-message-error" role="alert">
           <span>⚠️</span>
-
-          <span>
-            {error}
-          </span>
-
+          <span>{error}</span>
         </div>
       )}
 
       {success && (
-        <div className="hours-message hours-message-success">
-
+        <div className="hours-message hours-message-success" role="status">
           <span>✓</span>
-
-          <span>
-            {success}
-          </span>
-
+          <span>{success}</span>
         </div>
       )}
 
-
-      {/* =================================================
-          APLICAR A TODOS
-          ================================================= */}
-
       <section className="hours-global-card">
-
         <div className="hours-global-header">
-
           <div>
-
-            <h2>
-              {t('hours.applyAll.title')}
-            </h2>
-
-            <p>
-              {t('hours.applyAll.description')}
-            </p>
-
+            <h2>{t('hours.applyAll.title')}</h2>
+            <p>{t('hours.applyAll.description')}</p>
           </div>
-
-          <span className="hours-global-icon">
-            📅
-          </span>
-
+          <span className="hours-global-icon">📅</span>
         </div>
 
-
         <div className="hours-global-form">
-
           <div className="hours-field">
-
-            <label htmlFor="global-open">
-              {t('hours.fields.from')}
-            </label>
-
+            <label htmlFor="global-open">{t('hours.fields.from')}</label>
             <input
               id="global-open"
               type="time"
-              value={
-                applyOpenTime
-              }
-              onChange={(event) =>
-                setApplyOpenTime(
-                  event.target.value
-                )
-              }
-              disabled={
-                applyingAll ||
-                saving
-              }
+              value={applyOpenTime}
+              onChange={(event) => setApplyOpenTime(event.target.value)}
+              disabled={applyingAll || saving}
             />
-
           </div>
 
-
           <div className="hours-field">
-
-            <label htmlFor="global-close">
-              {t('hours.fields.until')}
-            </label>
-
+            <label htmlFor="global-close">{t('hours.fields.until')}</label>
             <input
               id="global-close"
               type="time"
-              value={
-                applyCloseTime
-              }
-              onChange={(event) =>
-                setApplyCloseTime(
-                  event.target.value
-                )
-              }
-              disabled={
-                applyingAll ||
-                saving
-              }
+              value={applyCloseTime}
+              onChange={(event) => setApplyCloseTime(event.target.value)}
+              disabled={applyingAll || saving}
             />
-
           </div>
-
 
           <button
             type="button"
             className="hours-apply-button"
-            onClick={
-              handleApplyToAll
-            }
-            disabled={
-              applyingAll ||
-              saving
-            }
+            onClick={handleApplyToAll}
+            disabled={applyingAll || saving}
           >
-            {applyingAll
-              ? t('hours.applyAll.applying')
-              : t('hours.applyAll.button')}
+            {applyingAll ? t('hours.applyAll.applying') : t('hours.applyAll.button')}
           </button>
-
         </div>
-
       </section>
-
-
-      {/* =================================================
-          DÍAS
-          ================================================= */}
 
       <section className="hours-days-section">
-
         <div className="hours-section-header">
-
           <div>
-
-            <h2>
-              {t('hours.weekly.title')}
-            </h2>
-
-            <p>
-              {t('hours.weekly.description')}
-            </p>
-
+            <h2>{t('hours.weekly.title')}</h2>
+            <p>{t('hours.weekly.description')}</p>
           </div>
-
         </div>
-
 
         <div className="hours-days-list">
-
           {days.map((day) => {
-
-            const dayInfo =
-              WEEK_DAYS.find(
-                (item) =>
-                  item.value ===
-                  Number(
-                    day.day_of_week
-                  )
-              )
+            const dayInfo = WEEK_DAYS.find(
+              (item) => item.value === Number(day.day_of_week)
+            )
 
             return (
-              <div
-                key={
-                  day.day_of_week
-                }
-                className={`hours-day-card ${
-                  day.is_open
-                    ? 'is-open'
-                    : 'is-closed'
-                }`}
+              <article
+                key={day.day_of_week}
+                className={`hours-day-card ${day.is_open ? 'is-open' : 'is-closed'}`}
               >
-
-                {/* DÍA */}
-
-                <div className="hours-day-info">
-
-                  <div className="hours-day-icon">
-                    {day.is_open
-                      ? '🟢'
-                      : '⚪'}
+                <div className="hours-day-top">
+                  <div className="hours-day-info">
+                    <div className="hours-day-icon">{day.is_open ? '🟢' : '⚪'}</div>
+                    <div>
+                      <strong>{dayInfo ? t(`hours.days.${dayInfo.key}`) : ''}</strong>
+                      <span>
+                        {day.is_open ? t('hours.status.open') : t('hours.status.closed')}
+                      </span>
+                    </div>
                   </div>
 
-                  <div>
-
-                    <strong>
-                      {dayInfo
-                        ? t(
-                            `hours.days.${dayInfo.key}`
-                          )
-                        : ''}
-                    </strong>
-
-                    <span>
-                      {day.is_open
-                        ? t('hours.status.open')
-                        : t('hours.status.closed')}
-                    </span>
-
-                  </div>
-
+                  <button
+                    type="button"
+                    className={`hours-toggle ${day.is_open ? 'active' : ''}`}
+                    onClick={() => handleToggleDay(day.day_of_week)}
+                    disabled={saving || applyingAll}
+                    aria-pressed={day.is_open}
+                    aria-label={
+                      day.is_open
+                        ? t('hours.aria.closeDay', {
+                            day: dayInfo ? t(`hours.days.${dayInfo.key}`) : '',
+                          })
+                        : t('hours.aria.openDay', {
+                            day: dayInfo ? t(`hours.days.${dayInfo.key}`) : '',
+                          })
+                    }
+                  >
+                    <span />
+                  </button>
                 </div>
 
-
-                {/* HORARIOS */}
-
                 {day.is_open ? (
+                  <div className="hours-day-content">
+                    <div className="hours-blocks-list">
+                      {day.blocks.map((block, index) => (
+                        <div className="hours-time-block" key={index}>
+                          <div className="hours-time-block-heading">
+                            <span>Horario {index + 1}</span>
+                            {day.blocks.length > 1 && (
+                              <button
+                                type="button"
+                                className="hours-block-remove"
+                                onClick={() => handleRemoveBlock(day.day_of_week, index)}
+                                disabled={saving || applyingAll}
+                                aria-label={`Eliminar horario ${index + 1}`}
+                                title="Eliminar horario"
+                              >
+                                ×
+                              </button>
+                            )}
+                          </div>
 
-                  <div className="hours-day-times">
+                          <div className="hours-time-block-fields">
+                            <div className="hours-field">
+                              <label>{t('hours.fields.from')}</label>
+                              <input
+                                type="time"
+                                value={block.open_time}
+                                onChange={(event) =>
+                                  handleBlockChange(
+                                    day.day_of_week,
+                                    index,
+                                    'open_time',
+                                    event.target.value
+                                  )
+                                }
+                                disabled={saving || applyingAll}
+                              />
+                            </div>
 
-                    <div className="hours-field">
+                            <span className="hours-separator">→</span>
 
-                      <label>
-                        {t('hours.fields.from')}
-                      </label>
-
-                      <input
-                        type="time"
-                        value={normalizeTime(
-                          day.open_time,
-                          DEFAULT_OPEN_TIME
-                        )}
-                        onChange={(
-                          event
-                        ) =>
-                          handleTimeChange(
-                            day.day_of_week,
-                            'open_time',
-                            event.target.value
-                          )
-                        }
-                        disabled={
-                          saving ||
-                          applyingAll
-                        }
-                      />
-
+                            <div className="hours-field">
+                              <label>{t('hours.fields.until')}</label>
+                              <input
+                                type="time"
+                                value={block.close_time}
+                                onChange={(event) =>
+                                  handleBlockChange(
+                                    day.day_of_week,
+                                    index,
+                                    'close_time',
+                                    event.target.value
+                                  )
+                                }
+                                disabled={saving || applyingAll}
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      ))}
                     </div>
 
-
-                    <span className="hours-separator">
-                      →
-                    </span>
-
-
-                    <div className="hours-field">
-
-                      <label>
-                        {t('hours.fields.until')}
-                      </label>
-
-                      <input
-                        type="time"
-                        value={normalizeTime(
-                          day.close_time,
-                          DEFAULT_CLOSE_TIME
-                        )}
-                        onChange={(
-                          event
-                        ) =>
-                          handleTimeChange(
-                            day.day_of_week,
-                            'close_time',
-                            event.target.value
-                          )
-                        }
-                        disabled={
-                          saving ||
-                          applyingAll
-                        }
-                      />
-
-                    </div>
-
+                    <button
+                      type="button"
+                      className="hours-add-block-button"
+                      onClick={() => handleAddBlock(day.day_of_week)}
+                      disabled={saving || applyingAll}
+                    >
+                      <span>+</span> Añadir horario
+                    </button>
                   </div>
-
                 ) : (
-
-                  <div className="hours-closed-label">
-                    {t('hours.closedBusiness')}
-                  </div>
-
+                  <div className="hours-closed-label">{t('hours.closedBusiness')}</div>
                 )}
-
-
-                {/* TOGGLE */}
-
-                <button
-                  type="button"
-                  className={`hours-toggle ${
-                    day.is_open
-                      ? 'active'
-                      : ''
-                  }`}
-                  onClick={() =>
-                    handleToggleDay(
-                      day.day_of_week
-                    )
-                  }
-                  disabled={
-                    saving ||
-                    applyingAll
-                  }
-                  aria-label={
-                    day.is_open
-                      ? t(
-                          'hours.aria.closeDay',
-                          {
-                            day: dayInfo
-                              ? t(
-                                  `hours.days.${dayInfo.key}`
-                                )
-                              : '',
-                          }
-                        )
-                      : t(
-                          'hours.aria.openDay',
-                          {
-                            day: dayInfo
-                              ? t(
-                                  `hours.days.${dayInfo.key}`
-                                )
-                              : '',
-                          }
-                        )
-                  }
-                >
-
-                  <span />
-
-                </button>
-
-              </div>
+              </article>
             )
           })}
-
         </div>
-
       </section>
-
     </div>
   )
 }

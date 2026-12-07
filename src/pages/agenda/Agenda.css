@@ -1,26 +1,15 @@
 /* =========================================================
-   AGENDaREMINDER
-   AGENDA
-   ========================================================= */
-
-
-/* =========================================================
-   AGENDA PAGE
+   AGENDaREMINDER - AGENDA
    ========================================================= */
 
 .agenda-page {
   width: 100%;
   max-width: 1380px;
-
   margin: 0 auto;
-
   color: var(--color-text);
-
   box-sizing: border-box;
-
   min-width: 0;
 }
-
 
 .agenda-page *,
 .agenda-page *::before,
@@ -28,538 +17,440 @@
   box-sizing: border-box;
 }
 
-
-/* =========================================================
-   HEADER
-   ========================================================= */
-
 .agenda-header {
   width: 100%;
-
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-
   gap: 24px;
-
-  margin-bottom: 24px;
-
+  margin-bottom: 20px;
   min-width: 0;
 }
-
-
 .agenda-header-content {
   min-width: 0;
-
   width: 100%;
-
   text-align: left;
 }
-
-
-/* =========================================================
-   EYEBROW
-   ========================================================= */
-
 .agenda-eyebrow {
   margin-bottom: 6px;
-
   color: var(--color-text-muted);
-
   font-size: 9px;
-
   font-weight: 750;
-
   line-height: 1;
-
   letter-spacing: 0.14em;
-
   text-transform: uppercase;
 }
-
-
-/* =========================================================
-   TITLE
-   ========================================================= */
-
 .agenda-title {
   display: flex;
   align-items: center;
-
   gap: 8px;
-
   margin: 0;
-
   color: var(--color-text);
-
   font-size: 32px;
-
   font-weight: 700;
-
   line-height: 1.08;
-
   letter-spacing: -0.035em;
 }
-
-
 .agenda-title-icon {
   display: inline-flex;
-
   align-items: center;
   justify-content: center;
-
   width: 29px;
   height: 29px;
-
   flex-shrink: 0;
-
   font-size: 24px;
-
   line-height: 1;
-
-  transform:
-    translateY(-1px);
+  transform: translateY(-1px);
 }
-
-
-/* =========================================================
-   DESCRIPTION
-   ========================================================= */
-
 .agenda-description {
   max-width: 620px;
-
   margin: 7px 0 0;
-
   color: var(--color-text-secondary);
-
   font-size: 13px;
-
   font-weight: 400;
-
   line-height: 1.5;
-
-  letter-spacing: 0;
 }
 
+/* =========================================================
+   USO DE CITAS DEL PLAN
+   ========================================================= */
+.agenda-usage-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+  margin: 24px 0 20px;
+  padding: 22px 26px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 15px;
+  background:
+    linear-gradient(115deg, rgba(20, 184, 145, 0.1), transparent 48%),
+    var(--color-surface);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.agenda-usage-card.is-limit-reached {
+  border-color: rgba(244, 91, 123, 0.48);
+  background:
+    linear-gradient(115deg, rgba(244, 91, 123, 0.12), transparent 55%),
+    var(--color-surface);
+}
+.agenda-usage-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+  border: 1px solid rgba(34, 197, 145, 0.24);
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.12);
+  color: #27d49a;
+  font-size: 37px;
+  font-weight: 700;
+}
+.agenda-usage-main {
+  flex: 1;
+  min-width: 0;
+}
+.agenda-usage-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.agenda-usage-label {
+  margin-bottom: 4px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 650;
+}
+.agenda-usage-title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.agenda-usage-count {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+}
+.agenda-usage-count strong {
+  color: var(--color-text);
+  font-size: 29px;
+  font-weight: 750;
+  line-height: 1;
+}
+.agenda-usage-count span {
+  font-size: 17px;
+  font-weight: 650;
+}
+.agenda-usage-loading {
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+.agenda-usage-track {
+  width: 100%;
+  height: 9px;
+  margin-top: 13px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--color-border);
+}
+.agenda-usage-progress {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #20c997, #31d6a0);
+  transition: width 0.35s ease;
+}
+.is-limit-reached .agenda-usage-progress {
+  background: linear-gradient(90deg, #ef6482, #f28aa0);
+}
+.agenda-usage-bottomline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+.agenda-usage-bottomline strong {
+  color: var(--color-text-secondary);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.agenda-usage-bottomline .is-warning {
+  color: #f07891;
+  font-weight: 650;
+}
 
 /* =========================================================
-   CALENDAR CONTAINER
+   CALENDAR
    ========================================================= */
-
 .agenda-calendar-container {
   position: relative;
-
   width: 100%;
-
   min-height: 680px;
-
-  margin-top: 27px;
-
+  margin-top: 0;
   background: var(--color-surface);
-
-  border:
-    1px solid var(--color-border);
-
+  border: 1px solid var(--color-border);
   border-radius: 14px;
-
   overflow: hidden;
-
   min-width: 0;
-
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease;
 }
-
-
-/* =========================================================
-   CALENDAR WRAPPER
-   ========================================================= */
-
 .agenda-grid-wrapper {
   position: relative;
-
   width: 100%;
-
   min-width: 0;
 }
-
-
-/* =========================================================
-   LOADING
-   ========================================================= */
-
 .agenda-loading {
   min-height: 680px;
-
   display: flex;
-
   flex-direction: column;
-
   align-items: center;
   justify-content: center;
-
   gap: 12px;
-
   color: var(--color-text-secondary);
-
   font-size: 13px;
 }
-
-
 .agenda-spinner {
   width: 20px;
   height: 20px;
-
-  border:
-    2px solid var(--color-border);
-
-  border-top-color:
-    var(--color-primary);
-
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-primary);
   border-radius: 50%;
-
-  animation:
-    agenda-spin
-    0.8s linear infinite;
+  animation: agenda-spin 0.8s linear infinite;
 }
-
-
 @keyframes agenda-spin {
-
   to {
-    transform:
-      rotate(360deg);
+    transform: rotate(360deg);
   }
-
 }
-
-
-/* =========================================================
-   REFRESHING
-   ========================================================= */
-
 .agenda-refresh-indicator {
   position: absolute;
-
   top: 10px;
   right: 12px;
-
   z-index: 20;
-
   display: flex;
   align-items: center;
-
   gap: 5px;
-
   padding: 6px 9px;
-
-  border:
-    1px solid
-    rgba(34, 197, 94, 0.20);
-
+  border: 1px solid rgba(34, 197, 94, 0.2);
   border-radius: 7px;
-
-  background:
-    var(--color-surface-secondary);
-
-  color:
-    var(--color-success);
-
+  background: var(--color-surface-secondary);
+  color: var(--color-success);
   font-size: 9px;
-
   font-weight: 650;
-
   pointer-events: none;
 }
-
-
 .agenda-refresh-indicator span {
   font-size: 11px;
 }
-
-
-/* =========================================================
-   ERROR
-   ========================================================= */
-
 .agenda-error {
   min-height: 680px;
-
   display: flex;
-
   flex-direction: column;
-
   align-items: center;
   justify-content: center;
-
   padding: 30px;
-
   text-align: center;
 }
-
-
 .agenda-error-icon {
   margin-bottom: 14px;
-
   font-size: 24px;
 }
-
-
 .agenda-error-title {
   color: var(--color-text);
-
   font-size: 15px;
-
   font-weight: 650;
 }
-
-
 .agenda-error-message {
   max-width: 400px;
-
   margin-top: 7px;
-
   color: var(--color-text-secondary);
-
   font-size: 13px;
-
   line-height: 1.5;
 }
-
-
 .agenda-error button {
   margin-top: 18px;
-
   padding: 9px 15px;
-
-  border:
-    1px solid var(--color-border);
-
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-
-  background:
-    var(--color-surface-secondary);
-
-  color:
-    var(--color-text);
-
+  background: var(--color-surface-secondary);
+  color: var(--color-text);
   font-size: 12px;
-
   font-weight: 600;
-
   cursor: pointer;
-
   transition:
     background-color 150ms ease,
     border-color 150ms ease,
     color 150ms ease;
 }
-
-
 .agenda-error button:hover {
-  background:
-    var(--color-primary-soft);
-
-  border-color:
-    var(--color-primary);
-
-  color:
-    var(--color-text);
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
 }
-
-
-/* =========================================================
-   TABLET
-   ========================================================= */
-
-@media (max-width: 1050px) {
-
-  .agenda-page {
-    max-width: 100%;
-  }
-
-
-  .agenda-title {
-    font-size: 30px;
-  }
-
-
-  .agenda-title-icon {
-    width: 28px;
-    height: 28px;
-
-    font-size: 23px;
-  }
-
-
-  .agenda-description {
-    font-size: 13px;
-  }
-
-}
-
-
-/* =========================================================
-   MOBILE
-   ========================================================= */
-
-@media (max-width: 800px) {
-
-  .agenda-header {
-    margin-bottom: 18px;
-
-    gap: 14px;
-  }
-
-
-  .agenda-header-content {
-    text-align: left;
-  }
-
-
-  .agenda-eyebrow {
-    margin-bottom: 6px;
-
-    font-size: 9px;
-
-    letter-spacing: 0.14em;
-  }
-
-
-  .agenda-title {
-    gap: 7px;
-
-    font-size: 27px;
-  }
-
-
-  .agenda-title-icon {
-    width: 25px;
-    height: 25px;
-
-    font-size: 21px;
-  }
-
-
-  .agenda-description {
-    max-width: 560px;
-
-    margin-top: 7px;
-
-    font-size: 12px;
-
-    line-height: 1.5;
-  }
-
-
-  .agenda-calendar-container {
-    margin-top: 20px;
-
-    min-height: 600px;
-
-    border-radius: 11px;
-  }
-
-
-  .agenda-loading {
-    min-height: 600px;
-  }
-
-
-  .agenda-error {
-    min-height: 600px;
-
-    padding: 20px;
-  }
-
-
-  .agenda-refresh-indicator {
-    top: 7px;
-
-    right: 7px;
-  }
-
-}
-
-
-/* =========================================================
-   SMALL MOBILE
-   ========================================================= */
-
-@media (max-width: 380px) {
-
-  .agenda-header {
-    margin-bottom: 15px;
-  }
-
-
-  .agenda-eyebrow {
-    margin-bottom: 5px;
-
-    font-size: 8px;
-  }
-
-
-  .agenda-title {
-    gap: 6px;
-
-    font-size: 24px;
-  }
-
-
-  .agenda-title-icon {
-    width: 22px;
-    height: 22px;
-
-    font-size: 19px;
-  }
-
-
-  .agenda-description {
-    max-width: 280px;
-
-    font-size: 11px;
-  }
-
-
-  .agenda-calendar-container {
-    margin-top: 17px;
-
-    border-radius: 10px;
-  }
-
-}
-
-
-/* =========================================================
-   DARK THEME
-   ========================================================= */
-
-[data-theme="dark"] .agenda-calendar-container {
+[data-theme='dark'] .agenda-calendar-container {
   background: var(--color-surface);
 }
 
-
-/* =========================================================
-   ACCESSIBILITY
-   ========================================================= */
-
+@media (max-width: 1050px) {
+  .agenda-page {
+    max-width: 100%;
+  }
+  .agenda-title {
+    font-size: 30px;
+  }
+  .agenda-title-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 23px;
+  }
+  .agenda-description {
+    font-size: 13px;
+  }
+}
+@media (max-width: 800px) {
+  .agenda-header {
+    margin-bottom: 16px;
+    gap: 14px;
+  }
+  .agenda-header-content {
+    text-align: left;
+  }
+  .agenda-eyebrow {
+    margin-bottom: 6px;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+  .agenda-title {
+    gap: 7px;
+    font-size: 27px;
+  }
+  .agenda-title-icon {
+    width: 25px;
+    height: 25px;
+    font-size: 21px;
+  }
+  .agenda-description {
+    max-width: 560px;
+    margin-top: 7px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .agenda-usage-card {
+    gap: 14px;
+    margin: 20px 0 16px;
+    padding: 17px;
+    border-radius: 12px;
+  }
+  .agenda-usage-icon {
+    width: 58px;
+    height: 58px;
+    flex-basis: 58px;
+    font-size: 29px;
+  }
+  .agenda-usage-title {
+    font-size: 15px;
+  }
+  .agenda-usage-count strong {
+    font-size: 25px;
+  }
+  .agenda-usage-count span {
+    font-size: 14px;
+  }
+  .agenda-calendar-container {
+    min-height: 600px;
+    border-radius: 11px;
+  }
+  .agenda-loading,
+  .agenda-error {
+    min-height: 600px;
+  }
+  .agenda-error {
+    padding: 20px;
+  }
+  .agenda-refresh-indicator {
+    top: 7px;
+    right: 7px;
+  }
+}
+@media (max-width: 480px) {
+  .agenda-usage-card {
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px;
+  }
+  .agenda-usage-icon {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+    font-size: 24px;
+  }
+  .agenda-usage-topline {
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .agenda-usage-count {
+    gap: 3px;
+  }
+  .agenda-usage-count strong {
+    font-size: 22px;
+  }
+  .agenda-usage-count span {
+    font-size: 12px;
+  }
+  .agenda-usage-bottomline {
+    align-items: flex-start;
+    font-size: 10px;
+  }
+  .agenda-usage-bottomline strong {
+    font-size: 9px;
+  }
+}
+@media (max-width: 380px) {
+  .agenda-header {
+    margin-bottom: 15px;
+  }
+  .agenda-eyebrow {
+    margin-bottom: 5px;
+    font-size: 8px;
+  }
+  .agenda-title {
+    gap: 6px;
+    font-size: 24px;
+  }
+  .agenda-title-icon {
+    width: 22px;
+    height: 22px;
+    font-size: 19px;
+  }
+  .agenda-description {
+    max-width: 280px;
+    font-size: 11px;
+  }
+  .agenda-calendar-container {
+    border-radius: 10px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-
   .agenda-page *,
   .agenda-page *::before,
   .agenda-page *::after {
-
-    animation-duration:
-      0.01ms !important;
-
-    animation-iteration-count:
-      1 !important;
-
-    transition-duration:
-      0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-
 }

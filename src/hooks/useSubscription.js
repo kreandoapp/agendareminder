@@ -1,7 +1,6 @@
 import { useState, useCallback } from 'react'
 
-const API_URL = 'https://kreandoapp.com/api/index.php'
-
+import { API_URL } from '../config/api'
 const SUBSCRIPTION_URL = `${API_URL}?action=subscription`
 const TRIAL_STATUS_URL = `${API_URL}?action=trial-status`
 
@@ -10,15 +9,21 @@ export default function useSubscription() {
   const [hasSubscriptionAccess, setHasSubscriptionAccess] = useState(false)
   const [subscription, setSubscription] = useState(null)
   const [hasSubscription, setHasSubscription] = useState(false)
+  const [trialExpired, setTrialExpired] = useState(false)
 
   const checkSubscription = useCallback(async (user) => {
     console.log('[ACCESS] Checking access for user:', user)
+
+    // Resetear el estado al comenzar una nueva comprobación.
+    setTrialExpired(false)
 
     if (user?.role === 'admin') {
       console.log('[ACCESS] Admin access granted')
 
       setHasSubscriptionAccess(true)
       setHasSubscription(true)
+      setSubscription(null)
+      setTrialExpired(false)
       setSubscriptionChecked(true)
 
       return true
@@ -32,6 +37,7 @@ export default function useSubscription() {
       setHasSubscriptionAccess(false)
       setHasSubscription(false)
       setSubscription(null)
+      setTrialExpired(false)
       setSubscriptionChecked(true)
 
       return false
@@ -45,7 +51,7 @@ export default function useSubscription() {
     }
 
     try {
-      // 1. Check the paid subscription first.
+      // 1. Comprobar primero la suscripción de pago.
       const subscriptionResponse = await fetch(SUBSCRIPTION_URL, {
         method: 'GET',
         headers,
@@ -62,13 +68,14 @@ export default function useSubscription() {
         currentSubscription?.status === 'past_due' ||
         currentSubscription?.status === 'unpaid'
 
-      // Do not bypass an existing payment problem with a trial.
+      // Una factura pendiente no debe ser sustituida por el trial.
       if (paymentPending) {
         console.log('[ACCESS] Payment is pending')
 
         setHasSubscriptionAccess(false)
         setHasSubscription(true)
         setSubscription(currentSubscription)
+        setTrialExpired(false)
         setSubscriptionChecked(true)
 
         return false
@@ -85,12 +92,13 @@ export default function useSubscription() {
         setHasSubscriptionAccess(true)
         setHasSubscription(true)
         setSubscription(currentSubscription)
+        setTrialExpired(false)
         setSubscriptionChecked(true)
 
         return true
       }
 
-      // 2. If there is no paid access, check the free trial.
+      // 2. Si no hay acceso de pago, comprobar la prueba gratuita.
       const trialResponse = await fetch(TRIAL_STATUS_URL, {
         method: 'GET',
         headers,
@@ -100,6 +108,9 @@ export default function useSubscription() {
       const trialResult = await trialResponse.json()
 
       console.log('[ACCESS] Trial response:', trialResult)
+
+      const isTrialExpired =
+        trialResult.success === true && trialResult.trial?.status === 'expired'
 
       const hasActiveTrial =
         trialResponse.ok &&
@@ -122,17 +133,32 @@ export default function useSubscription() {
         setHasSubscriptionAccess(true)
         setHasSubscription(true)
         setSubscription(trialSubscription)
+        setTrialExpired(false)
         setSubscriptionChecked(true)
 
         return true
       }
 
-      // 3. Neither paid subscription nor active trial grants access.
+      // 3. La prueba existe, pero ya venció.
+      if (isTrialExpired) {
+        console.log('[ACCESS] Trial expired')
+
+        setHasSubscriptionAccess(false)
+        setHasSubscription(false)
+        setSubscription(trialResult.trial)
+        setTrialExpired(true)
+        setSubscriptionChecked(true)
+
+        return false
+      }
+
+      // 4. No existe una suscripción activa ni una prueba vigente.
       console.log('[ACCESS] No active subscription or trial')
 
       setHasSubscriptionAccess(false)
       setHasSubscription(currentSubscription !== null)
       setSubscription(currentSubscription)
+      setTrialExpired(false)
       setSubscriptionChecked(true)
 
       return false
@@ -142,6 +168,7 @@ export default function useSubscription() {
       setHasSubscriptionAccess(false)
       setHasSubscription(false)
       setSubscription(null)
+      setTrialExpired(false)
       setSubscriptionChecked(true)
 
       return false
@@ -153,6 +180,7 @@ export default function useSubscription() {
     hasSubscriptionAccess,
     hasSubscription,
     subscription,
+    trialExpired,
     checkSubscription,
   }
 }

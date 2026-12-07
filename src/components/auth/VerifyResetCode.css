@@ -32,7 +32,7 @@
     system-ui,
     -apple-system,
     BlinkMacSystemFont,
-    "Segoe UI",
+    'Segoe UI',
     sans-serif;
 
   overflow-x: hidden;
@@ -41,7 +41,6 @@
     background-color 0.2s ease,
     color 0.2s ease;
 }
-
 
 /* =====================================================
    CARD
@@ -59,15 +58,13 @@
   border: 1px solid var(--verify-border);
   border-radius: 20px;
 
-  box-shadow:
-    0 25px 80px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.08);
 
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
     box-shadow 0.2s ease;
 }
-
 
 /* =====================================================
    VOLVER
@@ -101,7 +98,6 @@
   opacity: 0.8;
 }
 
-
 /* =====================================================
    CABECERA
 ===================================================== */
@@ -111,7 +107,6 @@
 
   margin-bottom: 34px;
 }
-
 
 /* =====================================================
    ICONO
@@ -129,19 +124,12 @@
 
   border-radius: 16px;
 
-  background:
-    linear-gradient(
-      135deg,
-      var(--verify-primary),
-      var(--verify-primary-hover)
-    );
+  background: linear-gradient(135deg, var(--verify-primary), var(--verify-primary-hover));
 
   font-size: 28px;
 
-  box-shadow:
-    0 10px 30px rgba(34, 197, 94, 0.18);
+  box-shadow: 0 10px 30px rgba(34, 197, 94, 0.18);
 }
-
 
 /* =====================================================
    TÍTULO
@@ -158,7 +146,6 @@
   line-height: 1.2;
 }
 
-
 /* =====================================================
    DESCRIPCIÓN
 ===================================================== */
@@ -173,7 +160,6 @@
   line-height: 1.5;
 }
 
-
 /* =====================================================
    EMAIL
 ===================================================== */
@@ -187,7 +173,6 @@
 
   word-break: break-word;
 }
-
 
 /* =====================================================
    CÓDIGO
@@ -204,7 +189,6 @@
 
   width: 100%;
 }
-
 
 /* =====================================================
    INPUT DEL CÓDIGO
@@ -241,10 +225,8 @@
 .verify-reset-code-input:focus {
   border-color: var(--verify-primary);
 
-  box-shadow:
-    0 0 0 3px var(--verify-primary-soft);
+  box-shadow: 0 0 0 3px var(--verify-primary-soft);
 }
-
 
 /* =====================================================
    INFORMACIÓN
@@ -260,7 +242,6 @@
   font-size: 13px;
   line-height: 1.5;
 }
-
 
 /* =====================================================
    BOTÓN
@@ -284,8 +265,7 @@
 
   cursor: pointer;
 
-  box-shadow:
-    0 10px 25px rgba(34, 197, 94, 0.18);
+  box-shadow: 0 10px 25px rgba(34, 197, 94, 0.18);
 
   transition:
     transform 0.15s ease,
@@ -314,7 +294,6 @@
 
   opacity: 0.65;
 }
-
 
 /* =====================================================
    RESPONSIVE
@@ -348,7 +327,6 @@
     height: 60px;
   }
 }
-
 
 /* =====================================================
    TELÉFONOS PEQUEÑOS
@@ -395,7 +373,6 @@
   }
 }
 
-
 /* =====================================================
    TELÉFONOS MUY PEQUEÑOS
 ===================================================== */
@@ -419,7 +396,6 @@
     font-size: 20px;
   }
 }
-
 
 /* =====================================================
    REDUCED MOTION

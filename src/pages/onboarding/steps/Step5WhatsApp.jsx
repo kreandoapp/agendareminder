@@ -1,19 +1,11 @@
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { QRCodeCanvas } from 'qrcode.react'
 import './Step5WhatsApp.css'
 import { useLanguage } from '../../../context/LanguageContext'
 import wilbukLogo from '../../../assets/logo.png'
 
-const API_URL =
-  import.meta.env.VITE_API_URL ||
-  'https://kreandoapp.com/api/index.php'
-
+import { API_URL } from '../../../config/api'
 const QR_DURATION = 20
 const POLL_INTERVAL = 1500
 const SERVER_RETRY_INTERVAL = 10000
@@ -37,25 +29,16 @@ const STATUS = {
 function getBusinessId() {
   const value = localStorage.getItem('business_id')
 
-  if (
-    !value ||
-    value === 'null' ||
-    value === 'undefined'
-  ) {
+  if (!value || value === 'null' || value === 'undefined') {
     return null
   }
 
   const id = Number(value)
 
-  return Number.isInteger(id) && id > 0
-    ? id
-    : null
+  return Number.isInteger(id) && id > 0 ? id : null
 }
 
-export default function Step5WhatsApp({
-  onConnected,
-  onSessionExpired,
-}) {
+export default function Step5WhatsApp({ onConnected, onSessionExpired }) {
   const handleLogout = () => {
     try {
       const rawUser = localStorage.getItem('user')
@@ -99,19 +82,12 @@ export default function Step5WhatsApp({
    * De esta forma, si el usuario comenzó en PC y continúa
    * en móvil, el móvil recupera el idioma correcto.
    */
-  const {
-    t,
-    setLanguageFromBusiness,
-    supportedLanguages,
-    catalogsLoaded,
-  } = useLanguage()
+  const { t, setLanguageFromBusiness, supportedLanguages, catalogsLoaded } = useLanguage()
 
   useEffect(() => {
     if (
       !catalogsLoaded ||
-      !Array.isArray(
-        supportedLanguages
-      ) ||
+      !Array.isArray(supportedLanguages) ||
       supportedLanguages.length === 0
     ) {
       return
@@ -120,8 +96,7 @@ export default function Step5WhatsApp({
     let cancelled = false
 
     async function syncLanguageFromServer() {
-      const token =
-        localStorage.getItem('access_token')
+      const token = localStorage.getItem('access_token')
 
       if (!token) {
         onSessionExpired?.()
@@ -129,16 +104,13 @@ export default function Step5WhatsApp({
       }
 
       try {
-        const response = await fetch(
-          `${API_URL}?action=business-settings`,
-          {
-            method: 'GET',
-            headers: {
-              Accept: 'application/json',
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        )
+        const response = await fetch(`${API_URL}?action=business-settings`, {
+          method: 'GET',
+          headers: {
+            Accept: 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+        })
 
         if (response.status === 401) {
           onSessionExpired?.()
@@ -147,58 +119,37 @@ export default function Step5WhatsApp({
 
         const result = await response.json()
 
-        if (
-          !response.ok ||
-          !result?.success
-        ) {
-          throw new Error(
-            result?.message ||
-              'Error obteniendo el idioma del negocio.'
-          )
+        if (!response.ok || !result?.success) {
+          throw new Error(result?.message || 'Error obteniendo el idioma del negocio.')
         }
 
         if (cancelled) {
           return
         }
 
-        const business =
-          result?.data || {}
+        const business = result?.data || {}
 
-        const serverLanguage =
-          String(
-            business?.language || ''
-          )
-            .trim()
-            .toLowerCase()
+        const serverLanguage = String(business?.language || '')
+          .trim()
+          .toLowerCase()
 
         const languageIsSupported =
-          Array.isArray(
-            supportedLanguages
-          ) &&
-          supportedLanguages.some(
-            language =>
-              language.code ===
-              serverLanguage
-          )
+          Array.isArray(supportedLanguages) &&
+          supportedLanguages.some((language) => language.code === serverLanguage)
 
         if (languageIsSupported) {
           /*
            * Actualizamos el idioma efectivo
            * usando el catálogo dinámico de la API.
            */
-          setLanguageFromBusiness(
-            serverLanguage
-          )
+          setLanguageFromBusiness(serverLanguage)
         }
       } catch (err) {
         if (cancelled) {
           return
         }
 
-        console.error(
-          '❌ Error sincronizando idioma:',
-          err
-        )
+        console.error('❌ Error sincronizando idioma:', err)
 
         /*
          * No bloqueamos el Step 5 si falla solamente
@@ -214,12 +165,7 @@ export default function Step5WhatsApp({
     return () => {
       cancelled = true
     }
-  }, [
-    onSessionExpired,
-    setLanguageFromBusiness,
-    supportedLanguages,
-    catalogsLoaded,
-  ])
+  }, [onSessionExpired, setLanguageFromBusiness, supportedLanguages, catalogsLoaded])
 
   const [businessId, setBusinessId] = useState(null)
   const [status, setStatus] = useState(STATUS.CHECKING)
@@ -230,8 +176,7 @@ export default function Step5WhatsApp({
   const [retrying, setRetrying] = useState(false)
   const [finalizing, setFinalizing] = useState(false)
   const [initialLoading, setInitialLoading] = useState(true)
-  const [finalizeCountdown, setFinalizeCountdown] =
-    useState(AUTO_FINALIZE_COUNTDOWN)
+  const [finalizeCountdown, setFinalizeCountdown] = useState(AUTO_FINALIZE_COUNTDOWN)
 
   const qrStartedAt = useRef(null)
   const currentQr = useRef(null)
@@ -272,17 +217,13 @@ export default function Step5WhatsApp({
       }
 
       if (initialLoadingTimerRef.current) {
-        clearTimeout(
-          initialLoadingTimerRef.current
-        )
+        clearTimeout(initialLoadingTimerRef.current)
 
         initialLoadingTimerRef.current = null
       }
 
       if (finalizeCountdownTimerRef.current) {
-        clearInterval(
-          finalizeCountdownTimerRef.current
-        )
+        clearInterval(finalizeCountdownTimerRef.current)
 
         finalizeCountdownTimerRef.current = null
       }
@@ -309,25 +250,20 @@ export default function Step5WhatsApp({
     setInitialLoading(true)
 
     if (initialLoadingTimerRef.current) {
-      clearTimeout(
-        initialLoadingTimerRef.current
-      )
+      clearTimeout(initialLoadingTimerRef.current)
     }
 
-    initialLoadingTimerRef.current =
-      setTimeout(() => {
-        initialLoadingTimerRef.current = null
+    initialLoadingTimerRef.current = setTimeout(() => {
+      initialLoadingTimerRef.current = null
 
-        if (mounted.current) {
-          setInitialLoading(false)
-        }
-      }, INITIAL_LOADING_DURATION)
+      if (mounted.current) {
+        setInitialLoading(false)
+      }
+    }, INITIAL_LOADING_DURATION)
 
     return () => {
       if (initialLoadingTimerRef.current) {
-        clearTimeout(
-          initialLoadingTimerRef.current
-        )
+        clearTimeout(initialLoadingTimerRef.current)
 
         initialLoadingTimerRef.current = null
       }
@@ -338,41 +274,37 @@ export default function Step5WhatsApp({
      REQUEST
   ========================================================= */
 
-  const request = useCallback(
-    async (url, options = {}) => {
-      const controller = new AbortController()
+  const request = useCallback(async (url, options = {}) => {
+    const controller = new AbortController()
 
-      const timeout = setTimeout(() => {
-        controller.abort()
-      }, REQUEST_TIMEOUT)
+    const timeout = setTimeout(() => {
+      controller.abort()
+    }, REQUEST_TIMEOUT)
 
-      try {
-        const token =
-          localStorage.getItem('access_token')
+    try {
+      const token = localStorage.getItem('access_token')
 
-        return await fetch(url, {
-          ...options,
+      return await fetch(url, {
+        ...options,
 
-          headers: {
-            Accept: 'application/json',
-            ...(options.headers || {}),
+        headers: {
+          Accept: 'application/json',
+          ...(options.headers || {}),
 
-            ...(token
-              ? {
-                  Authorization: `Bearer ${token}`,
-                }
-              : {}),
-          },
+          ...(token
+            ? {
+                Authorization: `Bearer ${token}`,
+              }
+            : {}),
+        },
 
-          signal: controller.signal,
-          cache: 'no-store',
-        })
-      } finally {
-        clearTimeout(timeout)
-      }
-    },
-    []
-  )
+        signal: controller.signal,
+        cache: 'no-store',
+      })
+    } finally {
+      clearTimeout(timeout)
+    }
+  }, [])
 
   /* =========================================================
      CLEAR QR
@@ -400,28 +332,19 @@ export default function Step5WhatsApp({
 
   const markServerUnavailable = useCallback(
     (message) => {
-      const alreadyUnavailable =
-        serverAvailableRef.current === false
+      const alreadyUnavailable = serverAvailableRef.current === false
 
       serverAvailableRef.current = false
 
       if (!alreadyUnavailable) {
-        console.warn(
-          '🔴 Node no disponible:',
-          message
-        )
+        console.warn('🔴 Node no disponible:', message)
       }
 
       clearQr()
 
       setPhone('')
 
-      setError(
-        message ||
-          t(
-            'onboarding.step5.errors.serverConnection'
-          )
-      )
+      setError(message || t('onboarding.step5.errors.serverConnection'))
 
       setStatus(STATUS.SERVER_ERROR)
     },
@@ -482,11 +405,7 @@ export default function Step5WhatsApp({
       if (!id) {
         setStatus(STATUS.ERROR)
 
-        setError(
-          t(
-            'onboarding.step5.errors.invalidBusinessId'
-          )
-        )
+        setError(t('onboarding.step5.errors.invalidBusinessId'))
 
         return {
           data: null,
@@ -496,9 +415,7 @@ export default function Step5WhatsApp({
 
       try {
         const response = await request(
-          `${API_URL}?action=whatsapp-status&business_id=${encodeURIComponent(
-            id
-          )}`,
+          `${API_URL}?action=whatsapp-status&business_id=${encodeURIComponent(id)}`,
           {
             method: 'GET',
             headers: {
@@ -530,12 +447,9 @@ export default function Step5WhatsApp({
           markServerUnavailable(
             result?.error ||
               result?.message ||
-              t(
-                'onboarding.step5.errors.serverResponse',
-                {
-                  status: response.status,
-                }
-              )
+              t('onboarding.step5.errors.serverResponse', {
+                status: response.status,
+              })
           )
 
           return {
@@ -551,11 +465,7 @@ export default function Step5WhatsApp({
         if (result?.connected === true) {
           clearQr()
 
-          setPhone(
-            result?.phone ||
-              result?.whatsapp_phone ||
-              ''
-          )
+          setPhone(result?.phone || result?.whatsapp_phone || '')
 
           setError('')
           setStatus(STATUS.CONNECTED)
@@ -608,12 +518,9 @@ export default function Step5WhatsApp({
         if (
           allowAutoConnect &&
           !connectRunning.current &&
-          Date.now() -
-            lastAutoConnectAt.current >=
-            AUTO_CONNECT_COOLDOWN
+          Date.now() - lastAutoConnectAt.current >= AUTO_CONNECT_COOLDOWN
         ) {
-          lastAutoConnectAt.current =
-            Date.now()
+          lastAutoConnectAt.current = Date.now()
 
           void connectWhatsApp({
             automatic: true,
@@ -626,17 +533,9 @@ export default function Step5WhatsApp({
         }
       } catch (err) {
         if (err?.name === 'AbortError') {
-          markServerUnavailable(
-            t(
-              'onboarding.step5.errors.serverTimeout'
-            )
-          )
+          markServerUnavailable(t('onboarding.step5.errors.serverTimeout'))
         } else {
-          markServerUnavailable(
-            t(
-              'onboarding.step5.errors.serverConnection'
-            )
-          )
+          markServerUnavailable(t('onboarding.step5.errors.serverConnection'))
         }
 
         return {
@@ -667,11 +566,7 @@ export default function Step5WhatsApp({
       if (!id) {
         setStatus(STATUS.ERROR)
 
-        setError(
-          t(
-            'onboarding.step5.errors.invalidBusinessId'
-          )
-        )
+        setError(t('onboarding.step5.errors.invalidBusinessId'))
 
         return null
       }
@@ -686,23 +581,18 @@ export default function Step5WhatsApp({
         setStatus(STATUS.PREPARING)
         setError('')
 
-        const response = await request(
-          `${API_URL}?action=whatsapp-connect`,
-          {
-            method: 'POST',
+        const response = await request(`${API_URL}?action=whatsapp-connect`, {
+          method: 'POST',
 
-            headers: {
-              'Content-Type':
-                'application/json',
-              Accept:
-                'application/json',
-            },
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
 
-            body: JSON.stringify({
-              business_id: id,
-            }),
-          }
-        )
+          body: JSON.stringify({
+            business_id: id,
+          }),
+        })
 
         const text = await response.text()
 
@@ -724,12 +614,9 @@ export default function Step5WhatsApp({
           markServerUnavailable(
             result?.error ||
               result?.message ||
-              t(
-                'onboarding.step5.errors.connectFailed',
-                {
-                  status: response.status,
-                }
-              )
+              t('onboarding.step5.errors.connectFailed', {
+                status: response.status,
+              })
           )
 
           return null
@@ -740,11 +627,7 @@ export default function Step5WhatsApp({
         if (result?.connected === true) {
           clearQr()
 
-          setPhone(
-            result?.phone ||
-              result?.whatsapp_phone ||
-              ''
-          )
+          setPhone(result?.phone || result?.whatsapp_phone || '')
 
           setError('')
           setStatus(STATUS.CONNECTED)
@@ -761,17 +644,9 @@ export default function Step5WhatsApp({
         return result
       } catch (err) {
         if (err?.name === 'AbortError') {
-          markServerUnavailable(
-            t(
-              'onboarding.step5.errors.serverTimeout'
-            )
-          )
+          markServerUnavailable(t('onboarding.step5.errors.serverTimeout'))
         } else {
-          markServerUnavailable(
-            t(
-              'onboarding.step5.errors.serverConnection'
-            )
-          )
+          markServerUnavailable(t('onboarding.step5.errors.serverConnection'))
         }
 
         return null
@@ -794,50 +669,37 @@ export default function Step5WhatsApp({
      POLLING
   ========================================================= */
 
-  const scheduleNextPoll = useCallback(
-    (delay) => {
-      if (pollTimerRef.current) {
-        clearTimeout(
-          pollTimerRef.current
-        )
-      }
+  const scheduleNextPoll = useCallback((delay) => {
+    if (pollTimerRef.current) {
+      clearTimeout(pollTimerRef.current)
+    }
 
-      pollTimerRef.current =
-        setTimeout(() => {
-          pollTimerRef.current = null
-
-          if (!mounted.current) {
-            return
-          }
-
-          void runPoll()
-        }, delay)
-    },
-    []
-  )
-
-  const runPoll = useCallback(
-    async () => {
-      if (!mounted.current) {
-        return
-      }
-
-      const result = await checkStatus({
-        allowAutoConnect: true,
-      })
+    pollTimerRef.current = setTimeout(() => {
+      pollTimerRef.current = null
 
       if (!mounted.current) {
         return
       }
 
-      scheduleNextPoll(
-        result?.serverAvailable
-          ? POLL_INTERVAL
-          : SERVER_RETRY_INTERVAL
-      )
-    },
-    [checkStatus, scheduleNextPoll]
-  )
+      void runPoll()
+    }, delay)
+  }, [])
+
+  const runPoll = useCallback(async () => {
+    if (!mounted.current) {
+      return
+    }
+
+    const result = await checkStatus({
+      allowAutoConnect: true,
+    })
+
+    if (!mounted.current) {
+      return
+    }
+
+    scheduleNextPoll(result?.serverAvailable ? POLL_INTERVAL : SERVER_RETRY_INTERVAL)
+  }, [checkStatus, scheduleNextPoll])
 
   useEffect(() => {
     if (!businessId) {
@@ -849,9 +711,7 @@ export default function Step5WhatsApp({
     serverAvailableRef.current = null
 
     if (pollTimerRef.current) {
-      clearTimeout(
-        pollTimerRef.current
-      )
+      clearTimeout(pollTimerRef.current)
 
       pollTimerRef.current = null
     }
@@ -860,9 +720,7 @@ export default function Step5WhatsApp({
 
     return () => {
       if (pollTimerRef.current) {
-        clearTimeout(
-          pollTimerRef.current
-        )
+        clearTimeout(pollTimerRef.current)
 
         pollTimerRef.current = null
       }
@@ -895,11 +753,7 @@ export default function Step5WhatsApp({
 
     setRetrying(false)
 
-    scheduleNextPoll(
-      result?.serverAvailable
-        ? POLL_INTERVAL
-        : SERVER_RETRY_INTERVAL
-    )
+    scheduleNextPoll(result?.serverAvailable ? POLL_INTERVAL : SERVER_RETRY_INTERVAL)
   }
 
   /* =========================================================
@@ -914,11 +768,7 @@ export default function Step5WhatsApp({
     const id = getBusinessId()
 
     if (!id) {
-      setError(
-        t(
-          'onboarding.step5.errors.invalidBusinessId'
-        )
-      )
+      setError(t('onboarding.step5.errors.invalidBusinessId'))
 
       return
     }
@@ -927,23 +777,18 @@ export default function Step5WhatsApp({
     setError('')
 
     try {
-      const response = await request(
-        `${API_URL}?action=onboarding-step`,
-        {
-          method: 'PUT',
+      const response = await request(`${API_URL}?action=onboarding-step`, {
+        method: 'PUT',
 
-          headers: {
-            'Content-Type':
-              'application/json',
-            Accept:
-              'application/json',
-          },
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
 
-          body: JSON.stringify({
-            current_step: 5,
-          }),
-        }
-      )
+        body: JSON.stringify({
+          current_step: 5,
+        }),
+      })
 
       const text = await response.text()
 
@@ -963,20 +808,13 @@ export default function Step5WhatsApp({
 
       if (!response.ok) {
         setError(
-          result?.error ||
-            result?.message ||
-            t(
-              'onboarding.step5.errors.finalize'
-            )
+          result?.error || result?.message || t('onboarding.step5.errors.finalize')
         )
 
         return
       }
 
-      if (
-        result?.success === true &&
-        result?.data?.completed === true
-      ) {
+      if (result?.success === true && result?.data?.completed === true) {
         connectedNotified.current = true
 
         if (onConnected) {
@@ -990,24 +828,12 @@ export default function Step5WhatsApp({
         return
       }
 
-      setError(
-        t(
-          'onboarding.step5.errors.notCompleted'
-        )
-      )
+      setError(t('onboarding.step5.errors.notCompleted'))
     } catch (err) {
       if (err?.name === 'AbortError') {
-        setError(
-          t(
-            'onboarding.step5.errors.finalizeTimeout'
-          )
-        )
+        setError(t('onboarding.step5.errors.finalizeTimeout'))
       } else {
-        setError(
-          t(
-            'onboarding.step5.errors.finalize'
-          )
-        )
+        setError(t('onboarding.step5.errors.finalize'))
       }
     } finally {
       if (mounted.current) {
@@ -1022,72 +848,48 @@ export default function Step5WhatsApp({
 
   useEffect(() => {
     if (status !== STATUS.CONNECTED) {
-      if (
-        finalizeCountdownTimerRef.current
-      ) {
-        clearInterval(
-          finalizeCountdownTimerRef.current
-        )
+      if (finalizeCountdownTimerRef.current) {
+        clearInterval(finalizeCountdownTimerRef.current)
 
-        finalizeCountdownTimerRef.current =
-          null
+        finalizeCountdownTimerRef.current = null
       }
 
-      setFinalizeCountdown(
-        AUTO_FINALIZE_COUNTDOWN
-      )
+      setFinalizeCountdown(AUTO_FINALIZE_COUNTDOWN)
 
       return
     }
 
-    setFinalizeCountdown(
-      AUTO_FINALIZE_COUNTDOWN
-    )
+    setFinalizeCountdown(AUTO_FINALIZE_COUNTDOWN)
 
-    if (
-      finalizeCountdownTimerRef.current
-    ) {
-      clearInterval(
-        finalizeCountdownTimerRef.current
-      )
+    if (finalizeCountdownTimerRef.current) {
+      clearInterval(finalizeCountdownTimerRef.current)
     }
 
-    finalizeCountdownTimerRef.current =
-      setInterval(() => {
-        if (!mounted.current) {
-          return
+    finalizeCountdownTimerRef.current = setInterval(() => {
+      if (!mounted.current) {
+        return
+      }
+
+      setFinalizeCountdown((current) => {
+        if (current <= 1) {
+          clearInterval(finalizeCountdownTimerRef.current)
+
+          finalizeCountdownTimerRef.current = null
+
+          void handleFinalize()
+
+          return 0
         }
 
-        setFinalizeCountdown(
-          current => {
-            if (current <= 1) {
-              clearInterval(
-                finalizeCountdownTimerRef.current
-              )
-
-              finalizeCountdownTimerRef.current =
-                null
-
-              void handleFinalize()
-
-              return 0
-            }
-
-            return current - 1
-          }
-        )
-      }, 1000)
+        return current - 1
+      })
+    }, 1000)
 
     return () => {
-      if (
-        finalizeCountdownTimerRef.current
-      ) {
-        clearInterval(
-          finalizeCountdownTimerRef.current
-        )
+      if (finalizeCountdownTimerRef.current) {
+        clearInterval(finalizeCountdownTimerRef.current)
 
-        finalizeCountdownTimerRef.current =
-          null
+        finalizeCountdownTimerRef.current = null
       }
     }
   }, [status])
@@ -1102,9 +904,7 @@ export default function Step5WhatsApp({
     }
 
     if (timerRef.current) {
-      clearInterval(
-        timerRef.current
-      )
+      clearInterval(timerRef.current)
     }
 
     timerRef.current = setInterval(() => {
@@ -1112,23 +912,14 @@ export default function Step5WhatsApp({
         return
       }
 
-      const elapsed = Math.floor(
-        (Date.now() -
-          qrStartedAt.current) /
-          1000
-      )
+      const elapsed = Math.floor((Date.now() - qrStartedAt.current) / 1000)
 
-      const remaining = Math.max(
-        0,
-        QR_DURATION - elapsed
-      )
+      const remaining = Math.max(0, QR_DURATION - elapsed)
 
       setSeconds(remaining)
 
       if (remaining <= 0) {
-        clearInterval(
-          timerRef.current
-        )
+        clearInterval(timerRef.current)
 
         timerRef.current = null
 
@@ -1150,23 +941,14 @@ export default function Step5WhatsApp({
      QR PROGRESS
   ========================================================= */
 
-  const progress = Math.max(
-    0,
-    Math.min(
-      100,
-      (seconds / QR_DURATION) * 100
-    )
-  )
+  const progress = Math.max(0, Math.min(100, (seconds / QR_DURATION) * 100))
 
   /* =========================================================
      START
   ========================================================= */
 
   const handleStart = () => {
-    if (
-      retrying ||
-      connectRunning.current
-    ) {
+    if (retrying || connectRunning.current) {
       return
     }
 
@@ -1182,23 +964,15 @@ export default function Step5WhatsApp({
      LOADING COMPONENT
   ========================================================= */
 
-  const Loading = ({
-    icon,
-    title,
-    text,
-  }) => (
+  const Loading = ({ icon, title, text }) => (
     <div className="step5-state">
-
-      <div className="step5-state-icon">
-        {icon}
-      </div>
+      <div className="step5-state-icon">{icon}</div>
 
       <h2>{title}</h2>
 
       <p>{text}</p>
 
       <div className="step5-spinner" />
-
     </div>
   )
 
@@ -1209,9 +983,7 @@ export default function Step5WhatsApp({
   if (initialLoading) {
     return (
       <div className="step5-whatsapp">
-
         <div className="step5-container">
-
           <div
             style={{
               width: '100%',
@@ -1223,49 +995,49 @@ export default function Step5WhatsApp({
             }}
           >
             <div className="step5-brand">
-  <div
-    className="step5-brand-icon"
-    style={{
-      background: 'transparent',
-      boxShadow: 'none',
-    }}
-  >
-    <img
-      src={wilbukLogo}
-      alt="Wilbuk"
-      style={{
-        width: '34px',
-        height: '34px',
-        objectFit: 'contain',
-        display: 'block',
-      }}
-    />
-  </div>
+              <div
+                className="step5-brand-icon"
+                style={{
+                  background: 'transparent',
+                  boxShadow: 'none',
+                }}
+              >
+                <img
+                  src={wilbukLogo}
+                  alt="Wilbuk"
+                  style={{
+                    width: '34px',
+                    height: '34px',
+                    objectFit: 'contain',
+                    display: 'block',
+                  }}
+                />
+              </div>
 
-  <div className="step5-brand-name">
-    <span
-      style={{
-        color: 'var(--color-text)',
-        fontWeight: 800,
-      }}
-    >
-      Wil
-    </span>
-    <span
-      style={{
-        background:
-          'linear-gradient(135deg, #08bdf5 0%, #168cff 42%, #6638ff 100%)',
-        WebkitBackgroundClip: 'text',
-        WebkitTextFillColor: 'transparent',
-        backgroundClip: 'text',
-        fontWeight: 800,
-      }}
-    >
-      buk
-    </span>
-  </div>
-</div>
-          
+              <div className="step5-brand-name">
+                <span
+                  style={{
+                    color: 'var(--color-text)',
+                    fontWeight: 800,
+                  }}
+                >
+                  Wil
+                </span>
+                <span
+                  style={{
+                    background:
+                      'linear-gradient(135deg, #08bdf5 0%, #168cff 42%, #6638ff 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text',
+                    fontWeight: 800,
+                  }}
+                >
+                  buk
+                </span>
+              </div>
+            </div>
+
             <button
               type="button"
               onClick={handleLogout}
@@ -1282,16 +1054,12 @@ export default function Step5WhatsApp({
                 transition: 'color 0.2s ease, background 0.2s ease',
               }}
               onMouseEnter={(event) => {
-                event.currentTarget.style.color =
-                  'var(--color-danger, #d94b4b)'
-                event.currentTarget.style.background =
-                  'rgba(217, 75, 75, 0.06)'
+                event.currentTarget.style.color = 'var(--color-danger, #d94b4b)'
+                event.currentTarget.style.background = 'rgba(217, 75, 75, 0.06)'
               }}
               onMouseLeave={(event) => {
-                event.currentTarget.style.color =
-                  'var(--color-text-secondary, #7a8490)'
-                event.currentTarget.style.background =
-                  'transparent'
+                event.currentTarget.style.color = 'var(--color-text-secondary, #7a8490)'
+                event.currentTarget.style.background = 'transparent'
               }}
             >
               {t('sidebar.logout')}
@@ -1299,47 +1067,25 @@ export default function Step5WhatsApp({
           </div>
 
           <div className="step5-progress">
-
             <div className="step5-progress-info">
+              <span>{t('onboarding.initialSetup')}</span>
 
-              <span>
-                {t(
-                  'onboarding.initialSetup'
-                )}
-              </span>
-
-              <strong>
-                {t(
-                  'onboarding.step5.progress'
-                )}
-              </strong>
-
+              <strong>{t('onboarding.step5.progress')}</strong>
             </div>
 
             <div className="step5-progress-track">
-
               <div className="step5-progress-bar" />
-
             </div>
-
           </div>
 
           <div className="step5-card">
-
             <Loading
               icon="📱"
-              title={t(
-                'onboarding.step5.initialLoading.title'
-              )}
-              text={t(
-                'onboarding.step5.initialLoading.text'
-              )}
+              title={t('onboarding.step5.initialLoading.title')}
+              text={t('onboarding.step5.initialLoading.text')}
             />
-
           </div>
-
         </div>
-
       </div>
     )
   }
@@ -1350,9 +1096,7 @@ export default function Step5WhatsApp({
 
   return (
     <div className="step5-whatsapp">
-
       <div className="step5-container">
-
         {/* BRAND */}
 
         <div
@@ -1366,49 +1110,49 @@ export default function Step5WhatsApp({
           }}
         >
           <div className="step5-brand">
-  <div
-    className="step5-brand-icon"
-    style={{
-      background: 'transparent',
-      boxShadow: 'none',
-    }}
-  >
-    <img
-      src={wilbukLogo}
-      alt="Wilbuk"
-      style={{
-        width: '34px',
-        height: '34px',
-        objectFit: 'contain',
-        display: 'block',
-      }}
-    />
-  </div>
+            <div
+              className="step5-brand-icon"
+              style={{
+                background: 'transparent',
+                boxShadow: 'none',
+              }}
+            >
+              <img
+                src={wilbukLogo}
+                alt="Wilbuk"
+                style={{
+                  width: '34px',
+                  height: '34px',
+                  objectFit: 'contain',
+                  display: 'block',
+                }}
+              />
+            </div>
 
-  <div className="step5-brand-name">
-    <span
-      style={{
-        color: 'var(--color-text)',
-        fontWeight: 800,
-      }}
-    >
-      Wil
-    </span>
-    <span
-      style={{
-        background:
-          'linear-gradient(135deg, #08bdf5 0%, #168cff 42%, #6638ff 100%)',
-        WebkitBackgroundClip: 'text',
-        WebkitTextFillColor: 'transparent',
-        backgroundClip: 'text',
-        fontWeight: 800,
-      }}
-    >
-      buk
-    </span>
-  </div>
-</div>
-        
+            <div className="step5-brand-name">
+              <span
+                style={{
+                  color: 'var(--color-text)',
+                  fontWeight: 800,
+                }}
+              >
+                Wil
+              </span>
+              <span
+                style={{
+                  background:
+                    'linear-gradient(135deg, #08bdf5 0%, #168cff 42%, #6638ff 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                  fontWeight: 800,
+                }}
+              >
+                buk
+              </span>
+            </div>
+          </div>
+
           <button
             type="button"
             onClick={handleLogout}
@@ -1425,16 +1169,12 @@ export default function Step5WhatsApp({
               transition: 'color 0.2s ease, background 0.2s ease',
             }}
             onMouseEnter={(event) => {
-              event.currentTarget.style.color =
-                'var(--color-danger, #d94b4b)'
-              event.currentTarget.style.background =
-                'rgba(217, 75, 75, 0.06)'
+              event.currentTarget.style.color = 'var(--color-danger, #d94b4b)'
+              event.currentTarget.style.background = 'rgba(217, 75, 75, 0.06)'
             }}
             onMouseLeave={(event) => {
-              event.currentTarget.style.color =
-                'var(--color-text-secondary, #7a8490)'
-              event.currentTarget.style.background =
-                'transparent'
+              event.currentTarget.style.color = 'var(--color-text-secondary, #7a8490)'
+              event.currentTarget.style.background = 'transparent'
             }}
           >
             {t('sidebar.logout')}
@@ -1444,54 +1184,29 @@ export default function Step5WhatsApp({
         {/* PROGRESS */}
 
         <div className="step5-progress">
-
           <div className="step5-progress-info">
+            <span>{t('onboarding.initialSetup')}</span>
 
-            <span>
-              {t(
-                'onboarding.initialSetup'
-              )}
-            </span>
-
-            <strong>
-              {t(
-                'onboarding.step5.progress'
-              )}
-            </strong>
-
+            <strong>{t('onboarding.step5.progress')}</strong>
           </div>
 
           <div className="step5-progress-track">
-
             <div className="step5-progress-bar" />
-
           </div>
-
         </div>
 
         {/* CONNECTED */}
 
         {status === STATUS.CONNECTED ? (
-
           <div className="step5-card">
-
             <div className="step5-connected-minimal">
-
-              <div className="step5-connected-icon">
-                ✓
-              </div>
+              <div className="step5-connected-icon">✓</div>
 
               <div className="step5-connected-badge">
-                {t(
-                  'onboarding.step5.connected.title'
-                )}
+                {t('onboarding.step5.connected.title')}
               </div>
 
-              {phone && (
-                <div className="step5-phone">
-                  +{phone}
-                </div>
-              )}
+              {phone && <div className="step5-phone">+{phone}</div>}
 
               <button
                 type="button"
@@ -1500,12 +1215,8 @@ export default function Step5WhatsApp({
                 disabled={finalizing}
               >
                 {finalizing
-                  ? t(
-                      'onboarding.step5.finalizing'
-                    )
-                  : `${t(
-                      'onboarding.step5.finalizeIn'
-                    )} ${finalizeCountdown}`}
+                  ? t('onboarding.step5.finalizing')
+                  : `${t('onboarding.step5.finalizeIn')} ${finalizeCountdown}`}
               </button>
 
               <button
@@ -1514,44 +1225,25 @@ export default function Step5WhatsApp({
                 onClick={handleFinalize}
                 disabled={finalizing}
               >
-                {t(
-                  'onboarding.step5.finalizeNow'
-                )}
+                {t('onboarding.step5.finalizeNow')}
               </button>
 
               <div className="step5-connected-note">
-                {t(
-                  'onboarding.step5.connected.note'
-                )}
+                {t('onboarding.step5.connected.note')}
               </div>
-
             </div>
-
           </div>
-
         ) : (
-
           <div className="step5-card">
-
             {/* HEADER */}
 
             {status !== STATUS.QR && (
               <>
-                <div className="step5-icon-box">
-                  📱
-                </div>
+                <div className="step5-icon-box">📱</div>
 
-                <h1>
-                  {t(
-                    'onboarding.step5.title'
-                  )}
-                </h1>
+                <h1>{t('onboarding.step5.title')}</h1>
 
-                <p className="step5-description">
-                  {t(
-                    'onboarding.step5.description'
-                  )}
-                </p>
+                <p className="step5-description">{t('onboarding.step5.description')}</p>
               </>
             )}
 
@@ -1560,12 +1252,8 @@ export default function Step5WhatsApp({
             {status === STATUS.CHECKING && (
               <Loading
                 icon="📡"
-                title={t(
-                  'onboarding.step5.checking.title'
-                )}
-                text={t(
-                  'onboarding.step5.checking.text'
-                )}
+                title={t('onboarding.step5.checking.title')}
+                text={t('onboarding.step5.checking.text')}
               />
             )}
 
@@ -1574,12 +1262,8 @@ export default function Step5WhatsApp({
             {status === STATUS.PREPARING && (
               <Loading
                 icon="📱"
-                title={t(
-                  'onboarding.step5.preparing.title'
-                )}
-                text={t(
-                  'onboarding.step5.preparing.text'
-                )}
+                title={t('onboarding.step5.preparing.title')}
+                text={t('onboarding.step5.preparing.text')}
               />
             )}
 
@@ -1588,12 +1272,8 @@ export default function Step5WhatsApp({
             {status === STATUS.CONNECTING && (
               <Loading
                 icon="🔄"
-                title={t(
-                  'onboarding.step5.connecting.title'
-                )}
-                text={t(
-                  'onboarding.step5.connecting.text'
-                )}
+                title={t('onboarding.step5.connecting.title')}
+                text={t('onboarding.step5.connecting.text')}
               />
             )}
 
@@ -1601,22 +1281,11 @@ export default function Step5WhatsApp({
 
             {status === STATUS.SERVER_ERROR && (
               <div className="step5-message-state">
+                <div className="step5-message-icon">⚠️</div>
 
-                <div className="step5-message-icon">
-                  ⚠️
-                </div>
+                <h2>{t('onboarding.step5.serverError.title')}</h2>
 
-                <h2>
-                  {t(
-                    'onboarding.step5.serverError.title'
-                  )}
-                </h2>
-
-                <p>
-                  {t(
-                    'onboarding.step5.serverError.text'
-                  )}
-                </p>
+                <p>{t('onboarding.step5.serverError.text')}</p>
 
                 <button
                   type="button"
@@ -1625,14 +1294,9 @@ export default function Step5WhatsApp({
                   disabled={retrying}
                 >
                   {retrying
-                    ? t(
-                        'onboarding.step5.retry.checking'
-                      )
-                    : t(
-                        'onboarding.step5.retry.connection'
-                      )}
+                    ? t('onboarding.step5.retry.checking')
+                    : t('onboarding.step5.retry.connection')}
                 </button>
-
               </div>
             )}
 
@@ -1640,20 +1304,11 @@ export default function Step5WhatsApp({
 
             {status === STATUS.ERROR && (
               <div className="step5-message-state">
+                <div className="step5-message-icon">❌</div>
 
-                <div className="step5-message-icon">
-                  ❌
-                </div>
+                <h2>{t('onboarding.step5.generalError.title')}</h2>
 
-                <h2>
-                  {t(
-                    'onboarding.step5.generalError.title'
-                  )}
-                </h2>
-
-                <p>
-                  {error}
-                </p>
+                <p>{error}</p>
 
                 <button
                   type="button"
@@ -1661,11 +1316,8 @@ export default function Step5WhatsApp({
                   onClick={retry}
                   disabled={retrying}
                 >
-                  {t(
-                    'onboarding.step5.retry.connection'
-                  )}
+                  {t('onboarding.step5.retry.connection')}
                 </button>
-
               </div>
             )}
 
@@ -1673,22 +1325,11 @@ export default function Step5WhatsApp({
 
             {status === STATUS.EXPIRED && (
               <div className="step5-message-state">
+                <div className="step5-message-icon">⏱️</div>
 
-                <div className="step5-message-icon">
-                  ⏱️
-                </div>
+                <h2>{t('onboarding.step5.expired.title')}</h2>
 
-                <h2>
-                  {t(
-                    'onboarding.step5.expired.title'
-                  )}
-                </h2>
-
-                <p>
-                  {t(
-                    'onboarding.step5.expired.text'
-                  )}
-                </p>
+                <p>{t('onboarding.step5.expired.text')}</p>
 
                 <button
                   type="button"
@@ -1696,11 +1337,8 @@ export default function Step5WhatsApp({
                   onClick={handleStart}
                   disabled={retrying}
                 >
-                  {t(
-                    'onboarding.step5.expired.button'
-                  )}
+                  {t('onboarding.step5.expired.button')}
                 </button>
-
               </div>
             )}
 
@@ -1708,11 +1346,8 @@ export default function Step5WhatsApp({
 
             {status === STATUS.QR && qr && (
               <div className="step5-qr-layout">
-
                 <div className="step5-qr-column">
-
                   <div className="step5-qr-frame">
-
                     <QRCodeCanvas
                       value={qr}
                       size={220}
@@ -1720,117 +1355,59 @@ export default function Step5WhatsApp({
                       includeMargin
                       className="step5-qr"
                     />
-
                   </div>
-
                 </div>
 
                 <div className="step5-qr-content">
-
                   <div className="step5-qr-badge">
-
                     <span className="step5-live-dot" />
 
-                    {t(
-                      'onboarding.step5.qr.active'
-                    )}
-
+                    {t('onboarding.step5.qr.active')}
                   </div>
 
-                  <h2>
-                    {t(
-                      'onboarding.step5.title'
-                    )}
-                  </h2>
+                  <h2>{t('onboarding.step5.title')}</h2>
 
-                  <p className="step5-qr-help">
-                    {t(
-                      'onboarding.step5.qr.help'
-                    )}
-                  </p>
+                  <p className="step5-qr-help">{t('onboarding.step5.qr.help')}</p>
 
                   <div className="step5-steps">
-
                     <div className="step5-step">
+                      <span className="step5-step-number">1</span>
 
-                      <span className="step5-step-number">
-                        1
-                      </span>
-
-                      <span>
-                        {t(
-                          'onboarding.step5.qr.step1'
-                        )}
-                      </span>
-
+                      <span>{t('onboarding.step5.qr.step1')}</span>
                     </div>
 
                     <div className="step5-step">
+                      <span className="step5-step-number">2</span>
 
-                      <span className="step5-step-number">
-                        2
-                      </span>
-
-                      <span>
-                        {t(
-                          'onboarding.step5.qr.step2'
-                        )}
-                      </span>
-
+                      <span>{t('onboarding.step5.qr.step2')}</span>
                     </div>
 
                     <div className="step5-step">
+                      <span className="step5-step-number">3</span>
 
-                      <span className="step5-step-number">
-                        3
-                      </span>
-
-                      <span>
-                        {t(
-                          'onboarding.step5.qr.step3'
-                        )}
-                      </span>
-
+                      <span>{t('onboarding.step5.qr.step3')}</span>
                     </div>
-
                   </div>
 
                   <div className="step5-help">
-
                     <span>?</span>
 
-                    <span>
-                      {t(
-                        'onboarding.step5.qr.helpLink'
-                      )}
-                    </span>
-
+                    <span>{t('onboarding.step5.qr.helpLink')}</span>
                   </div>
 
                   <div className="step5-qr-expiration">
-
-                    {t(
-                      'onboarding.step5.qr.validFor'
-                    )}{' '}
-                    {seconds}{' '}
-                    {t(
-                      'onboarding.step5.qr.seconds'
-                    )}
-
+                    {t('onboarding.step5.qr.validFor')} {seconds}{' '}
+                    {t('onboarding.step5.qr.seconds')}
                   </div>
 
                   <div className="step5-progress-qr">
-
                     <div
                       style={{
                         width: `${progress}%`,
                       }}
                     />
-
                   </div>
-
                 </div>
-
               </div>
             )}
 
@@ -1850,27 +1427,18 @@ export default function Step5WhatsApp({
                 className="step5-primary-button"
                 onClick={handleStart}
               >
-                {t(
-                  'onboarding.step5.connectButton'
-                )}
+                {t('onboarding.step5.connectButton')}
               </button>
             )}
 
             {/* ERROR */}
 
-            {error &&
-              status !== STATUS.SERVER_ERROR &&
-              status !== STATUS.ERROR && (
-                <div className="step5-error">
-                  {error}
-                </div>
-              )}
-
+            {error && status !== STATUS.SERVER_ERROR && status !== STATUS.ERROR && (
+              <div className="step5-error">{error}</div>
+            )}
           </div>
         )}
-
       </div>
-
     </div>
   )
 }

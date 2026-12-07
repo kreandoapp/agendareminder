@@ -3,7 +3,6 @@
    AgendaReminder — Light / Dark Theme
 ========================================================= */
 
-
 /* =========================================================
    THEME VARIABLES
 ========================================================= */
@@ -31,19 +30,16 @@
   --dialog-input-bg: var(--color-surface-secondary);
   --dialog-hover-bg: #eef2f4;
 
-  --dialog-shadow:
-    0 30px 80px rgba(15, 23, 42, 0.18),
-    0 10px 30px rgba(15, 23, 42, 0.08);
+  --dialog-shadow: 0 30px 80px rgba(15, 23, 42, 0.18), 0 10px 30px rgba(15, 23, 42, 0.08);
 
   --dialog-radius: 18px;
 }
-
 
 /* =========================================================
    DARK THEME
 ========================================================= */
 
-[data-theme="dark"] {
+[data-theme='dark'] {
   --dialog-bg: #0d1117;
   --dialog-surface: #121820;
   --dialog-surface-2: #171e27;
@@ -60,11 +56,8 @@
   --dialog-input-bg: #171e27;
   --dialog-hover-bg: #202934;
 
-  --dialog-shadow:
-    0 40px 100px rgba(0, 0, 0, 0.60),
-    0 12px 35px rgba(0, 0, 0, 0.35);
+  --dialog-shadow: 0 40px 100px rgba(0, 0, 0, 0.6), 0 12px 35px rgba(0, 0, 0, 0.35);
 }
-
 
 /* =========================================================
    OVERLAY
@@ -82,32 +75,22 @@
   padding: 24px;
 
   background:
-    radial-gradient(
-      circle at 50% 20%,
-      rgba(47, 112, 72, 0.10),
-      transparent 38%
-    ),
+    radial-gradient(circle at 50% 20%, rgba(47, 112, 72, 0.1), transparent 38%),
     rgba(15, 23, 42, 0.42);
 
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
 
-
 /* =========================================================
    DARK OVERLAY
 ========================================================= */
 
-[data-theme="dark"] .appointment-dialog-overlay {
+[data-theme='dark'] .appointment-dialog-overlay {
   background:
-    radial-gradient(
-      circle at 50% 20%,
-      rgba(47, 112, 72, 0.14),
-      transparent 38%
-    ),
+    radial-gradient(circle at 50% 20%, rgba(47, 112, 72, 0.14), transparent 38%),
     rgba(3, 6, 10, 0.78);
 }
-
 
 /* =========================================================
    MAIN DIALOG
@@ -125,12 +108,7 @@
 
   overflow: hidden;
 
-  background:
-    linear-gradient(
-      145deg,
-      var(--dialog-surface),
-      var(--dialog-bg)
-    );
+  background: linear-gradient(145deg, var(--dialog-surface), var(--dialog-bg));
 
   color: var(--dialog-text);
 
@@ -139,11 +117,8 @@
 
   box-shadow: var(--dialog-shadow);
 
-  animation:
-    appointmentDialogEnter
-    0.22s ease-out;
+  animation: appointmentDialogEnter 0.22s ease-out;
 }
-
 
 @keyframes appointmentDialogEnter {
   from {
@@ -156,7 +131,6 @@
     transform: translateY(0) scale(1);
   }
 }
-
 
 /* =========================================================
    HEADER
@@ -182,16 +156,10 @@
 
   border-bottom: 1px solid var(--dialog-border);
 
-  background:
-    linear-gradient(
-      180deg,
-      var(--dialog-surface-2),
-      var(--dialog-surface)
-    );
+  background: linear-gradient(180deg, var(--dialog-surface-2), var(--dialog-surface));
 
   flex-shrink: 0;
 }
-
 
 /* =========================================================
    HEADER LEFT
@@ -206,7 +174,6 @@
   gap: 14px;
 }
 
-
 .appointment-dialog-title-icon {
   width: 58px;
   height: 58px;
@@ -219,22 +186,16 @@
 
   border-radius: 17px;
 
-  background:
-    linear-gradient(
-      145deg,
-      rgba(52, 211, 153, 0.18),
-      rgba(27, 99, 63, 0.22)
-    );
+  background: linear-gradient(145deg, rgba(52, 211, 153, 0.18), rgba(27, 99, 63, 0.22));
 
   border: 1px solid rgba(69, 217, 138, 0.32);
 
   box-shadow:
     0 0 0 5px rgba(69, 217, 138, 0.045),
-    0 8px 25px rgba(32, 180, 103, 0.10);
+    0 8px 25px rgba(32, 180, 103, 0.1);
 
   font-size: 27px;
 }
-
 
 .appointment-dialog-header h2 {
   margin: 0;
@@ -249,7 +210,6 @@
   letter-spacing: -0.4px;
 }
 
-
 .appointment-dialog-header p {
   margin: 6px 0 0;
 
@@ -260,7 +220,6 @@
 
   text-transform: capitalize;
 }
-
 
 /* =========================================================
    CLOSE
@@ -295,19 +254,16 @@
     border-color 0.18s ease;
 }
 
-
 .appointment-dialog-close:hover {
   background: var(--dialog-hover-bg);
   border-color: var(--dialog-border);
   color: var(--dialog-text);
 }
 
-
 .appointment-dialog-close:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
-
 
 /* =========================================================
    REVIEW WARNING
@@ -326,17 +282,10 @@
   border: 1px solid rgba(245, 158, 11, 0.28);
   border-radius: 14px;
 
-  background:
-    linear-gradient(
-      135deg,
-      rgba(245, 158, 11, 0.10),
-      rgba(245, 158, 11, 0.035)
-    );
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.035));
 
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
 }
-
 
 .appointment-review-warning-icon {
   width: 42px;
@@ -352,11 +301,10 @@
 
   background: rgba(245, 158, 11, 0.12);
 
-  border: 1px solid rgba(245, 158, 11, 0.20);
+  border: 1px solid rgba(245, 158, 11, 0.2);
 
   font-size: 22px;
 }
-
 
 .appointment-review-warning-content {
   min-width: 0;
@@ -368,7 +316,6 @@
   gap: 3px;
 }
 
-
 .appointment-review-warning-content strong {
   color: #d97706;
 
@@ -376,11 +323,9 @@
   line-height: 1.3;
 }
 
-
-[data-theme="dark"] .appointment-review-warning-content strong {
+[data-theme='dark'] .appointment-review-warning-content strong {
   color: #fbbf24;
 }
-
 
 .appointment-review-warning-content span {
   color: var(--dialog-muted);
@@ -388,7 +333,6 @@
   font-size: 10px;
   line-height: 1.4;
 }
-
 
 .appointment-review-warning-button {
   min-height: 36px;
@@ -419,11 +363,9 @@
     transform 0.18s ease;
 }
 
-
-[data-theme="dark"] .appointment-review-warning-button {
+[data-theme='dark'] .appointment-review-warning-button {
   color: #fbbf24;
 }
-
 
 .appointment-review-warning-button:hover:not(:disabled) {
   background: rgba(245, 158, 11, 0.16);
@@ -432,12 +374,10 @@
   transform: translateY(-1px);
 }
 
-
 .appointment-review-warning-button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
-
 
 /* =========================================================
    BODY
@@ -455,32 +395,26 @@
   scrollbar-color: #b5bec7 transparent;
 }
 
-
-[data-theme="dark"] .appointment-dialog-body {
+[data-theme='dark'] .appointment-dialog-body {
   scrollbar-color: #394351 transparent;
 }
-
 
 .appointment-dialog-body::-webkit-scrollbar {
   width: 6px;
 }
 
-
 .appointment-dialog-body::-webkit-scrollbar-track {
   background: transparent;
 }
-
 
 .appointment-dialog-body::-webkit-scrollbar-thumb {
   background: #b5bec7;
   border-radius: 999px;
 }
 
-
-[data-theme="dark"] .appointment-dialog-body::-webkit-scrollbar-thumb {
+[data-theme='dark'] .appointment-dialog-body::-webkit-scrollbar-thumb {
   background: #394351;
 }
-
 
 /* =========================================================
    GENERIC SECTION
@@ -490,7 +424,6 @@
   margin-bottom: 22px;
 }
 
-
 .compact-section-header {
   display: flex;
   align-items: center;
@@ -499,7 +432,6 @@
 
   margin-bottom: 11px;
 }
-
 
 .compact-section-icon {
   width: 42px;
@@ -513,32 +445,27 @@
 
   border-radius: 13px;
 
-  background:
-    rgba(59, 130, 246, 0.10);
+  background: rgba(59, 130, 246, 0.1);
 
   border: 1px solid rgba(59, 130, 246, 0.16);
 
   font-size: 19px;
 }
 
-
 .compact-section-icon.purple {
-  background: rgba(168, 85, 247, 0.10);
+  background: rgba(168, 85, 247, 0.1);
   border-color: rgba(168, 85, 247, 0.16);
 }
 
-
 .compact-section-icon.orange {
-  background: rgba(245, 158, 11, 0.10);
+  background: rgba(245, 158, 11, 0.1);
   border-color: rgba(245, 158, 11, 0.16);
 }
 
-
 .compact-section-icon.green {
-  background: rgba(69, 217, 138, 0.10);
+  background: rgba(69, 217, 138, 0.1);
   border-color: rgba(69, 217, 138, 0.18);
 }
-
 
 .compact-section-header > div:last-child {
   min-width: 0;
@@ -549,7 +476,6 @@
   gap: 3px;
 }
 
-
 .compact-section-header strong {
   color: var(--dialog-text);
 
@@ -559,14 +485,12 @@
   font-weight: 700;
 }
 
-
 .compact-section-header span {
   color: var(--dialog-muted);
 
   font-size: 11px;
   line-height: 1.35;
 }
-
 
 /* =========================================================
    CUSTOMER
@@ -578,7 +502,6 @@
 
   gap: 10px;
 }
-
 
 .customer-search {
   min-width: 0;
@@ -606,19 +529,15 @@
     box-shadow 0.18s ease;
 }
 
-
 .customer-search:focus-within {
   border-color: rgba(69, 217, 138, 0.42);
 
-  box-shadow:
-    0 0 0 3px rgba(69, 217, 138, 0.07);
+  box-shadow: 0 0 0 3px rgba(69, 217, 138, 0.07);
 }
-
 
 .customer-search span {
   font-size: 18px;
 }
-
 
 .customer-search input {
   width: 100%;
@@ -633,11 +552,9 @@
   font-size: 13px;
 }
 
-
 .customer-search input::placeholder {
   color: var(--dialog-muted-2);
 }
-
 
 .new-customer-button {
   height: 50px;
@@ -664,13 +581,11 @@
     transform 0.18s ease;
 }
 
-
 .new-customer-button:hover {
   background: var(--dialog-hover-bg);
   border-color: var(--dialog-border-hover);
   transform: translateY(-1px);
 }
-
 
 .selected-customer {
   width: 100%;
@@ -683,17 +598,11 @@
 
   padding: 7px 9px;
 
-  background:
-    linear-gradient(
-      135deg,
-      var(--dialog-surface-2),
-      var(--dialog-surface)
-    );
+  background: linear-gradient(135deg, var(--dialog-surface-2), var(--dialog-surface));
 
   border: 1px solid var(--dialog-border);
   border-radius: 13px;
 }
-
 
 .customer-avatar {
   width: 36px;
@@ -707,19 +616,13 @@
 
   border-radius: 11px;
 
-  background:
-    linear-gradient(
-      145deg,
-      #64748b,
-      #475569
-    );
+  background: linear-gradient(145deg, #64748b, #475569);
 
   color: #ffffff;
 
   font-size: 11px;
   font-weight: 800;
 }
-
 
 .selected-customer-info,
 .customer-option-info {
@@ -730,7 +633,6 @@
 
   gap: 3px;
 }
-
 
 .selected-customer-info strong,
 .customer-option-info strong {
@@ -745,7 +647,6 @@
   white-space: nowrap;
 }
 
-
 .selected-customer-info span,
 .customer-option-info span {
   overflow: hidden;
@@ -757,7 +658,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
 
 .change-customer-button {
   margin-left: auto;
@@ -777,12 +677,10 @@
   cursor: pointer;
 }
 
-
 .change-customer-button:hover {
   background: var(--dialog-surface-3);
   color: var(--dialog-text);
 }
-
 
 /* =========================================================
    CUSTOMER LIST
@@ -802,7 +700,6 @@
 
   scrollbar-width: thin;
 }
-
 
 .customer-option {
   width: 100%;
@@ -824,16 +721,13 @@
   cursor: pointer;
 }
 
-
 .customer-option:last-child {
   border-bottom: 0;
 }
 
-
 .customer-option:hover {
   background: var(--dialog-hover-bg);
 }
-
 
 .customer-select-icon {
   margin-left: auto;
@@ -842,7 +736,6 @@
 
   font-size: 20px;
 }
-
 
 .customer-state {
   padding: 18px;
@@ -853,7 +746,6 @@
 
   font-size: 11px;
 }
-
 
 /* =========================================================
    TWO COLUMN AREA
@@ -869,7 +761,6 @@
   gap: 20px;
 }
 
-
 /* =========================================================
    SERVICE
 ========================================================= */
@@ -880,7 +771,6 @@
 
   gap: 10px;
 }
-
 
 .service-inline select,
 .edit-status-row select {
@@ -908,17 +798,14 @@
     box-shadow 0.18s ease;
 }
 
-
 .service-inline select:focus,
 .edit-status-row select:focus,
 .compact-field input:focus,
 .compact-notes textarea:focus {
   border-color: rgba(69, 217, 138, 0.42);
 
-  box-shadow:
-    0 0 0 3px rgba(69, 217, 138, 0.06);
+  box-shadow: 0 0 0 3px rgba(69, 217, 138, 0.06);
 }
-
 
 .service-info-inline {
   height: 50px;
@@ -938,20 +825,17 @@
   white-space: nowrap;
 }
 
-
 .service-info-inline strong {
   color: var(--dialog-text);
 
   font-size: 12px;
 }
 
-
 .service-info-inline span {
   color: var(--dialog-muted);
 
   font-size: 11px;
 }
-
 
 /* =========================================================
    EMPLOYEE GRID
@@ -960,14 +844,12 @@
 .employee-mini-grid {
   display: grid;
 
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
   gap: 9px;
 
   min-height: 50px;
 }
-
 
 .employee-mini {
   position: relative;
@@ -985,12 +867,7 @@
   border: 1px solid var(--dialog-border);
   border-radius: 13px;
 
-  background:
-    linear-gradient(
-      145deg,
-      var(--dialog-surface-2),
-      var(--dialog-surface)
-    );
+  background: linear-gradient(145deg, var(--dialog-surface-2), var(--dialog-surface));
 
   color: var(--dialog-text-soft);
 
@@ -1005,43 +882,29 @@
     box-shadow 0.18s ease;
 }
 
-
 .employee-mini:hover.available {
   border-color: var(--dialog-border-hover);
 
-  background:
-    linear-gradient(
-      145deg,
-      var(--dialog-hover-bg),
-      var(--dialog-surface)
-    );
+  background: linear-gradient(145deg, var(--dialog-hover-bg), var(--dialog-surface));
 
   transform: translateY(-1px);
 }
 
-
 .employee-mini.selected {
   border-color: var(--dialog-green);
 
-  background:
-    linear-gradient(
-      145deg,
-      rgba(69, 217, 138, 0.15),
-      rgba(28, 155, 89, 0.06)
-    );
+  background: linear-gradient(145deg, rgba(69, 217, 138, 0.15), rgba(28, 155, 89, 0.06));
 
   box-shadow:
     0 0 0 2px rgba(69, 217, 138, 0.07),
     0 8px 25px rgba(69, 217, 138, 0.08);
 }
 
-
 .employee-mini.unavailable {
   opacity: 0.38;
 
   cursor: not-allowed;
 }
-
 
 .employee-mini-avatar {
   width: 38px;
@@ -1060,10 +923,8 @@
   font-size: 11px;
   font-weight: 800;
 
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
-
 
 .employee-mini > div:nth-child(2) {
   min-width: 0;
@@ -1073,7 +934,6 @@
 
   gap: 4px;
 }
-
 
 .employee-mini strong {
   overflow: hidden;
@@ -1087,7 +947,6 @@
   white-space: nowrap;
 }
 
-
 .employee-mini span {
   display: flex;
   align-items: center;
@@ -1098,7 +957,6 @@
 
   font-size: 9px;
 }
-
 
 .employee-mini span i {
   width: 6px;
@@ -1111,14 +969,11 @@
   background: #9ca3af;
 }
 
-
 .employee-mini.available span i {
   background: #45d98a;
 
-  box-shadow:
-    0 0 6px rgba(69, 217, 138, 0.35);
+  box-shadow: 0 0 6px rgba(69, 217, 138, 0.35);
 }
-
 
 .employee-mini > b {
   position: absolute;
@@ -1143,7 +998,6 @@
   font-weight: 900;
 }
 
-
 .mini-empty {
   min-height: 50px;
 
@@ -1162,7 +1016,6 @@
   font-size: 11px;
 }
 
-
 .mini-empty.danger {
   color: #b91c1c;
 
@@ -1171,13 +1024,11 @@
   background: rgba(127, 29, 29, 0.06);
 }
 
-
-[data-theme="dark"] .mini-empty.danger {
+[data-theme='dark'] .mini-empty.danger {
   color: #d29b9b;
 
   background: rgba(127, 29, 29, 0.08);
 }
-
 
 /* =========================================================
    DATE + TIME
@@ -1196,7 +1047,6 @@
   align-items: end;
 }
 
-
 .compact-field {
   min-width: 0;
 
@@ -1206,14 +1056,12 @@
   gap: 7px;
 }
 
-
 .compact-field label {
   color: var(--dialog-muted);
 
   font-size: 10px;
   font-weight: 600;
 }
-
 
 .compact-field input {
   width: 100%;
@@ -1238,13 +1086,11 @@
     box-shadow 0.18s ease;
 }
 
-
 .compact-field input::-webkit-calendar-picker-indicator {
   opacity: 0.55;
 
   cursor: pointer;
 }
-
 
 .time-result {
   min-height: 50px;
@@ -1262,11 +1108,9 @@
   background: rgba(69, 217, 138, 0.06);
 }
 
-
 .time-result > span {
   font-size: 17px;
 }
-
 
 .time-result div {
   display: flex;
@@ -1275,20 +1119,17 @@
   gap: 2px;
 }
 
-
 .time-result small {
   color: var(--dialog-muted);
 
   font-size: 9px;
 }
 
-
 .time-result strong {
   color: var(--dialog-green);
 
   font-size: 12px;
 }
-
 
 /* =========================================================
    AVAILABILITY SUCCESS
@@ -1307,21 +1148,14 @@
   border: 1px solid rgba(69, 217, 138, 0.25);
   border-radius: 13px;
 
-  background:
-    linear-gradient(
-      135deg,
-      rgba(69, 217, 138, 0.11),
-      rgba(69, 217, 138, 0.04)
-    );
+  background: linear-gradient(135deg, rgba(69, 217, 138, 0.11), rgba(69, 217, 138, 0.04));
 
   color: var(--dialog-green);
 }
 
-
 .appointment-availability-success strong {
   font-size: 12px;
 }
-
 
 .appointment-availability-success span {
   display: block;
@@ -1332,7 +1166,6 @@
 
   font-size: 10px;
 }
-
 
 /* =========================================================
    SUMMARY
@@ -1347,17 +1180,10 @@
   border: 1px solid var(--dialog-border);
   border-radius: 15px;
 
-  background:
-    linear-gradient(
-      135deg,
-      var(--dialog-surface-2),
-      var(--dialog-surface)
-    );
+  background: linear-gradient(135deg, var(--dialog-surface-2), var(--dialog-surface));
 
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
 }
-
 
 .summary-main {
   display: flex;
@@ -1365,7 +1191,6 @@
 
   gap: 14px;
 }
-
 
 .summary-item {
   min-width: 0;
@@ -1376,14 +1201,12 @@
   gap: 4px;
 }
 
-
 .summary-item small {
   color: var(--dialog-muted);
 
   font-size: 9px;
   font-weight: 600;
 }
-
 
 .summary-item strong {
   max-width: 150px;
@@ -1399,7 +1222,6 @@
   white-space: nowrap;
 }
 
-
 .summary-separator {
   width: 1px;
   height: 30px;
@@ -1408,7 +1230,6 @@
 
   background: var(--dialog-border);
 }
-
 
 .summary-price {
   margin-left: auto;
@@ -1421,7 +1242,6 @@
   white-space: nowrap;
 }
 
-
 /* =========================================================
    NOTES
 ========================================================= */
@@ -1429,7 +1249,6 @@
 .compact-notes {
   margin-bottom: 22px;
 }
-
 
 .compact-notes-label {
   display: flex;
@@ -1445,14 +1264,12 @@
   font-weight: 700;
 }
 
-
 .compact-notes-label em {
   color: var(--dialog-muted);
 
   font-style: normal;
   font-weight: 400;
 }
-
 
 .compact-notes textarea {
   width: 100%;
@@ -1482,11 +1299,9 @@
     box-shadow 0.18s ease;
 }
 
-
 .compact-notes textarea::placeholder {
   color: var(--dialog-muted-2);
 }
-
 
 /* =========================================================
    EDIT STATUS
@@ -1501,7 +1316,6 @@
   margin-bottom: 18px;
 }
 
-
 .edit-status-row label {
   color: var(--dialog-muted);
 
@@ -1509,14 +1323,12 @@
   font-weight: 600;
 }
 
-
 .edit-status-row select {
   width: auto;
   min-width: 180px;
 
   height: 42px;
 }
-
 
 /* =========================================================
    AUTOMATIONS
@@ -1534,7 +1346,6 @@
   background: var(--dialog-surface-2);
 }
 
-
 .compact-automations-header {
   display: flex;
   align-items: center;
@@ -1549,16 +1360,13 @@
   font-weight: 700;
 }
 
-
 .compact-automation-list {
   display: grid;
 
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 
   gap: 8px;
 }
-
 
 .compact-automation {
   min-height: 42px;
@@ -1575,16 +1383,13 @@
   border-radius: 10px;
 
   background: var(--dialog-surface);
-
 }
-
 
 .compact-automation > span {
   color: var(--dialog-muted);
 
   font-size: 10px;
 }
-
 
 .automation-switch {
   position: relative;
@@ -1601,15 +1406,12 @@
 
   cursor: pointer;
 
-  transition:
-    background 0.18s ease;
+  transition: background 0.18s ease;
 }
 
-
-[data-theme="dark"] .automation-switch {
+[data-theme='dark'] .automation-switch {
   background: #343c47;
 }
-
 
 .automation-switch i {
   position: absolute;
@@ -1631,11 +1433,9 @@
     background 0.18s ease;
 }
 
-
 .automation-switch.active {
   background: var(--dialog-green-dark);
 }
-
 
 .automation-switch.active i {
   transform: translateX(15px);
@@ -1643,13 +1443,11 @@
   background: #ffffff;
 }
 
-
 .automation-loading {
   color: var(--dialog-muted);
 
   font-size: 10px;
 }
-
 
 /* =========================================================
    MESSAGE
@@ -1666,7 +1464,6 @@
   line-height: 1.45;
 }
 
-
 .appointment-message.error {
   border: 1px solid rgba(239, 68, 68, 0.24);
 
@@ -1675,12 +1472,10 @@
   color: #b91c1c;
 }
 
-
-[data-theme="dark"] .appointment-message.error {
+[data-theme='dark'] .appointment-message.error {
   background: rgba(127, 29, 29, 0.13);
   color: #f0b0b0;
 }
-
 
 .appointment-message.success {
   border: 1px solid rgba(69, 217, 138, 0.24);
@@ -1690,11 +1485,9 @@
   color: #15803d;
 }
 
-
-[data-theme="dark"] .appointment-message.success {
+[data-theme='dark'] .appointment-message.success {
   color: #a9e8bf;
 }
-
 
 /* =========================================================
    FOOTER
@@ -1713,16 +1506,10 @@
 
   border-top: 1px solid var(--dialog-border);
 
-  background:
-    linear-gradient(
-      180deg,
-      var(--dialog-surface-2),
-      var(--dialog-surface)
-    );
+  background: linear-gradient(180deg, var(--dialog-surface-2), var(--dialog-surface));
 
   flex-shrink: 0;
 }
-
 
 .appointment-dialog-cancel,
 .appointment-dialog-create {
@@ -1745,7 +1532,6 @@
     opacity 0.18s ease;
 }
 
-
 .appointment-dialog-cancel {
   min-width: 150px;
 
@@ -1755,7 +1541,6 @@
 
   color: var(--dialog-text-soft);
 }
-
 
 .appointment-dialog-cancel:hover {
   background: var(--dialog-hover-bg);
@@ -1767,46 +1552,30 @@
   transform: translateY(-1px);
 }
 
-
 .appointment-dialog-create {
   min-width: 190px;
 
   border: 1px solid rgba(69, 217, 138, 0.65);
 
-  background:
-    linear-gradient(
-      135deg,
-      #4bd98b,
-      #29b96f
-    );
+  background: linear-gradient(135deg, #4bd98b, #29b96f);
 
   color: #ffffff;
 
-  box-shadow:
-    0 8px 25px rgba(39, 190, 112, 0.18);
+  box-shadow: 0 8px 25px rgba(39, 190, 112, 0.18);
 }
 
-
 .appointment-dialog-create:hover:not(:disabled) {
-  background:
-    linear-gradient(
-      135deg,
-      #63e79d,
-      #35ca7b
-    );
+  background: linear-gradient(135deg, #63e79d, #35ca7b);
 
-  box-shadow:
-    0 11px 30px rgba(39, 190, 112, 0.26);
+  box-shadow: 0 11px 30px rgba(39, 190, 112, 0.26);
 
   transform: translateY(-1px);
 }
-
 
 .appointment-dialog-create:active:not(:disabled),
 .appointment-dialog-cancel:active:not(:disabled) {
   transform: translateY(0);
 }
-
 
 .appointment-dialog-create:disabled,
 .appointment-dialog-cancel:disabled {
@@ -1816,7 +1585,6 @@
 
   transform: none;
 }
-
 
 /* =========================================================
    REVIEW LINK DIALOG
@@ -1835,16 +1603,14 @@
   overflow-y: auto;
   box-sizing: border-box;
 
-  background: rgba(15, 23, 42, 0.50);
+  background: rgba(15, 23, 42, 0.5);
 
   backdrop-filter: blur(8px);
 }
 
-
-[data-theme="dark"] .review-link-dialog-overlay {
+[data-theme='dark'] .review-link-dialog-overlay {
   background: rgba(2, 6, 12, 0.78);
 }
-
 
 .review-link-dialog {
   position: relative;
@@ -1867,7 +1633,6 @@
   box-shadow: var(--dialog-shadow);
 }
 
-
 .review-link-dialog-header {
   display: flex;
   align-items: flex-start;
@@ -1878,7 +1643,6 @@
 
   border-bottom: 1px solid var(--dialog-border);
 }
-
 
 .review-link-dialog-icon {
   width: 46px;
@@ -1899,7 +1663,6 @@
   font-size: 22px;
 }
 
-
 .review-link-dialog-header h2 {
   margin: 0;
 
@@ -1907,7 +1670,6 @@
 
   font-size: 18px;
 }
-
 
 .review-link-dialog-header p {
   margin: 6px 0 0;
@@ -1917,7 +1679,6 @@
   font-size: 12px;
   line-height: 1.5;
 }
-
 
 .review-link-dialog-close {
   margin-left: auto;
@@ -1937,12 +1698,10 @@
   cursor: pointer;
 }
 
-
 .review-link-dialog-close:hover {
   background: var(--dialog-hover-bg);
   color: var(--dialog-text);
 }
-
 
 .review-link-dialog-body {
   padding: 22px;
@@ -1957,42 +1716,34 @@
   scrollbar-color: #b5bec7 transparent;
 }
 
-
 .review-link-dialog-body::-webkit-scrollbar {
   width: 6px;
 }
 
-
 .review-link-dialog-body::-webkit-scrollbar-track {
   background: transparent;
 }
-
 
 .review-link-dialog-body::-webkit-scrollbar-thumb {
   background: #b5bec7;
   border-radius: 999px;
 }
 
-
-[data-theme="dark"] .review-link-dialog-body {
+[data-theme='dark'] .review-link-dialog-body {
   scrollbar-color: #394351 transparent;
 }
 
-
-[data-theme="dark"] .review-link-dialog-body::-webkit-scrollbar-thumb {
+[data-theme='dark'] .review-link-dialog-body::-webkit-scrollbar-thumb {
   background: #394351;
 }
-
 
 .review-guide-grid {
   display: grid;
 
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 
   gap: 14px;
 }
-
 
 .review-guide-step {
   min-width: 0;
@@ -2005,7 +1756,6 @@
 
   background: var(--dialog-surface-2);
 }
-
 
 .review-guide-number {
   width: 34px;
@@ -2027,7 +1777,6 @@
   font-weight: 800;
 }
 
-
 .review-guide-step h3 {
   margin: 0 0 8px;
 
@@ -2037,7 +1786,6 @@
   line-height: 1.35;
 }
 
-
 .review-guide-step p {
   margin: 0 0 14px;
 
@@ -2046,7 +1794,6 @@
   font-size: 11px;
   line-height: 1.5;
 }
-
 
 .review-guide-example,
 .review-guide-business-card,
@@ -2062,7 +1809,6 @@
   color: #0f172a;
 }
 
-
 .review-guide-google {
   margin-bottom: 14px;
 
@@ -2071,7 +1817,6 @@
   font-size: 27px;
   font-weight: 700;
 }
-
 
 .google-g {
   color: #4285f4;
@@ -2097,7 +1842,6 @@
   color: #ea4335;
 }
 
-
 .review-guide-account {
   display: flex;
   align-items: center;
@@ -2111,22 +1855,18 @@
   border-radius: 9px;
 }
 
-
 .review-guide-account > span {
   font-size: 21px;
 }
-
 
 .review-guide-account strong,
 .review-guide-account small {
   display: block;
 }
 
-
 .review-guide-account strong {
   font-size: 11px;
 }
-
 
 .review-guide-account small {
   margin-top: 3px;
@@ -2136,17 +1876,14 @@
   font-size: 9px;
 }
 
-
 .review-guide-business-card > strong,
 .review-guide-business-card > small {
   display: block;
 }
 
-
 .review-guide-business-card > strong {
   font-size: 13px;
 }
-
 
 .review-guide-business-card > small {
   margin-top: 5px;
@@ -2156,7 +1893,6 @@
   font-size: 10px;
 }
 
-
 .review-guide-business-actions {
   display: flex;
 
@@ -2164,7 +1900,6 @@
 
   margin-top: 20px;
 }
-
 
 .review-guide-business-actions span,
 .review-guide-business-actions b {
@@ -2177,29 +1912,24 @@
   text-align: center;
 }
 
-
 .review-guide-business-actions span {
   color: #64748b;
   background: #f1f5f9;
 }
-
 
 .review-guide-business-actions b {
   color: #fff;
   background: #2196f3;
 }
 
-
 .review-guide-copy-card > strong,
 .review-guide-copy-card > small {
   display: block;
 }
 
-
 .review-guide-copy-card > strong {
   font-size: 13px;
 }
-
 
 .review-guide-copy-card > small {
   margin-top: 5px;
@@ -2210,7 +1940,6 @@
 
   line-height: 1.4;
 }
-
 
 .review-guide-url-preview {
   display: flex;
@@ -2230,7 +1959,6 @@
   font-size: 8px;
 }
 
-
 .review-guide-url-preview span {
   overflow: hidden;
 
@@ -2239,7 +1967,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
 
 .review-guide-url-preview b {
   flex-shrink: 0;
@@ -2252,7 +1979,6 @@
 
   color: #ffffff;
 }
-
 
 .review-guide-action {
   width: 100%;
@@ -2275,7 +2001,6 @@
   cursor: pointer;
 }
 
-
 .review-guide-tip {
   display: flex;
   align-items: center;
@@ -2286,13 +2011,12 @@
 
   padding: 12px 14px;
 
-  border: 1px solid rgba(59, 130, 246, 0.20);
+  border: 1px solid rgba(59, 130, 246, 0.2);
 
   border-radius: 12px;
 
   background: rgba(59, 130, 246, 0.07);
 }
-
 
 .review-guide-tip-icon {
   width: 30px;
@@ -2311,19 +2035,16 @@
   color: #60a5fa;
 }
 
-
 .review-guide-tip strong,
 .review-guide-tip span {
   display: block;
 }
-
 
 .review-guide-tip strong {
   color: var(--dialog-text);
 
   font-size: 11px;
 }
-
 
 .review-guide-tip span {
   margin-top: 3px;
@@ -2333,7 +2054,6 @@
   font-size: 10px;
 }
 
-
 .review-guide-divider {
   height: 1px;
 
@@ -2342,11 +2062,9 @@
   background: var(--dialog-border);
 }
 
-
 .review-link-dialog-field {
   margin-bottom: 2px;
 }
-
 
 .review-link-dialog-label {
   display: block;
@@ -2359,11 +2077,9 @@
   font-weight: 700;
 }
 
-
 .review-link-input-wrapper {
   position: relative;
 }
-
 
 .review-link-dialog-input {
   width: 100%;
@@ -2387,14 +2103,11 @@
   font-size: 12px;
 }
 
-
 .review-link-dialog-input:focus {
   border-color: rgba(69, 217, 138, 0.42);
 
-  box-shadow:
-    0 0 0 3px rgba(69, 217, 138, 0.06);
+  box-shadow: 0 0 0 3px rgba(69, 217, 138, 0.06);
 }
-
 
 .review-link-input-icon {
   position: absolute;
@@ -2406,7 +2119,6 @@
 
   opacity: 0.65;
 }
-
 
 .review-link-dialog-hint {
   display: block;
@@ -2420,7 +2132,6 @@
   line-height: 1.45;
 }
 
-
 .review-link-dialog-error {
   margin-top: 9px;
 
@@ -2429,11 +2140,9 @@
   font-size: 11px;
 }
 
-
-[data-theme="dark"] .review-link-dialog-error {
+[data-theme='dark'] .review-link-dialog-error {
   color: #fca5a5;
 }
-
 
 .review-link-dialog-footer {
   display: flex;
@@ -2445,7 +2154,6 @@
 
   border-top: 1px solid var(--dialog-border);
 }
-
 
 .review-link-dialog-cancel,
 .review-link-dialog-save {
@@ -2461,7 +2169,6 @@
   cursor: pointer;
 }
 
-
 .review-link-dialog-cancel {
   border: 1px solid var(--dialog-border);
 
@@ -2469,7 +2176,6 @@
 
   color: var(--dialog-text-soft);
 }
-
 
 .review-link-dialog-save {
   border: 1px solid #2dbd73;
@@ -2479,19 +2185,16 @@
   color: #ffffff;
 }
 
-
 /* =========================================================
    MOBILE
 ========================================================= */
 
 @media (max-width: 760px) {
-
   .appointment-dialog-overlay {
     align-items: center;
 
     padding: 10px;
   }
-
 
   .appointment-dialog {
     width: 100%;
@@ -2500,7 +2203,6 @@
 
     border-radius: 18px;
   }
-
 
   .appointment-dialog-header {
     min-height: auto;
@@ -2514,17 +2216,14 @@
     padding: 17px;
   }
 
-
   .appointment-header-left {
     grid-column: 1;
   }
-
 
   .appointment-dialog-close {
     grid-column: 2;
     grid-row: 1;
   }
-
 
   .appointment-review-warning {
     grid-column: 1 / -1;
@@ -2534,18 +2233,15 @@
     gap: 10px;
   }
 
-
   .appointment-review-warning-content span {
     display: none;
   }
-
 
   .appointment-review-warning-button {
     min-height: 36px;
 
     padding: 0 10px;
   }
-
 
   .appointment-dialog-title-icon {
     width: 48px;
@@ -2558,21 +2254,17 @@
     font-size: 23px;
   }
 
-
   .appointment-dialog-header h2 {
     font-size: 20px;
   }
-
 
   .appointment-dialog-header p {
     font-size: 11px;
   }
 
-
   .appointment-dialog-body {
     padding: 19px 16px 22px;
   }
-
 
   .compact-two-column {
     grid-template-columns: 1fr;
@@ -2580,16 +2272,13 @@
     gap: 0;
   }
 
-
   .compact-section {
     margin-bottom: 21px;
   }
 
-
   .compact-section-header {
     margin-bottom: 10px;
   }
-
 
   .compact-section-icon {
     width: 40px;
@@ -2598,54 +2287,42 @@
     flex-basis: 40px;
   }
 
-
   .customer-row {
     flex-direction: column;
   }
-
 
   .customer-search {
     height: 50px;
   }
 
-
   .new-customer-button {
     width: 100%;
   }
-
 
   .service-inline {
     flex-direction: column;
     align-items: stretch;
   }
 
-
   .service-inline select {
     height: 50px;
   }
-
 
   .service-info-inline {
     width: fit-content;
   }
 
-
   .employee-mini-grid {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
 
   .employee-mini {
     min-height: 66px;
   }
 
-
   .date-time-inline {
-    grid-template-columns:
-      1fr 1fr;
+    grid-template-columns: 1fr 1fr;
   }
-
 
   .time-result {
     grid-column: 1 / -1;
@@ -2653,38 +2330,31 @@
     width: fit-content;
   }
 
-
   .summary-main {
     display: grid;
 
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 
     gap: 13px;
   }
-
 
   .summary-separator {
     display: none;
   }
 
-
   .summary-price {
     margin-left: 0;
   }
 
-
   .compact-notes textarea {
     min-height: 95px;
   }
-
 
   .compact-automation-list {
     grid-template-columns: 1fr;
 
     display: grid;
   }
-
 
   .appointment-dialog-footer {
     min-height: 74px;
@@ -2693,7 +2363,6 @@
 
     gap: 9px;
   }
-
 
   .appointment-dialog-cancel,
   .appointment-dialog-create {
@@ -2707,17 +2376,14 @@
   }
 }
 
-
 /* =========================================================
    SMALL PHONES
 ========================================================= */
 
 @media (max-width: 430px) {
-
   .appointment-dialog-overlay {
     padding: 6px;
   }
-
 
   .appointment-dialog {
     max-height: calc(100dvh - 12px);
@@ -2725,16 +2391,13 @@
     border-radius: 16px;
   }
 
-
   .appointment-dialog-header {
     padding: 14px;
   }
 
-
   .appointment-dialog-body {
     padding: 17px 13px 20px;
   }
-
 
   .appointment-dialog-title-icon {
     width: 44px;
@@ -2747,11 +2410,9 @@
     font-size: 21px;
   }
 
-
   .appointment-dialog-header h2 {
     font-size: 18px;
   }
-
 
   .appointment-dialog-header p {
     margin-top: 4px;
@@ -2759,14 +2420,12 @@
     font-size: 10px;
   }
 
-
   .appointment-dialog-close {
     width: 38px;
     height: 38px;
 
     font-size: 26px;
   }
-
 
   .appointment-review-warning-icon {
     width: 36px;
@@ -2777,11 +2436,9 @@
     font-size: 18px;
   }
 
-
   .appointment-review-warning-content strong {
     font-size: 10px;
   }
-
 
   .appointment-review-warning-button {
     padding: 0 9px;
@@ -2789,26 +2446,21 @@
     font-size: 9px;
   }
 
-
   .compact-section-header strong {
     font-size: 14px;
   }
-
 
   .compact-section-header span {
     font-size: 10px;
   }
 
-
   .employee-mini-grid {
     grid-template-columns: 1fr;
   }
 
-
   .employee-mini {
     min-height: 62px;
   }
-
 
   .employee-mini-avatar {
     width: 36px;
@@ -2817,11 +2469,9 @@
     flex-basis: 36px;
   }
 
-
   .date-time-inline {
     grid-template-columns: 1fr;
   }
-
 
   .time-result {
     grid-column: auto;
@@ -2829,22 +2479,17 @@
     width: 100%;
   }
 
-
   .summary-main {
-    grid-template-columns:
-      1fr 1fr;
+    grid-template-columns: 1fr 1fr;
   }
-
 
   .summary-item strong {
     max-width: 100%;
   }
 
-
   .appointment-dialog-footer {
     padding: 10px 12px;
   }
-
 
   .appointment-dialog-cancel,
   .appointment-dialog-create {
@@ -2852,39 +2497,32 @@
   }
 }
 
-
 /* =========================================================
    VERY SMALL — 320px
 ========================================================= */
 
 @media (max-width: 350px) {
-
   .appointment-dialog-body {
     padding-left: 11px;
     padding-right: 11px;
   }
-
 
   .appointment-dialog-header {
     padding-left: 12px;
     padding-right: 12px;
   }
 
-
   .appointment-review-warning-button span:first-child {
     display: none;
   }
-
 
   .summary-main {
     grid-template-columns: 1fr;
   }
 
-
   .summary-price {
     padding-top: 3px;
   }
-
 
   .appointment-dialog-cancel,
   .appointment-dialog-create {
@@ -2892,30 +2530,24 @@
   }
 }
 
-
 /* =========================================================
    REVIEW GUIDE RESPONSIVE
 ========================================================= */
 
 @media (max-width: 900px) {
-
   .review-guide-grid {
     grid-template-columns: 1fr;
   }
-
 
   .review-link-dialog {
     width: min(680px, calc(100vw - 28px));
   }
 }
 
-
 @media (max-width: 560px) {
-
   .review-link-dialog-overlay {
     padding: 10px;
   }
-
 
   .review-link-dialog {
     width: 100%;
@@ -2923,27 +2555,22 @@
     max-height: calc(100vh - 20px);
   }
 
-
   .review-link-dialog-header {
     padding: 17px;
   }
-
 
   .review-link-dialog-body {
     padding: 17px;
   }
 
-
   .review-guide-step {
     padding: 15px;
   }
-
 
   .review-link-dialog-footer {
     padding: 13px 17px 17px;
   }
 }
-
 
 /* =========================================================
    ACCESSIBILITY
@@ -2957,13 +2584,11 @@
   outline-offset: 2px;
 }
 
-
 /* =========================================================
    REDUCED MOTION
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
   .appointment-dialog,
   .appointment-dialog *,
   .appointment-dialog *::before,

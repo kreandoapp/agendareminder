@@ -1,21 +1,14 @@
-import React, {
-  useEffect,
-  useMemo,
-  useState,
-} from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 
 import { useLanguage } from '../../context/LanguageContext'
 
-import './Layout.css'
+import './Templates.css'
 
+import { API_URL } from '../../config/api'
 
 /* =========================================================
    CONFIGURATION
 ========================================================= */
-
-const API_URL =
-  'https://kreandoapp.com/api/index.php'
-
 
 const AUTOMATIONS = [
   {
@@ -35,7 +28,6 @@ const AUTOMATIONS = [
   },
 ]
 
-
 /* =========================================================
    TRANSLATIONS
 ========================================================= */
@@ -45,12 +37,13 @@ const AUTOMATIONS = [
 ========================================================= */
 
 function normalizeLanguage(language) {
-  return String(language || 'es')
-    .toLowerCase()
-    .trim()
-    .split('-')[0] || 'es'
+  return (
+    String(language || 'es')
+      .toLowerCase()
+      .trim()
+      .split('-')[0] || 'es'
+  )
 }
-
 
 function getTemplateTexts(t) {
   return {
@@ -68,17 +61,13 @@ function getTemplateTexts(t) {
     formal: t('templates.formal'),
     friendly: t('templates.friendly'),
 
-    formalDescription:
-      t('templates.formalDescription'),
+    formalDescription: t('templates.formalDescription'),
 
-    friendlyDescription:
-      t('templates.friendlyDescription'),
+    friendlyDescription: t('templates.friendlyDescription'),
 
-    formalReviewDescription:
-      t('templates.formalReviewDescription'),
+    formalReviewDescription: t('templates.formalReviewDescription'),
 
-    friendlyReviewDescription:
-      t('templates.friendlyReviewDescription'),
+    friendlyReviewDescription: t('templates.friendlyReviewDescription'),
 
     selected: t('templates.selected'),
     select: t('templates.select'),
@@ -106,209 +95,104 @@ function getTemplateTexts(t) {
   }
 }
 
-
-function replaceVariables(
-  message,
-  values
-) {
-
+function replaceVariables(message, values) {
   if (!message) {
     return ''
   }
 
   return message
-    .replace(
-      /{{\s*name\s*}}/gi,
-      values.name
-    )
-    .replace(
-      /{{\s*date\s*}}/gi,
-      values.date
-    )
-    .replace(
-      /{{\s*time\s*}}/gi,
-      values.time
-    )
-    .replace(
-      /{{\s*service\s*}}/gi,
-      values.service
-    )
-    .replace(
-      /{{\s*employee\s*}}/gi,
-      values.employee
-    )
-    .replace(
-      /{{\s*business\s*}}/gi,
-      values.business
-    )
-    .replace(
-      /{{\s*phone\s*}}/gi,
-      values.phone
-    )
-    .replace(
-      /{{\s*address\s*}}/gi,
-      values.address
-    )
-    .replace(
-      /{{\s*review_url\s*}}/gi,
-      values.review_url
-    )
+    .replace(/{{\s*name\s*}}/gi, values.name)
+    .replace(/{{\s*date\s*}}/gi, values.date)
+    .replace(/{{\s*time\s*}}/gi, values.time)
+    .replace(/{{\s*service\s*}}/gi, values.service)
+    .replace(/{{\s*employee\s*}}/gi, values.employee)
+    .replace(/{{\s*business\s*}}/gi, values.business)
+    .replace(/{{\s*phone\s*}}/gi, values.phone)
+    .replace(/{{\s*address\s*}}/gi, values.address)
+    .replace(/{{\s*review_url\s*}}/gi, values.review_url)
 }
 
-
-function getTemplateTranslation(
-  template,
-  language
-) {
-
+function getTemplateTranslation(template, language) {
   if (!template) {
     return ''
   }
 
-  const translations =
-    template.translations || {}
+  const translations = template.translations || {}
 
-  const normalized =
-    normalizeLanguage(language)
+  const normalized = normalizeLanguage(language)
 
   return (
-    translations[normalized] ||
-    translations.es ||
-    Object.values(translations)[0] ||
-    ''
+    translations[normalized] || translations.es || Object.values(translations)[0] || ''
   )
 }
 
-function getTemplateMessage(
-  template,
-  language
-) {
+function getTemplateMessage(template, language) {
   if (!template) {
     return ''
   }
 
-  const translations =
-    template.translations || {}
+  const translations = template.translations || {}
 
-  const normalized =
-    normalizeLanguage(language)
+  const normalized = normalizeLanguage(language)
 
   return (
-    translations[normalized] ||
-    translations.es ||
-    Object.values(translations)[0] ||
-    ''
+    translations[normalized] || translations.es || Object.values(translations)[0] || ''
   )
 }
-
 
 /* =========================================================
    WHATSAPP PREVIEW
 ========================================================= */
 
-function WhatsAppPreview({
-  message,
-  texts,
-}) {
-
-
+function WhatsAppPreview({ message, texts }) {
   const values = {
+    name: texts.customer,
 
-    name:
-      texts.customer,
+    date: texts.date,
 
-    date:
-      texts.date,
+    time: texts.time,
 
-    time:
-      texts.time,
+    service: texts.service,
 
-    service:
-      texts.service,
+    employee: texts.employee,
 
-    employee:
-      texts.employee,
+    business: texts.business,
 
-    business:
-      texts.business,
+    phone: '+34 647 376 352',
 
-    phone:
-      '+34 647 376 352',
+    address: texts.address,
 
-    address:
-      texts.address,
-
-    review_url:
-      texts.reviewUrl,
-
+    review_url: texts.reviewUrl,
   }
 
-
-  const finalMessage =
-    replaceVariables(
-      message,
-      values
-    )
-
+  const finalMessage = replaceVariables(message, values)
 
   return (
-
     <div className="templates-preview">
-
       <div className="templates-preview-header">
+        <span>{texts.preview}</span>
 
-        <span>
-          {texts.preview}
-        </span>
-
-        <span>
-          {texts.whatsapp}
-        </span>
-
+        <span>{texts.whatsapp}</span>
       </div>
-
 
       <div className="templates-whatsapp">
-
         <div className="templates-whatsapp-avatar">
-
-          {values.business
-            .charAt(0)
-            .toUpperCase()}
-
+          {values.business.charAt(0).toUpperCase()}
         </div>
-
 
         <div className="templates-whatsapp-content">
-
-          <div className="templates-whatsapp-business">
-
-            {values.business}
-
-          </div>
-
+          <div className="templates-whatsapp-business">{values.business}</div>
 
           <div className="templates-whatsapp-message">
-
             {finalMessage}
 
-            <div className="templates-whatsapp-time">
-
-              {values.time} ✓✓
-
-            </div>
-
+            <div className="templates-whatsapp-time">{values.time} ✓✓</div>
           </div>
-
         </div>
-
       </div>
-
     </div>
-
   )
 }
-
 
 /* =========================================================
    TEMPLATE CARD
@@ -324,215 +208,92 @@ function TemplateCard({
   texts,
   review = false,
 }) {
+  const isFormal = type === 'formal'
 
-
-  const isFormal =
-    type === 'formal'
-
-
-  const message =
-    getTemplateMessage(
-      template,
-      language
-    )
-
+  const message = getTemplateMessage(template, language)
 
   let title
 
   let description
 
-
   if (review) {
-
     if (isFormal) {
+      title = texts.formal
 
-      title =
-        texts.formal
-
-      description =
-        texts.formalReviewDescription
-
+      description = texts.formalReviewDescription
     } else {
+      title = texts.friendly
 
-      title =
-        texts.friendly
-
-      description =
-        texts.friendlyReviewDescription
-
+      description = texts.friendlyReviewDescription
     }
-
   } else {
-
     if (isFormal) {
+      title = texts.formal
 
-      title =
-        texts.formal
-
-      description =
-        texts.formalDescription
-
+      description = texts.formalDescription
     } else {
+      title = texts.friendly
 
-      title =
-        texts.friendly
-
-      description =
-        texts.friendlyDescription
-
+      description = texts.friendlyDescription
     }
-
   }
 
-
   return (
-
-    <article
-      className={
-        `templates-card ${
-          selected
-            ? 'is-selected'
-            : ''
-        }`
-      }
-    >
-
+    <article className={`templates-card ${selected ? 'is-selected' : ''}`}>
       <div className="templates-card-top">
-
         <div className="templates-card-type">
-
-          <span
-            className={
-              `templates-type-badge ${
-                isFormal
-                  ? 'formal'
-                  : 'friendly'
-              }`
-            }
-          >
-
+          <span className={`templates-type-badge ${isFormal ? 'formal' : 'friendly'}`}>
             {title}
-
           </span>
-
         </div>
 
-
-        {selected && (
-
-          <span className="templates-selected-badge">
-
-            ✓ {texts.selected}
-
-          </span>
-
-        )}
-
+        {selected && <span className="templates-selected-badge">✓ {texts.selected}</span>}
       </div>
 
-
-      <WhatsAppPreview
-        message={message}
-        texts={texts}
-      />
-
+      <WhatsAppPreview message={message} texts={texts} />
 
       <div className="templates-card-bottom">
-
         <div className="templates-card-copy">
+          <h3>{title}</h3>
 
-          <h3>
-            {title}
-          </h3>
-
-          <p>
-            {description}
-          </p>
-
+          <p>{description}</p>
         </div>
-
 
         <button
           type="button"
-          className={
-            `templates-select-button ${
-              selected
-                ? 'selected'
-                : ''
-            }`
-          }
+          className={`templates-select-button ${selected ? 'selected' : ''}`}
           onClick={onSelect}
-          disabled={
-            selected ||
-            saving
-          }
+          disabled={selected || saving}
         >
-
-          {saving
-            ? texts.saving
-            : selected
-              ? `✓ ${texts.selected}`
-              : texts.select}
-
+          {saving ? texts.saving : selected ? `✓ ${texts.selected}` : texts.select}
         </button>
-
       </div>
-
     </article>
-
   )
 }
-
 
 /* =========================================================
    MAIN LAYOUT
 ========================================================= */
 
-export default function Layout() {
+export default function Templates() {
+  const { language, t } = useLanguage()
 
-  const {
-    language,
-    t,
-  } = useLanguage()
-
-
-  const texts =
-    getTemplateTexts(t)
-
+  const texts = getTemplateTexts(t)
 
   /* -------------------------------------------------------
      STATE
   ------------------------------------------------------- */
 
-  const [
-    templates,
-    setTemplates,
-  ] = useState([])
+  const [templates, setTemplates] = useState([])
 
+  const [businessTemplates, setBusinessTemplates] = useState([])
 
-  const [
-    businessTemplates,
-    setBusinessTemplates,
-  ] = useState([])
+  const [loading, setLoading] = useState(true)
 
+  const [error, setError] = useState(null)
 
-  const [
-    loading,
-    setLoading,
-  ] = useState(true)
-
-
-  const [
-    error,
-    setError,
-  ] = useState(null)
-
-
-  const [
-    savingAutomation,
-    setSavingAutomation,
-  ] = useState(null)
-
+  const [savingAutomation, setSavingAutomation] = useState(null)
 
   /*
    * This state contains the template selected
@@ -543,934 +304,459 @@ export default function Layout() {
    * GET ?action=business-automation-templates
    */
 
-  const [
-    selectedTemplates,
-    setSelectedTemplates,
-  ] = useState({})
-
+  const [selectedTemplates, setSelectedTemplates] = useState({})
 
   /* -------------------------------------------------------
      AUTH HEADERS
   ------------------------------------------------------- */
 
-  const getHeaders =
-    () => {
+  const getHeaders = () => {
+    const token = localStorage.getItem('access_token')
 
-      const token =
-        localStorage.getItem(
-          'access_token'
-        )
-
-
-      const headers = {
-        Accept:
-          'application/json',
-        'Content-Type':
-          'application/json',
-      }
-
-
-      if (token) {
-
-        headers.Authorization =
-          `Bearer ${token}`
-
-      }
-
-
-      return headers
-
+    const headers = {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
     }
 
+    if (token) {
+      headers.Authorization = `Bearer ${token}`
+    }
+
+    return headers
+  }
 
   /* -------------------------------------------------------
      LOAD MESSAGE TEMPLATES
   ------------------------------------------------------- */
 
-  const loadMessageTemplates =
-    async () => {
+  const loadMessageTemplates = async () => {
+    const response = await fetch(`${API_URL}?action=message-templates`, {
+      method: 'GET',
+      headers: getHeaders(),
+    })
 
-      const response =
-        await fetch(
-          `${API_URL}?action=message-templates`,
-          {
-            method: 'GET',
-            headers: getHeaders(),
-          }
-        )
+    const data = await response.json()
 
-
-      const data =
-        await response.json()
-
-
-      if (!response.ok) {
-
-        throw new Error(
-          data?.message ||
-          texts.error
-        )
-
-      }
-
-
-      if (!data?.success) {
-
-        throw new Error(
-          data?.message ||
-          texts.error
-        )
-
-      }
-
-
-      const loadedTemplates =
-        Array.isArray(
-          data.templates
-        )
-          ? data.templates
-          : []
-
-
-      setTemplates(
-        loadedTemplates
-      )
-
-
-      return loadedTemplates
-
+    if (!response.ok) {
+      throw new Error(data?.message || texts.error)
     }
 
+    if (!data?.success) {
+      throw new Error(data?.message || texts.error)
+    }
+
+    const loadedTemplates = Array.isArray(data.templates) ? data.templates : []
+
+    setTemplates(loadedTemplates)
+
+    return loadedTemplates
+  }
 
   /* -------------------------------------------------------
      LOAD BUSINESS AUTOMATION CONFIGURATION
   ------------------------------------------------------- */
 
-  const loadBusinessTemplates =
-    async () => {
+  const loadBusinessTemplates = async () => {
+    const response = await fetch(`${API_URL}?action=business-automation-templates`, {
+      method: 'GET',
+      headers: getHeaders(),
+    })
 
-      const response =
-        await fetch(
-          `${API_URL}?action=business-automation-templates`,
-          {
-            method: 'GET',
-            headers: getHeaders(),
-          }
-        )
+    const data = await response.json()
 
-
-      const data =
-        await response.json()
-
-
-      if (!response.ok) {
-
-        throw new Error(
-          data?.message ||
-          texts.error
-        )
-
-      }
-
-
-      if (!data?.success) {
-
-        throw new Error(
-          data?.message ||
-          texts.error
-        )
-
-      }
-
-
-      const configurations =
-        Array.isArray(
-          data.data
-        )
-          ? data.data
-          : []
-
-
-      setBusinessTemplates(
-        configurations
-      )
-
-
-      /*
-       * Convert backend response into:
-       *
-       * {
-       *   1: 2,
-       *   2: 3,
-       *   3: 5
-       * }
-       */
-
-      const selections = {}
-
-
-      configurations.forEach(
-        configuration => {
-
-          const automationNumber =
-            Number(
-              configuration.automation_number
-            )
-
-
-          const templateId =
-            Number(
-              configuration.template_id
-            )
-
-
-          if (
-            automationNumber >= 1 &&
-            automationNumber <= 3 &&
-            templateId > 0
-          ) {
-
-            selections[
-              automationNumber
-            ] = templateId
-
-          }
-
-        }
-      )
-
-
-      setSelectedTemplates(
-        selections
-      )
-
-
-      return configurations
-
+    if (!response.ok) {
+      throw new Error(data?.message || texts.error)
     }
 
+    if (!data?.success) {
+      throw new Error(data?.message || texts.error)
+    }
+
+    const configurations = Array.isArray(data.data) ? data.data : []
+
+    setBusinessTemplates(configurations)
+
+    /*
+     * Convert backend response into:
+     *
+     * {
+     *   1: 2,
+     *   2: 3,
+     *   3: 5
+     * }
+     */
+
+    const selections = {}
+
+    configurations.forEach((configuration) => {
+      const automationNumber = Number(configuration.automation_number)
+
+      const templateId = Number(configuration.template_id)
+
+      if (automationNumber >= 1 && automationNumber <= 3 && templateId > 0) {
+        selections[automationNumber] = templateId
+      }
+    })
+
+    setSelectedTemplates(selections)
+
+    return configurations
+  }
 
   /* -------------------------------------------------------
      LOAD EVERYTHING
   ------------------------------------------------------- */
 
-  const loadData =
-    async () => {
+  const loadData = async () => {
+    try {
+      setLoading(true)
 
-      try {
+      setError(null)
 
-        setLoading(true)
+      await Promise.all([loadMessageTemplates(), loadBusinessTemplates()])
+    } catch (err) {
+      console.error('Error loading template configuration:', err)
 
-        setError(null)
-
-
-        await Promise.all([
-          loadMessageTemplates(),
-          loadBusinessTemplates(),
-        ])
-
-      } catch (err) {
-
-        console.error(
-          'Error loading template configuration:',
-          err
-        )
-
-
-        setError(
-          err?.message ||
-          texts.error
-        )
-
-      } finally {
-
-        setLoading(false)
-
-      }
-
+      setError(err?.message || texts.error)
+    } finally {
+      setLoading(false)
     }
-
+  }
 
   useEffect(() => {
-
     loadData()
-
   }, [])
-
 
   /* -------------------------------------------------------
      GROUP TEMPLATES
   ------------------------------------------------------- */
 
-  const templateGroups =
-    useMemo(() => {
+  const templateGroups = useMemo(() => {
+    return AUTOMATIONS.map((automation) => {
+      const groupTemplates = templates
+        .filter(
+          (template) => Number(template.automation_number) === Number(automation.number)
+        )
+        .sort((a, b) => Number(a.sort_order) - Number(b.sort_order))
 
-      return AUTOMATIONS.map(
-        automation => {
+      return {
+        ...automation,
 
-          const groupTemplates =
-            templates
-              .filter(
-                template =>
-                  Number(
-                    template.automation_number
-                  ) ===
-                  Number(
-                    automation.number
-                  )
-              )
-              .sort(
-                (a, b) =>
-                  Number(
-                    a.sort_order
-                  ) -
-                  Number(
-                    b.sort_order
-                  )
-              )
+        templates: groupTemplates,
 
+        formal:
+          groupTemplates.find((template) => Number(template.sort_order) === 1) ||
+          groupTemplates[0] ||
+          null,
 
-          return {
-
-            ...automation,
-
-            templates:
-              groupTemplates,
-
-            formal:
-              groupTemplates.find(
-                template =>
-                  Number(
-                    template.sort_order
-                  ) === 1
-              ) ||
-              groupTemplates[0] ||
-              null,
-
-            friendly:
-              groupTemplates.find(
-                template =>
-                  Number(
-                    template.sort_order
-                  ) === 2
-              ) ||
-              groupTemplates[1] ||
-              null,
-
-          }
-
-        }
-      )
-
-    }, [templates])
-
+        friendly:
+          groupTemplates.find((template) => Number(template.sort_order) === 2) ||
+          groupTemplates[1] ||
+          null,
+      }
+    })
+  }, [templates])
 
   /* -------------------------------------------------------
      AUTOMATION TITLES
   ------------------------------------------------------- */
 
-  const getAutomationTitle =
-    number => {
+  const getAutomationTitle = (number) => {
+    switch (Number(number)) {
+      case 1:
+        return texts.appointment24
 
-      switch (
-        Number(number)
-      ) {
+      case 2:
+        return texts.appointment1
 
-        case 1:
-          return texts.appointment24
+      case 3:
+        return texts.review
 
-        case 2:
-          return texts.appointment1
-
-        case 3:
-          return texts.review
-
-        default:
-          return ''
-
-      }
-
+      default:
+        return ''
     }
+  }
 
+  const getAutomationDescription = (number) => {
+    switch (Number(number)) {
+      case 1:
+        return texts.before24
 
-  const getAutomationDescription =
-    number => {
+      case 2:
+        return texts.before1
 
-      switch (
-        Number(number)
-      ) {
+      case 3:
+        return texts.after2
 
-        case 1:
-          return texts.before24
-
-        case 2:
-          return texts.before1
-
-        case 3:
-          return texts.after2
-
-        default:
-          return ''
-
-      }
-
+      default:
+        return ''
     }
-
+  }
 
   /* -------------------------------------------------------
      SAVE TEMPLATE SELECTION
   ------------------------------------------------------- */
 
-  const handleSelectTemplate =
-    async (
-      automationNumber,
-      templateId
-    ) => {
+  const handleSelectTemplate = async (automationNumber, templateId) => {
+    const previousTemplateId = selectedTemplates[automationNumber]
 
-      const previousTemplateId =
-        selectedTemplates[
-          automationNumber
-        ]
+    /*
+     * Optimistic UI:
+     * change immediately.
+     */
 
+    setSelectedTemplates((previous) => ({
+      ...previous,
 
-      /*
-       * Optimistic UI:
-       * change immediately.
-       */
+      [automationNumber]: Number(templateId),
+    }))
 
-      setSelectedTemplates(
-        previous => ({
+    setSavingAutomation(Number(automationNumber))
 
-          ...previous,
+    try {
+      const response = await fetch(`${API_URL}?action=business-automation-template`, {
+        method: 'PUT',
 
-          [automationNumber]:
-            Number(templateId),
+        headers: getHeaders(),
 
-        })
-      )
+        body: JSON.stringify({
+          automation_number: Number(automationNumber),
 
+          template_id: Number(templateId),
+        }),
+      })
 
-      setSavingAutomation(
-        Number(automationNumber)
-      )
+      const data = await response.json()
 
-
-      try {
-
-        const response =
-          await fetch(
-            `${API_URL}?action=business-automation-template`,
-            {
-              method: 'PUT',
-
-              headers:
-                getHeaders(),
-
-              body:
-                JSON.stringify({
-
-                  automation_number:
-                    Number(
-                      automationNumber
-                    ),
-
-                  template_id:
-                    Number(
-                      templateId
-                    ),
-
-                }),
-            }
-          )
-
-
-        const data =
-          await response.json()
-
-
-        if (!response.ok) {
-
-          throw new Error(
-            data?.message ||
-            texts.saveError
-          )
-
-        }
-
-
-        if (!data?.success) {
-
-          throw new Error(
-            data?.message ||
-            texts.saveError
-          )
-
-        }
-
-
-        /*
-         * Backend is the source of truth.
-         *
-         * Use the returned configuration.
-         */
-
-        if (
-          data?.data &&
-          data.data.template_id
-        ) {
-
-          setSelectedTemplates(
-            previous => ({
-
-              ...previous,
-
-              [automationNumber]:
-                Number(
-                  data.data.template_id
-                ),
-
-            })
-          )
-
-        }
-
-
-        /*
-         * Update local business configuration.
-         */
-
-        setBusinessTemplates(
-          previous => {
-
-            const existingIndex =
-              previous.findIndex(
-                item =>
-                  Number(
-                    item.automation_number
-                  ) ===
-                  Number(
-                    automationNumber
-                  )
-              )
-
-
-            if (
-              existingIndex === -1
-            ) {
-
-              return [
-
-                ...previous,
-
-                data.data,
-
-              ]
-
-            }
-
-
-            return previous.map(
-              (item, index) => {
-
-                if (
-                  index !==
-                  existingIndex
-                ) {
-
-                  return item
-
-                }
-
-
-                return data.data
-
-              }
-            )
-
-          }
-        )
-
-
-      } catch (err) {
-
-        console.error(
-          'Error saving template selection:',
-          err
-        )
-
-
-        /*
-         * Roll back optimistic UI.
-         */
-
-        setSelectedTemplates(
-          previous => {
-
-            const next = {
-              ...previous,
-            }
-
-
-            if (
-              previousTemplateId
-            ) {
-
-              next[
-                automationNumber
-              ] =
-                Number(
-                  previousTemplateId
-                )
-
-            } else {
-
-              delete next[
-                automationNumber
-              ]
-
-            }
-
-
-            return next
-
-          }
-        )
-
-
-        /*
-         * Show error.
-         */
-
-        window.alert(
-          err?.message ||
-          texts.saveError
-        )
-
-      } finally {
-
-        setSavingAutomation(
-          null
-        )
-
+      if (!response.ok) {
+        throw new Error(data?.message || texts.saveError)
       }
 
-    }
+      if (!data?.success) {
+        throw new Error(data?.message || texts.saveError)
+      }
 
+      /*
+       * Backend is the source of truth.
+       *
+       * Use the returned configuration.
+       */
+
+      if (data?.data && data.data.template_id) {
+        setSelectedTemplates((previous) => ({
+          ...previous,
+
+          [automationNumber]: Number(data.data.template_id),
+        }))
+      }
+
+      /*
+       * Update local business configuration.
+       */
+
+      setBusinessTemplates((previous) => {
+        const existingIndex = previous.findIndex(
+          (item) => Number(item.automation_number) === Number(automationNumber)
+        )
+
+        if (existingIndex === -1) {
+          return [...previous, data.data]
+        }
+
+        return previous.map((item, index) => {
+          if (index !== existingIndex) {
+            return item
+          }
+
+          return data.data
+        })
+      })
+    } catch (err) {
+      console.error('Error saving template selection:', err)
+
+      /*
+       * Roll back optimistic UI.
+       */
+
+      setSelectedTemplates((previous) => {
+        const next = {
+          ...previous,
+        }
+
+        if (previousTemplateId) {
+          next[automationNumber] = Number(previousTemplateId)
+        } else {
+          delete next[automationNumber]
+        }
+
+        return next
+      })
+
+      /*
+       * Show error.
+       */
+
+      window.alert(err?.message || texts.saveError)
+    } finally {
+      setSavingAutomation(null)
+    }
+  }
 
   /* -------------------------------------------------------
      LOADING
   ------------------------------------------------------- */
 
   if (loading) {
-
     return (
-
       <div className="templates-layout">
-
         <div className="templates-loading">
-
           <div className="templates-spinner" />
 
-          <p>
-            {texts.loading}
-          </p>
-
+          <p>{texts.loading}</p>
         </div>
-
       </div>
-
     )
-
   }
-
 
   /* -------------------------------------------------------
      ERROR
   ------------------------------------------------------- */
 
   if (error) {
-
     return (
-
       <div className="templates-layout">
-
         <div className="templates-error">
+          <div className="templates-error-icon">⚠️</div>
 
-          <div className="templates-error-icon">
-            ⚠️
-          </div>
+          <h2>{texts.error}</h2>
 
-          <h2>
-            {texts.error}
-          </h2>
+          <p>{error}</p>
 
-          <p>
-            {error}
-          </p>
-
-          <button
-            type="button"
-            onClick={loadData}
-          >
+          <button type="button" onClick={loadData}>
             {texts.retry}
           </button>
-
         </div>
-
       </div>
-
     )
-
   }
-
 
   /* -------------------------------------------------------
      EMPTY
   ------------------------------------------------------- */
 
   if (!templates.length) {
-
     return (
-
       <div className="templates-layout">
-
         <div className="templates-empty">
+          <div className="templates-empty-icon">💬</div>
 
-          <div className="templates-empty-icon">
-            💬
-          </div>
-
-          <p>
-            {texts.noTemplates}
-          </p>
-
+          <p>{texts.noTemplates}</p>
         </div>
-
       </div>
-
     )
-
   }
-
 
   /* -------------------------------------------------------
      RENDER
   ------------------------------------------------------- */
 
   return (
-
     <div className="templates-layout">
-
       {/* =================================================
           HEADER
       ================================================= */}
 
       <header className="templates-header">
-
         <div>
+          <h1>{texts.title}</h1>
 
-          <h1>
-            {texts.title}
-          </h1>
-
-          <p>
-            {texts.subtitle}
-          </p>
-
+          <p>{texts.subtitle}</p>
         </div>
-
       </header>
-
 
       {/* =================================================
           AUTOMATIONS
       ================================================= */}
 
       <main className="templates-content">
+        {templateGroups.map((group) => {
+          const formalTemplate = group.formal
 
-        {templateGroups.map(
-          group => {
+          const friendlyTemplate = group.friendly
 
-            const formalTemplate =
-              group.formal
+          const selectedTemplateId = selectedTemplates[group.number]
 
+          const saving = savingAutomation === group.number
 
-            const friendlyTemplate =
-              group.friendly
+          const isReview = group.number === 3
 
-
-            const selectedTemplateId =
-              selectedTemplates[
-                group.number
-              ]
-
-
-            const saving =
-              savingAutomation ===
-              group.number
-
-
-            const isReview =
-              group.number === 3
-
-
-            return (
-
-              <section
-                key={
-                  group.number
-                }
-                className="templates-section"
-              >
-
-                {/* ---------------------------------------
+          return (
+            <section key={group.number} className="templates-section">
+              {/* ---------------------------------------
                     SECTION HEADER
                 --------------------------------------- */}
 
-                <div className="templates-section-header">
+              <div className="templates-section-header">
+                <div className="templates-section-icon">{group.icon}</div>
 
-                  <div className="templates-section-icon">
+                <div>
+                  <h2>{getAutomationTitle(group.number)}</h2>
 
-                    {group.icon}
-
-                  </div>
-
-
-                  <div>
-
-                    <h2>
-
-                      {getAutomationTitle(
-                        group.number
-                      )}
-
-                    </h2>
-
-                    <p>
-
-                      {getAutomationDescription(
-                        group.number
-                      )}
-
-                    </p>
-
-                  </div>
-
+                  <p>{getAutomationDescription(group.number)}</p>
                 </div>
+              </div>
 
-
-                {/* ---------------------------------------
+              {/* ---------------------------------------
                     TEMPLATES
                 --------------------------------------- */}
 
-                <div className="templates-grid">
+              <div className="templates-grid">
+                {formalTemplate && (
+                  <TemplateCard
+                    template={formalTemplate}
 
-                  {formalTemplate && (
+                    type="formal"
 
-                    <TemplateCard
+                    language={language}
 
-                      template={
-                        formalTemplate
-                      }
+                    selected={Number(selectedTemplateId) === Number(formalTemplate.id)}
 
-                      type="formal"
+                    saving={saving}
 
-                      language={
-                        language
-                      }
+                    onSelect={() => handleSelectTemplate(group.number, formalTemplate.id)}
 
-                      selected={
-                        Number(
-                          selectedTemplateId
-                        ) ===
-                        Number(
-                          formalTemplate.id
-                        )
-                      }
+                    texts={texts}
 
-                      saving={
-                        saving
-                      }
+                    review={isReview}
+                  />
+                )}
 
-                      onSelect={() =>
-                        handleSelectTemplate(
-                          group.number,
-                          formalTemplate.id
-                        )
-                      }
+                {friendlyTemplate && (
+                  <TemplateCard
+                    template={friendlyTemplate}
 
-                      texts={
-                        texts
-                      }
+                    type="friendly"
 
-                      review={
-                        isReview
-                      }
+                    language={language}
 
-                    />
+                    selected={Number(selectedTemplateId) === Number(friendlyTemplate.id)}
 
-                  )}
+                    saving={saving}
 
+                    onSelect={() =>
+                      handleSelectTemplate(group.number, friendlyTemplate.id)
+                    }
 
-                  {friendlyTemplate && (
+                    texts={texts}
 
-                    <TemplateCard
-
-                      template={
-                        friendlyTemplate
-                      }
-
-                      type="friendly"
-
-                      language={
-                        language
-                      }
-
-                      selected={
-                        Number(
-                          selectedTemplateId
-                        ) ===
-                        Number(
-                          friendlyTemplate.id
-                        )
-                      }
-
-                      saving={
-                        saving
-                      }
-
-                      onSelect={() =>
-                        handleSelectTemplate(
-                          group.number,
-                          friendlyTemplate.id
-                        )
-                      }
-
-                      texts={
-                        texts
-                      }
-
-                      review={
-                        isReview
-                      }
-
-                    />
-
-                  )}
-
-                </div>
-
-              </section>
-
-            )
-
-          }
-        )}
-
+                    review={isReview}
+                  />
+                )}
+              </div>
+            </section>
+          )
+        })}
       </main>
-
     </div>
-
   )
-
 }

@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 import './PaymentSuccess.css'
 
-const API_URL = 'https://kreandoapp.com/api/'
-
+import { API_URL } from '../../config/api'
 const getIntervalLabel = (interval, count = 1) => {
   const labels = {
     day: count === 1 ? 'día' : 'días',
@@ -59,9 +58,7 @@ function PaymentSuccess() {
         const data = await response.json()
 
         if (!response.ok || !data.success || !data.session) {
-          throw new Error(
-            data.message || 'No pudimos verificar tu sesión de pago.'
-          )
+          throw new Error(data.message || 'No pudimos verificar tu sesión de pago.')
         }
 
         const session = data.session
@@ -101,10 +98,7 @@ function PaymentSuccess() {
             amount: Number(session.unit_amount) * quantity,
             currency: String(session.currency).toLowerCase(),
             interval: session.interval || 'month',
-            intervalCount: Math.max(
-              1,
-              Number(session.interval_count) || 1
-            ),
+            intervalCount: Math.max(1, Number(session.interval_count) || 1),
             paymentStatus: session.payment_status,
           })
 
@@ -113,9 +107,7 @@ function PaymentSuccess() {
         }
       } catch (err) {
         if (!cancelled) {
-          setError(
-            err.message || 'No pudimos verificar tu suscripción.'
-          )
+          setError(err.message || 'No pudimos verificar tu suscripción.')
           setLoading(false)
         }
       }
@@ -198,8 +190,7 @@ function PaymentSuccess() {
             </button>
 
             <p className="payment-success-footer">
-              Si el problema continúa, contactá con soporte antes de
-              realizar otro pago.
+              Si el problema continúa, contactá con soporte antes de realizar otro pago.
             </p>
           </div>
         </div>
@@ -235,16 +226,9 @@ function PaymentSuccess() {
             </div>
 
             <div className="payment-success-plan-price">
-              <strong>
-                {formatPrice(purchase.amount, purchase.currency)}
-              </strong>
+              <strong>{formatPrice(purchase.amount, purchase.currency)}</strong>
 
-              <span>
-                {getIntervalLabel(
-                  purchase.interval,
-                  purchase.intervalCount
-                )}
-              </span>
+              <span>{getIntervalLabel(purchase.interval, purchase.intervalCount)}</span>
             </div>
           </div>
 

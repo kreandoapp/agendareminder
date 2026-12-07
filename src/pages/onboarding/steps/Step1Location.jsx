@@ -4,43 +4,25 @@ import wilbukLogo from '../../../assets/logo.png'
 
 import { useLanguage } from '../../../context/LanguageContext'
 
-const API_URL =
-  import.meta.env.VITE_API_URL ||
-  'https://kreandoapp.com/api/index.php'
-
-
+import { API_URL } from '../../../config/api'
 /* ============================================================
    DETECTAR IDIOMA DEL NAVEGADOR
 ============================================================ */
 
-function getBrowserLanguage(
-  supportedLanguages
-) {
+function getBrowserLanguage(supportedLanguages) {
   const browserLanguages =
-    Array.isArray(navigator.languages) &&
-    navigator.languages.length > 0
+    Array.isArray(navigator.languages) && navigator.languages.length > 0
       ? navigator.languages
-      : [
-          navigator.language || '',
-        ]
+      : [navigator.language || '']
 
-  for (
-    const browserLanguage
-    of browserLanguages
-  ) {
-    const languageCode =
-      String(
-        browserLanguage || ''
-      )
-        .toLowerCase()
-        .split('-')[0]
+  for (const browserLanguage of browserLanguages) {
+    const languageCode = String(browserLanguage || '')
+      .toLowerCase()
+      .split('-')[0]
 
-    const supportedLanguage =
-      supportedLanguages.find(
-        language =>
-          language.code ===
-          languageCode
-      )
+    const supportedLanguage = supportedLanguages.find(
+      (language) => language.code === languageCode
+    )
 
     if (supportedLanguage) {
       return supportedLanguage.code
@@ -54,12 +36,8 @@ function getBrowserLanguage(
    * disponible en el catálogo.
    */
 
-  return (
-    supportedLanguages[0]?.code ||
-    ''
-  )
+  return supportedLanguages[0]?.code || ''
 }
-
 
 /* ============================================================
    LIMPIAR IDIOMA ANTERIOR
@@ -67,13 +45,9 @@ function getBrowserLanguage(
 
 function resetOnboardingLanguage() {
   try {
-    const rawUser =
-      localStorage.getItem('user')
+    const rawUser = localStorage.getItem('user')
 
-    const user =
-      rawUser
-        ? JSON.parse(rawUser)
-        : null
+    const user = rawUser ? JSON.parse(rawUser) : null
 
     /*
      * Eliminamos la preferencia anterior
@@ -81,22 +55,14 @@ function resetOnboardingLanguage() {
      */
 
     if (user?.id) {
-      localStorage.removeItem(
-        `language_${user.id}`
-      )
+      localStorage.removeItem(`language_${user.id}`)
     }
 
-    localStorage.removeItem(
-      'language_active'
-    )
+    localStorage.removeItem('language_active')
   } catch (error) {
-    console.warn(
-      'No se pudo limpiar la preferencia de idioma del onboarding:',
-      error
-    )
+    console.warn('No se pudo limpiar la preferencia de idioma del onboarding:', error)
   }
 }
-
 
 /* ============================================================
    ICONS
@@ -115,33 +81,19 @@ function GlobeIcon() {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <circle
-        cx="12"
-        cy="12"
-        r="9"
-      />
+      <circle cx="12" cy="12" r="9" />
 
-      <line
-        x1="3"
-        y1="12"
-        x2="21"
-        y2="12"
-      />
+      <line x1="3" y1="12" x2="21" y2="12" />
 
       <path d="M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z" />
     </svg>
   )
 }
 
-
-function ChevronDownIcon({
-  open = false,
-}) {
+function ChevronDownIcon({ open = false }) {
   return (
     <svg
-      className={`step1-chevron ${
-        open ? 'open' : ''
-      }`}
+      className={`step1-chevron ${open ? 'open' : ''}`}
       width="18"
       height="18"
       viewBox="0 0 24 24"
@@ -157,7 +109,6 @@ function ChevronDownIcon({
   )
 }
 
-
 function ArrowRightIcon() {
   return (
     <svg
@@ -171,18 +122,12 @@ function ArrowRightIcon() {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <line
-        x1="5"
-        y1="12"
-        x2="19"
-        y2="12"
-      />
+      <line x1="5" y1="12" x2="19" y2="12" />
 
       <polyline points="12 5 19 12 12 19" />
     </svg>
   )
 }
-
 
 function CheckIcon() {
   return (
@@ -202,7 +147,6 @@ function CheckIcon() {
   )
 }
 
-
 function SearchIcon() {
   return (
     <svg
@@ -216,208 +160,103 @@ function SearchIcon() {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <circle
-        cx="11"
-        cy="11"
-        r="7"
-      />
+      <circle cx="11" cy="11" r="7" />
 
-      <line
-        x1="16.5"
-        y1="16.5"
-        x2="21"
-        y2="21"
-      />
+      <line x1="16.5" y1="16.5" x2="21" y2="21" />
     </svg>
   )
 }
-
 
 /* ============================================================
    LANGUAGE PICKER — BANDERA SUPERIOR
 ============================================================ */
 
-function LanguagePicker({
-  value,
-  options,
-  onChange,
-  disabled = false,
-}) {
-  const [
-    open,
-    setOpen,
-  ] = useState(false)
+function LanguagePicker({ value, options, onChange, disabled = false }) {
+  const [open, setOpen] = useState(false)
 
-  const wrapperRef =
-    useRef(null)
+  const wrapperRef = useRef(null)
 
-  const selectedLanguage =
-    options.find(
-      option =>
-        option.value === value
-    ) || options[0]
-
+  const selectedLanguage = options.find((option) => option.value === value) || options[0]
 
   useEffect(() => {
-
-    function handleOutsideClick(
-      event
-    ) {
-      if (
-        wrapperRef.current &&
-        !wrapperRef.current.contains(
-          event.target
-        )
-      ) {
+    function handleOutsideClick(event) {
+      if (wrapperRef.current && !wrapperRef.current.contains(event.target)) {
         setOpen(false)
       }
     }
 
-
-    function handleEscape(
-      event
-    ) {
-      if (
-        event.key === 'Escape'
-      ) {
+    function handleEscape(event) {
+      if (event.key === 'Escape') {
         setOpen(false)
       }
     }
 
+    document.addEventListener('mousedown', handleOutsideClick)
 
-    document.addEventListener(
-      'mousedown',
-      handleOutsideClick
-    )
-
-    document.addEventListener(
-      'keydown',
-      handleEscape
-    )
-
+    document.addEventListener('keydown', handleEscape)
 
     return () => {
+      document.removeEventListener('mousedown', handleOutsideClick)
 
-      document.removeEventListener(
-        'mousedown',
-        handleOutsideClick
-      )
-
-      document.removeEventListener(
-        'keydown',
-        handleEscape
-      )
-
+      document.removeEventListener('keydown', handleEscape)
     }
-
   }, [])
 
-
   return (
-    <div
-      className={`step1-language-picker ${
-        open ? 'is-open' : ''
-      }`}
-      ref={wrapperRef}
-    >
-
+    <div className={`step1-language-picker ${open ? 'is-open' : ''}`} ref={wrapperRef}>
       <button
         type="button"
         className="step1-language-picker-trigger"
-        onClick={() =>
-          !disabled &&
-          setOpen(
-            previous =>
-              !previous
-          )
-        }
+        onClick={() => !disabled && setOpen((previous) => !previous)}
         disabled={disabled}
         aria-label="Seleccionar idioma"
         aria-haspopup="listbox"
         aria-expanded={open}
       >
-
         <span className="step1-language-picker-flag">
-          {
-            selectedLanguage?.flag ||
-            '🌐'
-          }
+          {selectedLanguage?.flag || '🌐'}
         </span>
 
-        <ChevronDownIcon
-          open={open}
-        />
-
+        <ChevronDownIcon open={open} />
       </button>
 
-
       {open && (
-        <div
-          className="step1-language-picker-menu"
-          role="listbox"
-        >
+        <div className="step1-language-picker-menu" role="listbox">
+          {options.map((option) => {
+            const selected = option.value === value
 
-          {options.map(
-            option => {
+            return (
+              <button
+                key={option.value}
+                type="button"
+                className={`step1-language-picker-option ${selected ? 'selected' : ''}`}
+                onClick={(event) => {
+                  event.preventDefault()
 
-              const selected =
-                option.value ===
-                value
+                  onChange(option.value)
 
-              return (
-                <button
-                  key={
-                    option.value
-                  }
-                  type="button"
-                  className={`step1-language-picker-option ${
-                    selected
-                      ? 'selected'
-                      : ''
-                  }`}
-                  onClick={
-                    event => {
-                      event.preventDefault()
+                  setOpen(false)
+                }}
+                role="option"
+                aria-selected={selected}
+              >
+                <span className="step1-language-picker-option-flag">{option.flag}</span>
 
-                      onChange(
-                        option.value
-                      )
+                <span className="step1-language-picker-option-name">{option.label}</span>
 
-                      setOpen(false)
-                    }
-                  }
-                  role="option"
-                  aria-selected={
-                    selected
-                  }
-                >
-
-                  <span className="step1-language-picker-option-flag">
-                    {option.flag}
+                {selected && (
+                  <span className="step1-language-picker-option-check">
+                    <CheckIcon />
                   </span>
-
-                  <span className="step1-language-picker-option-name">
-                    {option.label}
-                  </span>
-
-                  {selected && (
-                    <span className="step1-language-picker-option-check">
-                      <CheckIcon />
-                    </span>
-                  )}
-
-                </button>
-              )
-            }
-          )}
-
+                )}
+              </button>
+            )
+          })}
         </div>
       )}
-
     </div>
   )
 }
-
 
 /* ============================================================
    CUSTOM SELECT
@@ -435,187 +274,91 @@ function CustomSelect({
   icon,
   emptyMessage = 'No hay resultados.',
 }) {
+  const [open, setOpen] = useState(false)
 
-  const [
-    open,
-    setOpen,
-  ] = useState(false)
+  const [search, setSearch] = useState('')
 
-  const [
-    search,
-    setSearch,
-  ] = useState('')
+  const wrapperRef = useRef(null)
 
-  const wrapperRef =
-    useRef(null)
+  const searchRef = useRef(null)
 
-  const searchRef =
-    useRef(null)
+  const selectedOption = options.find((option) => option.value === value) || null
 
-
-  const selectedOption =
-    options.find(
-      option =>
-        option.value === value
-    ) || null
-
-
-  const filteredOptions =
-    searchable
-      ? options.filter(
-          option =>
-            `${option.label} ${
-              option.searchText ||
-              ''
-            }`
-              .toLowerCase()
-              .includes(
-                search
-                  .trim()
-                  .toLowerCase()
-              )
-        )
-      : options
-
+  const filteredOptions = searchable
+    ? options.filter((option) =>
+        `${option.label} ${option.searchText || ''}`
+          .toLowerCase()
+          .includes(search.trim().toLowerCase())
+      )
+    : options
 
   useEffect(() => {
-
     if (!open) {
       setSearch('')
       return
     }
 
-
     if (searchable) {
-
-      requestAnimationFrame(
-        () => {
-          searchRef.current?.focus()
-        }
-      )
-
+      requestAnimationFrame(() => {
+        searchRef.current?.focus()
+      })
     }
-
-  }, [
-    open,
-    searchable,
-  ])
-
+  }, [open, searchable])
 
   useEffect(() => {
-
-    function handleOutsideClick(
-      event
-    ) {
-      if (
-        wrapperRef.current &&
-        !wrapperRef.current.contains(
-          event.target
-        )
-      ) {
+    function handleOutsideClick(event) {
+      if (wrapperRef.current && !wrapperRef.current.contains(event.target)) {
         setOpen(false)
       }
     }
 
-
-    function handleEscape(
-      event
-    ) {
-      if (
-        event.key === 'Escape'
-      ) {
+    function handleEscape(event) {
+      if (event.key === 'Escape') {
         setOpen(false)
       }
     }
 
+    document.addEventListener('mousedown', handleOutsideClick)
 
-    document.addEventListener(
-      'mousedown',
-      handleOutsideClick
-    )
-
-    document.addEventListener(
-      'keydown',
-      handleEscape
-    )
-
+    document.addEventListener('keydown', handleEscape)
 
     return () => {
+      document.removeEventListener('mousedown', handleOutsideClick)
 
-      document.removeEventListener(
-        'mousedown',
-        handleOutsideClick
-      )
-
-      document.removeEventListener(
-        'keydown',
-        handleEscape
-      )
-
+      document.removeEventListener('keydown', handleEscape)
     }
-
   }, [])
 
-
   function handleToggle() {
-
     if (disabled) {
       return
     }
 
-    setOpen(
-      previous =>
-        !previous
-    )
+    setOpen((previous) => !previous)
   }
 
-
-  function handleSelect(
-    option
-  ) {
-
-    onChange(
-      option.value
-    )
+  function handleSelect(option) {
+    onChange(option.value)
 
     setOpen(false)
     setSearch('')
   }
 
-
   return (
-    <div
-      className={`step1-custom-select ${
-        open ? 'is-open' : ''
-      }`}
-      ref={wrapperRef}
-    >
-
+    <div className={`step1-custom-select ${open ? 'is-open' : ''}`} ref={wrapperRef}>
       <button
         type="button"
         className="step1-custom-select-trigger"
-        onClick={
-          handleToggle
-        }
+        onClick={handleToggle}
         disabled={disabled}
         aria-haspopup="listbox"
         aria-expanded={open}
       >
-
         <span className="step1-custom-select-trigger-left">
-
-          {icon && (
-            <span className="step1-custom-select-icon">
-              {icon}
-            </span>
-          )}
+          {icon && <span className="step1-custom-select-icon">{icon}</span>}
 
           {selectedOption?.flag && (
-            <span className="step1-custom-select-flag">
-              {
-                selectedOption.flag
-              }
-            </span>
+            <span className="step1-custom-select-flag">{selectedOption.flag}</span>
           )}
 
           <span
@@ -625,239 +368,112 @@ function CustomSelect({
                 : 'step1-custom-select-placeholder'
             }
           >
-            {
-              selectedOption?.label ||
-              placeholder
-            }
+            {selectedOption?.label || placeholder}
           </span>
-
         </span>
 
-
-        <ChevronDownIcon
-          open={open}
-        />
-
+        <ChevronDownIcon open={open} />
       </button>
 
-
       {open && (
-        <div
-          className="step1-custom-select-menu"
-          role="listbox"
-        >
-
+        <div className="step1-custom-select-menu" role="listbox">
           {searchable && (
             <div className="step1-custom-select-search">
-
               <SearchIcon />
 
               <input
                 ref={searchRef}
                 type="text"
                 value={search}
-                onChange={
-                  event =>
-                    setSearch(
-                      event.target.value
-                    )
-                }
-                placeholder={t(
-                  'onboarding.step1.searchCountry'
-                )}
-                onClick={
-                  event =>
-                    event.stopPropagation()
-                }
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder={t('onboarding.step1.searchCountry')}
+                onClick={(event) => event.stopPropagation()}
               />
-
             </div>
           )}
 
-
           <div className="step1-custom-select-options">
+            {filteredOptions.length > 0 ? (
+              filteredOptions.map((option) => {
+                const selected = option.value === value
 
-            {filteredOptions.length >
-            0 ? (
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    className={`step1-custom-select-option ${selected ? 'selected' : ''}`}
+                    onClick={() => handleSelect(option)}
+                    role="option"
+                    aria-selected={selected}
+                  >
+                    {option.flag && (
+                      <span className="step1-option-flag">{option.flag}</span>
+                    )}
 
-              filteredOptions.map(
-                option => {
+                    <span className="step1-option-content">
+                      <span className="step1-option-label">{option.label}</span>
 
-                  const selected =
-                    option.value ===
-                    value
-
-                  return (
-                    <button
-                      key={
-                        option.value
-                      }
-                      type="button"
-                      className={`step1-custom-select-option ${
-                        selected
-                          ? 'selected'
-                          : ''
-                      }`}
-                      onClick={() =>
-                        handleSelect(
-                          option
-                        )
-                      }
-                      role="option"
-                      aria-selected={
-                        selected
-                      }
-                    >
-
-                      {option.flag && (
-                        <span className="step1-option-flag">
-                          {option.flag}
-                        </span>
+                      {option.secondary && (
+                        <span className="step1-option-secondary">{option.secondary}</span>
                       )}
+                    </span>
 
-                      <span className="step1-option-content">
-
-                        <span className="step1-option-label">
-                          {
-                            option.label
-                          }
-                        </span>
-
-                        {option.secondary && (
-                          <span className="step1-option-secondary">
-                            {
-                              option.secondary
-                            }
-                          </span>
-                        )}
-
+                    {selected && (
+                      <span className="step1-option-check">
+                        <CheckIcon />
                       </span>
-
-                      {selected && (
-                        <span className="step1-option-check">
-                          <CheckIcon />
-                        </span>
-                      )}
-
-                    </button>
-                  )
-                }
-              )
-
+                    )}
+                  </button>
+                )
+              })
             ) : (
-
-              <div className="step1-custom-select-empty">
-                {
-                  emptyMessage
-                }
-              </div>
-
+              <div className="step1-custom-select-empty">{emptyMessage}</div>
             )}
-
           </div>
-
         </div>
       )}
-
     </div>
   )
 }
-
 
 /* ============================================================
    COMPONENT
 ============================================================ */
 
-export default function Step1Location({
-  onNext,
-  onSaved,
-  onSessionExpired,
-}) {
-
-  const {
-    t,
-    setLanguageFromBusiness,
-    supportedLanguages,
-    catalogsLoaded,
-  } = useLanguage()
-
+export default function Step1Location({ onNext, onSaved, onSessionExpired }) {
+  const { t, setLanguageFromBusiness, supportedLanguages, catalogsLoaded } = useLanguage()
 
   /* ============================================================
      STATE
   ============================================================ */
 
-  const [
-    countries,
-    setCountries,
-  ] = useState([])
+  const [countries, setCountries] = useState([])
 
+  const [selectedCountryCode, setSelectedCountryCode] = useState('')
 
-  const [
-    selectedCountryCode,
-    setSelectedCountryCode,
-  ] = useState('')
+  const [suggestedCountryCode, setSuggestedCountryCode] = useState('')
 
+  const [selectedLanguage, setSelectedLanguage] = useState('')
 
-  const [
-    suggestedCountryCode,
-    setSuggestedCountryCode,
-  ] = useState('')
+  const [businessName, setBusinessName] = useState('')
 
+  const [loadingBusiness, setLoadingBusiness] = useState(true)
 
-  const [
-    selectedLanguage,
-    setSelectedLanguage,
-  ] = useState('')
+  const [loadingCountries, setLoadingCountries] = useState(true)
 
+  const [detectingCountry, setDetectingCountry] = useState(true)
 
-  const [
-    businessName,
-    setBusinessName,
-  ] = useState('')
+  const [saving, setSaving] = useState(false)
 
+  const [error, setError] = useState('')
 
-  const [
-    loadingBusiness,
-    setLoadingBusiness,
-  ] = useState(true)
-
-
-  const [
-    loadingCountries,
-    setLoadingCountries,
-  ] = useState(true)
-
-
-  const [
-    detectingCountry,
-    setDetectingCountry,
-  ] = useState(true)
-
-
-  const [
-    saving,
-    setSaving,
-  ] = useState(false)
-
-
-  const [
-    error,
-    setError,
-  ] = useState('')
-
-
-  const [
-    success,
-    setSuccess,
-  ] = useState('')
-
+  const [success, setSuccess] = useState('')
 
   /* ============================================================
      DETECTAR IDIOMA AL ENTRAR
   ============================================================ */
 
   useEffect(() => {
-
     if (
       !catalogsLoaded ||
       !Array.isArray(supportedLanguages) ||
@@ -872,26 +488,18 @@ export default function Step1Location({
 
     resetOnboardingLanguage()
 
-
     /*
      * Detectamos el idioma del navegador
      * usando el catálogo activo de la API.
      */
 
-    const initialLanguage =
-      getBrowserLanguage(
-        supportedLanguages
-      )
+    const initialLanguage = getBrowserLanguage(supportedLanguages)
 
     if (!initialLanguage) {
       return
     }
 
-
-    setSelectedLanguage(
-      initialLanguage
-    )
-
+    setSelectedLanguage(initialLanguage)
 
     /*
      * Actualizamos temporalmente
@@ -900,482 +508,240 @@ export default function Step1Location({
      * Todavía no se guarda.
      */
 
-    setLanguageFromBusiness(
-      initialLanguage
-    )
-
-  }, [
-    catalogsLoaded,
-    supportedLanguages,
-    setLanguageFromBusiness,
-  ])
-
+    setLanguageFromBusiness(initialLanguage)
+  }, [catalogsLoaded, supportedLanguages, setLanguageFromBusiness])
 
   /* ============================================================
      CARGAR PAÍSES
   ============================================================ */
 
   useEffect(() => {
-
     let cancelled = false
 
-
     async function loadCountries() {
-
       try {
-
-        setLoadingCountries(
-          true
-        )
+        setLoadingCountries(true)
 
         setError('')
 
+        const response = await fetch(`${API_URL}?action=countries`, {
+          method: 'GET',
 
-        const response =
-          await fetch(
-            `${API_URL}?action=countries`,
-            {
-              method: 'GET',
+          headers: {
+            Accept: 'application/json',
+          },
+        })
 
-              headers: {
-                Accept:
-                  'application/json',
-              },
-            }
-          )
+        const data = await response.json()
 
-
-        const data =
-          await response.json()
-
-
-        if (
-          !response.ok ||
-          !data?.success
-        ) {
-          throw new Error(
-            data?.message ||
-              'No se pudieron cargar los países.'
-          )
+        if (!response.ok || !data?.success) {
+          throw new Error(data?.message || 'No se pudieron cargar los países.')
         }
-
 
         if (cancelled) {
           return
         }
 
+        const list = Array.isArray(data.data) ? data.data : []
 
-        const list =
-          Array.isArray(
-            data.data
-          )
-            ? data.data
-            : []
-
-
-        const activeCountries =
-          list.filter(
-            country =>
-              Number(
-                country.enabled
-              ) === 1 ||
-              country.enabled ===
-                true
-          )
-
-
-        setCountries(
-          activeCountries
+        const activeCountries = list.filter(
+          (country) => Number(country.enabled) === 1 || country.enabled === true
         )
 
+        setCountries(activeCountries)
       } catch (err) {
-
         if (cancelled) {
           return
         }
 
+        console.error('Error cargando países:', err)
 
-        console.error(
-          'Error cargando países:',
-          err
-        )
-
-
-        setError(
-          t(
-            'onboarding.step1.errors.loadCountries'
-          )
-        )
-
+        setError(t('onboarding.step1.errors.loadCountries'))
       } finally {
-
         if (!cancelled) {
-          setLoadingCountries(
-            false
-          )
+          setLoadingCountries(false)
         }
-
       }
-
     }
 
-
     loadCountries()
-
 
     return () => {
       cancelled = true
     }
-
   }, [t])
-
 
   /* ============================================================
      CARGAR NEGOCIO
   ============================================================ */
 
   useEffect(() => {
-
     let cancelled = false
 
-
     async function loadBusinessSettings() {
-
-      const token =
-        localStorage.getItem(
-          'access_token'
-        )
-
+      const token = localStorage.getItem('access_token')
 
       if (!token) {
+        setLoadingBusiness(false)
 
-        setLoadingBusiness(
-          false
-        )
-
-
-        if (
-          typeof onSessionExpired ===
-          'function'
-        ) {
+        if (typeof onSessionExpired === 'function') {
           onSessionExpired()
         }
-
 
         return
       }
 
-
       try {
+        const response = await fetch(`${API_URL}?action=business-settings`, {
+          method: 'GET',
 
-        const response =
-          await fetch(
-            `${API_URL}?action=business-settings`,
-            {
-              method: 'GET',
+          headers: {
+            Accept: 'application/json',
 
-              headers: {
-                Accept:
-                  'application/json',
+            Authorization: `Bearer ${token}`,
+          },
 
-                Authorization:
-                  `Bearer ${token}`,
-              },
+          cache: 'no-store',
+        })
 
-              cache: 'no-store',
-            }
-          )
-
-
-        if (
-          response.status ===
-          401
-        ) {
-
-          if (
-            typeof onSessionExpired ===
-            'function'
-          ) {
+        if (response.status === 401) {
+          if (typeof onSessionExpired === 'function') {
             onSessionExpired()
           }
 
           return
         }
 
+        const data = await response.json()
 
-        const data =
-          await response.json()
-
-
-        if (
-          !response.ok ||
-          !data?.success
-        ) {
-          throw new Error(
-            data?.message ||
-              t(
-                'onboarding.step1.errors.loadBusiness'
-              )
-          )
+        if (!response.ok || !data?.success) {
+          throw new Error(data?.message || t('onboarding.step1.errors.loadBusiness'))
         }
-
 
         if (cancelled) {
           return
         }
 
+        const business = data.data || {}
 
-        const business =
-          data.data || {}
+        const savedName = String(business.name || business.business_name || '').trim()
 
-
-        const savedName =
-          String(
-            business.name ||
-              business.business_name ||
-              ''
-          ).trim()
-
-
-        setBusinessName(
-          savedName
-        )
-
+        setBusinessName(savedName)
       } catch (err) {
-
         if (cancelled) {
           return
         }
 
-
-        console.error(
-          'Error cargando datos del negocio:',
-          err
-        )
-
+        console.error('Error cargando datos del negocio:', err)
       } finally {
-
         if (!cancelled) {
-          setLoadingBusiness(
-            false
-          )
+          setLoadingBusiness(false)
         }
-
       }
-
     }
 
-
     loadBusinessSettings()
-
 
     return () => {
       cancelled = true
     }
-
-  }, [
-    onSessionExpired,
-    t,
-  ])
-
+  }, [onSessionExpired, t])
 
   /* ============================================================
      DETECTAR PAÍS
   ============================================================ */
 
   useEffect(() => {
-
     let cancelled = false
 
-
     async function detectCountry() {
-
       try {
-
-        setDetectingCountry(
-          true
-        )
-
+        setDetectingCountry(true)
 
         let detectedCode = ''
 
-
         try {
+          const response = await fetch('https://ipapi.co/json/', {
+            method: 'GET',
 
-          const response =
-            await fetch(
-              'https://ipapi.co/json/',
-              {
-                method: 'GET',
-
-                headers: {
-                  Accept:
-                    'application/json',
-                },
-              }
-            )
-
+            headers: {
+              Accept: 'application/json',
+            },
+          })
 
           if (response.ok) {
+            const data = await response.json()
 
-            const data =
-              await response.json()
-
-
-            detectedCode =
-              String(
-                data?.country_code ||
-                  ''
-              )
-                .trim()
-                .toUpperCase()
-
+            detectedCode = String(data?.country_code || '')
+              .trim()
+              .toUpperCase()
           }
-
-        } catch (
-          primaryError
-        ) {
-
-          console.warn(
-            'ipapi.co no respondió:',
-            primaryError
-          )
-
+        } catch (primaryError) {
+          console.warn('ipapi.co no respondió:', primaryError)
         }
-
 
         if (!detectedCode) {
-
           try {
+            const response = await fetch('https://ipwho.is/', {
+              method: 'GET',
 
-            const response =
-              await fetch(
-                'https://ipwho.is/',
-                {
-                  method: 'GET',
-
-                  headers: {
-                    Accept:
-                      'application/json',
-                  },
-                }
-              )
-
+              headers: {
+                Accept: 'application/json',
+              },
+            })
 
             if (response.ok) {
+              const data = await response.json()
 
-              const data =
-                await response.json()
-
-
-              detectedCode =
-                String(
-                  data?.country_code ||
-                    ''
-                )
-                  .trim()
-                  .toUpperCase()
-
+              detectedCode = String(data?.country_code || '')
+                .trim()
+                .toUpperCase()
             }
-
-          } catch (
-            fallbackError
-          ) {
-
-            console.warn(
-              'No se pudo detectar el país:',
-              fallbackError
-            )
-
+          } catch (fallbackError) {
+            console.warn('No se pudo detectar el país:', fallbackError)
           }
-
         }
 
-
-        if (
-          cancelled ||
-          !detectedCode
-        ) {
+        if (cancelled || !detectedCode) {
           return
         }
 
-
-        setSuggestedCountryCode(
-          detectedCode
-        )
-
+        setSuggestedCountryCode(detectedCode)
       } catch (err) {
-
-        console.warn(
-          'No se pudo detectar el país:',
-          err
-        )
-
+        console.warn('No se pudo detectar el país:', err)
       } finally {
-
         if (!cancelled) {
-          setDetectingCountry(
-            false
-          )
+          setDetectingCountry(false)
         }
-
       }
-
     }
 
-
     detectCountry()
-
 
     return () => {
       cancelled = true
     }
-
   }, [])
-
 
   /* ============================================================
      APLICAR PAÍS DETECTADO
   ============================================================ */
 
   useEffect(() => {
-
-    if (
-      !suggestedCountryCode ||
-      selectedCountryCode ||
-      countries.length === 0
-    ) {
+    if (!suggestedCountryCode || selectedCountryCode || countries.length === 0) {
       return
     }
 
-
-    const suggestedCountry =
-      countries.find(
-        country =>
-          String(
-            country.code
-          ).toUpperCase() ===
-          suggestedCountryCode
-      )
-
+    const suggestedCountry = countries.find(
+      (country) => String(country.code).toUpperCase() === suggestedCountryCode
+    )
 
     if (!suggestedCountry) {
       return
     }
 
-
-    setSelectedCountryCode(
-      String(
-        suggestedCountry.code
-      ).toUpperCase()
-    )
-
-  }, [
-    countries,
-    suggestedCountryCode,
-    selectedCountryCode,
-  ])
-
+    setSelectedCountryCode(String(suggestedCountry.code).toUpperCase())
+  }, [countries, suggestedCountryCode, selectedCountryCode])
 
   /* ============================================================
      PAÍS ACTUAL
@@ -1383,15 +749,9 @@ export default function Step1Location({
 
   const selectedCountry =
     countries.find(
-      country =>
-        String(
-          country.code
-        ).toUpperCase() ===
-        String(
-          selectedCountryCode
-        ).toUpperCase()
+      (country) =>
+        String(country.code).toUpperCase() === String(selectedCountryCode).toUpperCase()
     ) || null
-
 
   /* ============================================================
      PAÍS DETECTADO
@@ -1399,105 +759,59 @@ export default function Step1Location({
 
   const suggestedCountry =
     countries.find(
-      country =>
-        String(
-          country.code
-        ).toUpperCase() ===
-        suggestedCountryCode
+      (country) => String(country.code).toUpperCase() === suggestedCountryCode
     ) || null
-
-
 
   /* ============================================================
      OPCIONES PAÍSES
   ============================================================ */
 
-  const countryOptions =
-    countries.map(
-      country => ({
-        value:
-          String(
-            country.code
-          ).toUpperCase(),
+  const countryOptions = countries.map((country) => ({
+    value: String(country.code).toUpperCase(),
 
-        label:
-          country.name,
+    label: country.name,
 
-        flag:
-          country.flag ||
-          '🌎',
+    flag: country.flag || '🌎',
 
-        secondary:
-          country.dial_code
-            ? country.dial_code
-            : '',
+    secondary: country.dial_code ? country.dial_code : '',
 
-        searchText:
-          `${country.name} ${
-            country.code
-          } ${
-            country.dial_code ||
-            ''
-          }`,
-      })
-    )
-
+    searchText: `${country.name} ${country.code} ${country.dial_code || ''}`,
+  }))
 
   /* ============================================================
      OPCIONES IDIOMA
   ============================================================ */
 
-  const languageOptions =
-    supportedLanguages.map(
-      language => ({
-        value:
-          language.code,
+  const languageOptions = supportedLanguages.map((language) => ({
+    value: language.code,
 
-        label:
-          language.native_name ||
-          language.name,
+    label: language.native_name || language.name,
 
-        flag:
-          language.flag ||
-          '🌐',
-      })
-    )
-
+    flag: language.flag || '🌐',
+  }))
 
   /* ============================================================
      CAMBIAR PAÍS
   ============================================================ */
 
-  function handleCountryChange(
-    countryCode
-  ) {
-
-    setSelectedCountryCode(
-      countryCode
-    )
+  function handleCountryChange(countryCode) {
+    setSelectedCountryCode(countryCode)
 
     setError('')
     setSuccess('')
   }
 
-
   /* ============================================================
      CAMBIAR IDIOMA
   ============================================================ */
 
-  function handleLanguageChange(
-    languageCode
-  ) {
-
+  function handleLanguageChange(languageCode) {
     /*
      * Actualizamos la selección
      * del selector inferior.
      */
 
-    setSelectedLanguage(
-      languageCode
-    )
-
+    setSelectedLanguage(languageCode)
 
     /*
      * Cambiamos inmediatamente
@@ -1506,315 +820,177 @@ export default function Step1Location({
      * NO se persiste todavía.
      */
 
-    setLanguageFromBusiness(
-      languageCode
-    )
-
+    setLanguageFromBusiness(languageCode)
 
     setError('')
     setSuccess('')
   }
-
 
   /* ============================================================
      GUARDAR
   ============================================================ */
 
   async function handleContinue() {
+    const normalizedBusinessName = businessName.trim()
 
-    const normalizedBusinessName =
-      businessName.trim()
-
-
-    if (
-      !normalizedBusinessName ||
-      !selectedCountry ||
-      !selectedLanguage ||
-      saving
-    ) {
+    if (!normalizedBusinessName || !selectedCountry || !selectedLanguage || saving) {
       return
     }
 
-
     try {
-
       setSaving(true)
 
       setError('')
       setSuccess('')
 
-
       const payload = {
-        name:
-          normalizedBusinessName,
+        name: normalizedBusinessName,
 
-        country:
-          selectedCountry.code,
+        country: selectedCountry.code,
 
-        dial_code:
-          selectedCountry.dial_code,
+        dial_code: selectedCountry.dial_code,
 
-        timezone:
-          selectedCountry.timezone,
+        timezone: selectedCountry.timezone,
 
-        currency_code:
-          selectedCountry.currency_code,
+        currency_code: selectedCountry.currency_code,
 
-        currency_symbol:
-          selectedCountry.currency_symbol,
+        currency_symbol: selectedCountry.currency_symbol,
 
-        language:
-          selectedLanguage,
+        language: selectedLanguage,
       }
 
-
-      const token =
-        localStorage.getItem(
-          'access_token'
-        )
-
+      const token = localStorage.getItem('access_token')
 
       if (!token) {
-
-        if (
-          typeof onSessionExpired ===
-          'function'
-        ) {
+        if (typeof onSessionExpired === 'function') {
           onSessionExpired()
         }
 
         return
       }
 
+      const response = await fetch(`${API_URL}?action=business-settings`, {
+        method: 'PUT',
 
-      const response =
-        await fetch(
-          `${API_URL}?action=business-settings`,
-          {
-            method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
 
-            headers: {
-              'Content-Type':
-                'application/json',
+          Accept: 'application/json',
 
-              Accept:
-                'application/json',
+          Authorization: `Bearer ${token}`,
+        },
 
-              Authorization:
-                `Bearer ${token}`,
-            },
+        body: JSON.stringify(payload),
+      })
 
-            body:
-              JSON.stringify(
-                payload
-              ),
-          }
-        )
-
-
-      if (
-        response.status ===
-        401
-      ) {
-
-        if (
-          typeof onSessionExpired ===
-          'function'
-        ) {
+      if (response.status === 401) {
+        if (typeof onSessionExpired === 'function') {
           onSessionExpired()
         }
 
         return
       }
 
+      const data = await response.json()
 
-      const data =
-        await response.json()
-
-
-      if (
-        !response.ok ||
-        !data?.success
-      ) {
-        throw new Error(
-          data?.message ||
-            t(
-              'onboarding.step1.errors.saveSettings'
-            )
-        )
+      if (!response.ok || !data?.success) {
+        throw new Error(data?.message || t('onboarding.step1.errors.saveSettings'))
       }
-
 
       /* ========================================================
          ACTUALIZAR ONBOARDING
       ======================================================== */
 
-      const onboardingResponse =
-        await fetch(
-          `${API_URL}?action=onboarding-step`,
-          {
-            method: 'PUT',
+      const onboardingResponse = await fetch(`${API_URL}?action=onboarding-step`, {
+        method: 'PUT',
 
-            headers: {
-              'Content-Type':
-                'application/json',
+        headers: {
+          'Content-Type': 'application/json',
 
-              Accept:
-                'application/json',
+          Accept: 'application/json',
 
-              Authorization:
-                `Bearer ${token}`,
-            },
+          Authorization: `Bearer ${token}`,
+        },
 
-            body:
-              JSON.stringify({
-                current_step: 2,
-              }),
-          }
-        )
+        body: JSON.stringify({
+          current_step: 2,
+        }),
+      })
 
-
-      if (
-        onboardingResponse.status ===
-        401
-      ) {
-
-        if (
-          typeof onSessionExpired ===
-          'function'
-        ) {
+      if (onboardingResponse.status === 401) {
+        if (typeof onSessionExpired === 'function') {
           onSessionExpired()
         }
 
         return
       }
 
+      const onboardingData = await onboardingResponse.json()
 
-      const onboardingData =
-        await onboardingResponse.json()
-
-
-      if (
-        !onboardingResponse.ok ||
-        !onboardingData?.success
-      ) {
-        throw new Error(
-          onboardingData?.message ||
-            t(
-              'onboarding.step1.errors.advance'
-            )
-        )
+      if (!onboardingResponse.ok || !onboardingData?.success) {
+        throw new Error(onboardingData?.message || t('onboarding.step1.errors.advance'))
       }
-
 
       /* ========================================================
          GUARDAR IDIOMA DEFINITIVAMENTE
       ======================================================== */
 
-      setLanguageFromBusiness(
-        selectedLanguage
-      )
-
+      setLanguageFromBusiness(selectedLanguage)
 
       /* ========================================================
          DATOS GUARDADOS
       ======================================================== */
 
       const savedData = {
-        name:
-          normalizedBusinessName,
+        name: normalizedBusinessName,
 
-        country:
-          selectedCountry.name,
+        country: selectedCountry.name,
 
-        country_code:
-          selectedCountry.code,
+        country_code: selectedCountry.code,
 
-        dial_code:
-          selectedCountry.dial_code,
+        dial_code: selectedCountry.dial_code,
 
-        timezone:
-          selectedCountry.timezone,
+        timezone: selectedCountry.timezone,
 
-        currency_code:
-          selectedCountry.currency_code,
+        currency_code: selectedCountry.currency_code,
 
-        currency_symbol:
-          selectedCountry.currency_symbol,
+        currency_symbol: selectedCountry.currency_symbol,
 
-        language:
-          selectedLanguage,
+        language: selectedLanguage,
       }
-
 
       /* ========================================================
          CONTINUAR
       ======================================================== */
 
-      setSuccess(
-        t(
-          'onboarding.step1.success'
-        )
-      )
+      setSuccess(t('onboarding.step1.success'))
 
-
-      if (
-        typeof onSaved ===
-        'function'
-      ) {
+      if (typeof onSaved === 'function') {
         onSaved(savedData)
       }
 
-
-      if (
-        typeof onNext ===
-        'function'
-      ) {
+      if (typeof onNext === 'function') {
         onNext(savedData)
       }
-
-
     } catch (err) {
+      console.error('Error guardando configuración:', err)
 
-      console.error(
-        'Error guardando configuración:',
-        err
-      )
-
-
-      setError(
-        err?.message ||
-          t(
-            'onboarding.step1.errors.saveSettings'
-          )
-      )
-
+      setError(err?.message || t('onboarding.step1.errors.saveSettings'))
     } finally {
-
       setSaving(false)
-
     }
-
   }
-
 
   /* ============================================================
      VALIDACIÓN
   ============================================================ */
 
   const canContinue =
-    Boolean(
-      businessName.trim()
-    ) &&
-    Boolean(
-      selectedCountry
-    ) &&
-    Boolean(
-      selectedLanguage
-    ) &&
+    Boolean(businessName.trim()) &&
+    Boolean(selectedCountry) &&
+    Boolean(selectedLanguage) &&
     !saving &&
     !loadingBusiness
-
 
   /* ============================================================
      CERRAR SESIÓN
@@ -1846,16 +1022,13 @@ export default function Step1Location({
     window.location.href = 'https://kreandoapp.com/wilbuk/'
   }
 
-
   /* ============================================================
      RENDER
   ============================================================ */
 
   return (
     <div className="step1-location">
-
       <div className="step1-container">
-
         {/* ======================================================
             BRAND
         ====================================================== */}
@@ -1870,9 +1043,7 @@ export default function Step1Location({
             marginBottom: '18px',
           }}
         >
-
           <div className="step1-brand">
-
             <div className="step1-brand-icon">
               <img
                 src={wilbukLogo}
@@ -1887,7 +1058,6 @@ export default function Step1Location({
             </div>
 
             <div className="step1-brand-name">
-
               <span
                 style={{
                   color: 'var(--color-text)',
@@ -1909,9 +1079,7 @@ export default function Step1Location({
               >
                 buk
               </span>
-
             </div>
-
           </div>
 
           <button
@@ -1940,179 +1108,91 @@ export default function Step1Location({
           >
             {t('sidebar.logout')}
           </button>
-
         </div>
-
 
         {/* ======================================================
             PROGRESS
         ====================================================== */}
 
         <div className="step1-progress">
-
           <div className="step1-progress-info">
+            <span>{t('onboarding.step1.initialSetup')}</span>
 
-            <span>
-              {t(
-                'onboarding.step1.initialSetup'
-              )}
-            </span>
-
-            <strong>
-              {t(
-                'onboarding.step1.progress'
-              )}
-            </strong>
-
+            <strong>{t('onboarding.step1.progress')}</strong>
           </div>
-
 
           <div className="step1-progress-track">
-
             <div className="step1-progress-bar" />
-
           </div>
-
         </div>
-
 
         {/* ======================================================
             CARD
         ====================================================== */}
 
         <div className="step1-card">
-
           {/* BANDERA SUPERIOR */}
 
           <LanguagePicker
-            value={
-              selectedLanguage
-            }
-            options={
-              languageOptions
-            }
-            onChange={
-              handleLanguageChange
-            }
-            disabled={
-              saving
-            }
+            value={selectedLanguage}
+            options={languageOptions}
+            onChange={handleLanguageChange}
+            disabled={saving}
           />
-
 
           <div className="step1-icon-box">
             <GlobeIcon />
           </div>
 
+          <h1>{t('onboarding.step1.title')}</h1>
 
-          <h1>
-            {t(
-              'onboarding.step1.title'
-            )}
-          </h1>
-
-
-          <p className="step1-description">
-            {t(
-              'onboarding.step1.description'
-            )}
-          </p>
-
+          <p className="step1-description">{t('onboarding.step1.description')}</p>
 
           {/* ====================================================
               NOMBRE
           ==================================================== */}
 
-          <label
-            htmlFor="step1-business-name"
-            className="step1-label"
-          >
-            {t(
-              'onboarding.step1.businessName'
-            )}
+          <label htmlFor="step1-business-name" className="step1-label">
+            {t('onboarding.step1.businessName')}
           </label>
-
 
           <input
             id="step1-business-name"
             type="text"
-            value={
-              businessName
-            }
-            onChange={
-              event => {
+            value={businessName}
+            onChange={(event) => {
+              setBusinessName(event.target.value)
 
-                setBusinessName(
-                  event.target.value
-                )
-
-                setError('')
-                setSuccess('')
-
-              }
-            }
-            placeholder={
-              t(
-                'onboarding.step1.businessNamePlaceholder'
-              )
-            }
+              setError('')
+              setSuccess('')
+            }}
+            placeholder={t('onboarding.step1.businessNamePlaceholder')}
             maxLength={100}
-            disabled={
-              saving ||
-              loadingBusiness
-            }
+            disabled={saving || loadingBusiness}
             autoComplete="organization"
           />
-
 
           {/* ====================================================
               PAÍS
           ==================================================== */}
 
-          <label className="step1-label">
-
-            {t(
-              'onboarding.step1.country'
-            )}
-
-          </label>
-
+          <label className="step1-label">{t('onboarding.step1.country')}</label>
 
           <CustomSelect
             t={t}
-            value={
-              selectedCountryCode
-            }
-            options={
-              countryOptions
-            }
-            onChange={
-              handleCountryChange
-            }
+            value={selectedCountryCode}
+            options={countryOptions}
+            onChange={handleCountryChange}
             placeholder={
               loadingCountries
-                ? t(
-                    'onboarding.step1.loadingCountries'
-                  )
-                : t(
-                    'onboarding.step1.selectCountry'
-                  )
+                ? t('onboarding.step1.loadingCountries')
+                : t('onboarding.step1.selectCountry')
             }
-            disabled={
-              loadingCountries ||
-              saving
-            }
+            disabled={loadingCountries || saving}
             searchable
-            icon={
-              <GlobeIcon />
-            }
-            emptyMessage={
-              t(
-                'onboarding.step1.noCountryResults'
-              )
-            }
+            icon={<GlobeIcon />}
+            emptyMessage={t('onboarding.step1.noCountryResults')}
           />
-
 
           {/* ====================================================
               PAÍS DETECTADO
@@ -2120,32 +1200,16 @@ export default function Step1Location({
 
           {suggestedCountry && (
             <div className="step1-suggestion">
-
               <span className="step1-suggestion-dot" />
 
               <span>
-
-                {t(
-                  'onboarding.step1.detectedCountry'
-                )}{' '}
-
+                {t('onboarding.step1.detectedCountry')}{' '}
                 <strong>
-
-                  {
-                    suggestedCountry.flag
-                  }{' '}
-
-                  {
-                    suggestedCountry.name
-                  }
-
+                  {suggestedCountry.flag} {suggestedCountry.name}
                 </strong>
-
               </span>
-
             </div>
           )}
-
 
           {/* ====================================================
               INFORMACIÓN DEL PAÍS
@@ -2153,114 +1217,52 @@ export default function Step1Location({
 
           {selectedCountry && (
             <div className="step1-country-info">
-
-              <div className="step1-country-flag">
-
-                {
-                  selectedCountry.flag
-                }
-
-              </div>
-
+              <div className="step1-country-flag">{selectedCountry.flag}</div>
 
               <div>
-
-                <div className="step1-country-name">
-
-                  {
-                    selectedCountry.name
-                  }
-
-                </div>
-
+                <div className="step1-country-name">{selectedCountry.name}</div>
 
                 <div className="step1-country-details">
-
-                  {
-                    selectedCountry.dial_code
-                  }
+                  {selectedCountry.dial_code}
 
                   {' · '}
 
-                  {
-                    selectedCountry.timezone
-                  }
-
+                  {selectedCountry.timezone}
                 </div>
-
               </div>
-
             </div>
           )}
-
 
           {/* ====================================================
               IDIOMA — SELECCIÓN MANUAL
           ==================================================== */}
 
-          <label className="step1-label">
-
-            🌐{' '}
-            {t(
-              'onboarding.step1.language'
-            )}
-
-          </label>
-
+          <label className="step1-label">🌐 {t('onboarding.step1.language')}</label>
 
           <CustomSelect
             t={t}
-            value={
-              selectedLanguage
-            }
-            options={
-              languageOptions
-            }
-            onChange={
-              handleLanguageChange
-            }
-            placeholder={
-              t(
-                'onboarding.step1.selectLanguage'
-              )
-            }
-            disabled={
-              saving
-            }
+            value={selectedLanguage}
+            options={languageOptions}
+            onChange={handleLanguageChange}
+            placeholder={t('onboarding.step1.selectLanguage')}
+            disabled={saving}
           />
-
 
           {/* ====================================================
               IDIOMA DETECTADO
           ==================================================== */}
 
           <div className="step1-language-detected">
-
             <span className="step1-suggestion-dot" />
 
-            <span>
-
-              {t(
-                'onboarding.step1.detectedLanguage'
-              )}
-
-            </span>
-
+            <span>{t('onboarding.step1.detectedLanguage')}</span>
           </div>
-
 
           {/* ====================================================
               ERROR
           ==================================================== */}
 
-          {error && (
-            <div className="step1-error">
-
-              {error}
-
-            </div>
-          )}
-
+          {error && <div className="step1-error">{error}</div>}
 
           {/* ====================================================
               SUCCESS
@@ -2268,61 +1270,40 @@ export default function Step1Location({
 
           {success && (
             <div className="step1-success">
-
               <CheckIcon />
 
-              <span>
-                {success}
-              </span>
-
+              <span>{success}</span>
             </div>
           )}
-
 
           {/* ====================================================
               ACTION
           ==================================================== */}
 
           <div className="step1-actions">
-
             <button
               type="button"
               className="step1-continue"
-              disabled={
-                !canContinue
-              }
-              onClick={
-                handleContinue
-              }
+              disabled={!canContinue}
+              onClick={handleContinue}
             >
-
               {saving ? (
                 <>
                   <span className="step1-spinner" />
 
-                  {t(
-                    'onboarding.step1.saving'
-                  )}
+                  {t('onboarding.step1.saving')}
                 </>
               ) : (
                 <>
-                  {t(
-                    'onboarding.step1.continue'
-                  )}
+                  {t('onboarding.step1.continue')}
 
                   <ArrowRightIcon />
-
                 </>
               )}
-
             </button>
-
           </div>
-
         </div>
-
       </div>
-
     </div>
   )
 }

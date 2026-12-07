@@ -6,75 +6,41 @@ export default function useWhatsAppFlow({
   resetOnboarding,
   setCurrentPage,
 } = {}) {
-
   // =====================================================
   // COMPROBAR ESTADO DE WHATSAPP
   // =====================================================
 
-  const checkWhatsAppStatus =
-    useCallback(
-      async () => {
+  const checkWhatsAppStatus = useCallback(async () => {
+    if (typeof checkStatus !== 'function') {
+      console.error('❌ useWhatsAppFlow: checkStatus de WhatsApp no está disponible')
 
-        if (
-          typeof checkStatus !== 'function'
-        ) {
+      return false
+    }
 
-          console.error(
-            '❌ useWhatsAppFlow: checkStatus de WhatsApp no está disponible'
-          )
+    const connected = await checkStatus()
 
-          return false
-        }
+    if (!connected) {
+      resetOnboarding?.(5)
 
-        const connected =
-          await checkStatus()
+      setCurrentPage?.('onboarding')
+    }
 
-        if (!connected) {
-
-          resetOnboarding?.(5)
-
-          setCurrentPage?.(
-            'onboarding'
-          )
-        }
-
-        return connected
-      },
-      [
-        checkStatus,
-        resetOnboarding,
-        setCurrentPage,
-      ]
-    )
-
+    return connected
+  }, [checkStatus, resetOnboarding, setCurrentPage])
 
   // =====================================================
   // INICIAR DETECTOR DE WHATSAPP
   // =====================================================
 
-  const startWhatsAppDetector =
-    useCallback(
-      () => {
+  const startWhatsAppDetector = useCallback(() => {
+    if (typeof startDetector !== 'function') {
+      console.error('❌ useWhatsAppFlow: startDetector de WhatsApp no está disponible')
 
-        if (
-          typeof startDetector !== 'function'
-        ) {
+      return
+    }
 
-          console.error(
-            '❌ useWhatsAppFlow: startDetector de WhatsApp no está disponible'
-          )
-
-          return
-        }
-
-        startDetector()
-
-      },
-      [
-        startDetector,
-      ]
-    )
-
+    startDetector()
+  }, [startDetector])
 
   return {
     checkWhatsAppStatus,

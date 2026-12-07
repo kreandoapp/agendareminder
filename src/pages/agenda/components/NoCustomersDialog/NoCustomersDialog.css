@@ -17,7 +17,6 @@
   animation: noCustomersOverlayIn 0.18s ease-out;
 }
 
-
 .no-customers-dialog {
   position: relative;
 
@@ -28,32 +27,20 @@
 
   border-radius: 20px;
 
-  background: var(
-    --color-surface,
-    #151a21
-  );
+  background: var(--color-surface, #151a21);
 
-  border: 1px solid var(
-    --color-border,
-    #29313b
-  );
+  border: 1px solid var(--color-border, #29313b);
 
-  color: var(
-    --color-text,
-    #ffffff
-  );
+  color: var(--color-text, #ffffff);
 
-  box-shadow:
-    0 24px 70px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
 
   animation: noCustomersDialogIn 0.2s ease-out;
 }
 
-
 .no-customers-content {
   padding: 32px;
 }
-
 
 /* =========================================================
    CLOSE
@@ -79,10 +66,7 @@
 
   background: transparent;
 
-  color: var(
-    --color-text-secondary,
-    #8b95a5
-  );
+  color: var(--color-text-secondary, #8b95a5);
 
   font-size: 25px;
   font-weight: 300;
@@ -96,19 +80,11 @@
     color 0.2s ease;
 }
 
-
 .no-customers-close:hover {
-  background: var(
-    --color-hover,
-    rgba(255, 255, 255, 0.06)
-  );
+  background: var(--color-hover, rgba(255, 255, 255, 0.06));
 
-  color: var(
-    --color-text,
-    #ffffff
-  );
+  color: var(--color-text, #ffffff);
 }
-
 
 /* =========================================================
    TITLE
@@ -119,10 +95,7 @@
 
   padding-right: 38px;
 
-  color: var(
-    --color-text,
-    #ffffff
-  );
+  color: var(--color-text, #ffffff);
 
   font-size: 23px;
   font-weight: 750;
@@ -132,20 +105,15 @@
   letter-spacing: -0.3px;
 }
 
-
 .no-customers-description {
   margin: 12px 0 0;
 
-  color: var(
-    --color-text-secondary,
-    #8b95a5
-  );
+  color: var(--color-text-secondary, #8b95a5);
 
   font-size: 14px;
 
   line-height: 1.6;
 }
-
 
 /* =========================================================
    INFORMATION
@@ -156,32 +124,21 @@
 
   padding: 4px 18px;
 
-  border: 1px solid var(
-    --color-border,
-    #29313b
-  );
+  border: 1px solid var(--color-border, #29313b);
 
   border-radius: 15px;
 
-  background: var(
-    --color-surface-secondary,
-    rgba(255, 255, 255, 0.025)
-  );
+  background: var(--color-surface-secondary, rgba(255, 255, 255, 0.025));
 }
-
 
 .no-customers-info-item {
   padding: 17px 0;
 }
 
-
 .no-customers-info-item strong {
   display: block;
 
-  color: var(
-    --color-text,
-    #ffffff
-  );
+  color: var(--color-text, #ffffff);
 
   font-size: 14px;
   font-weight: 650;
@@ -189,32 +146,23 @@
   line-height: 1.4;
 }
 
-
 .no-customers-info-item span {
   display: block;
 
   margin-top: 6px;
 
-  color: var(
-    --color-text-secondary,
-    #8b95a5
-  );
+  color: var(--color-text-secondary, #8b95a5);
 
   font-size: 13px;
 
   line-height: 1.55;
 }
 
-
 .no-customers-divider {
   height: 1px;
 
-  background: var(
-    --color-border,
-    #29313b
-  );
+  background: var(--color-border, #29313b);
 }
-
 
 /* =========================================================
    ACTIONS
@@ -227,7 +175,6 @@
 
   margin-top: 26px;
 }
-
 
 /* PRIMARY */
 
@@ -250,8 +197,7 @@
 
   cursor: pointer;
 
-  box-shadow:
-    0 8px 22px rgba(34, 197, 94, 0.18);
+  box-shadow: 0 8px 22px rgba(34, 197, 94, 0.18);
 
   transition:
     background 0.2s ease,
@@ -259,21 +205,17 @@
     box-shadow 0.2s ease;
 }
 
-
 .no-customers-primary:hover {
   background: #16a34a;
 
   transform: translateY(-1px);
 
-  box-shadow:
-    0 10px 26px rgba(34, 197, 94, 0.24);
+  box-shadow: 0 10px 26px rgba(34, 197, 94, 0.24);
 }
-
 
 .no-customers-primary:active {
   transform: translateY(0);
 }
-
 
 /* SECONDARY */
 
@@ -282,19 +224,13 @@
 
   padding: 0 20px;
 
-  border: 1px solid var(
-    --color-border,
-    #29313b
-  );
+  border: 1px solid var(--color-border, #29313b);
 
   border-radius: 12px;
 
   background: transparent;
 
-  color: var(
-    --color-text-secondary,
-    #aab2bf
-  );
+  color: var(--color-text-secondary, #aab2bf);
 
   font-size: 14px;
   font-weight: 600;
@@ -307,24 +243,13 @@
     color 0.2s ease;
 }
 
-
 .no-customers-secondary:hover {
-  background: var(
-    --color-hover,
-    rgba(255, 255, 255, 0.04)
-  );
+  background: var(--color-hover, rgba(255, 255, 255, 0.04));
 
-  border-color: var(
-    --color-border-strong,
-    rgba(255, 255, 255, 0.12)
-  );
+  border-color: var(--color-border-strong, rgba(255, 255, 255, 0.12));
 
-  color: var(
-    --color-text,
-    #ffffff
-  );
+  color: var(--color-text, #ffffff);
 }
-
 
 /* =========================================================
    LIGHT MODE
@@ -334,12 +259,9 @@
   background: rgba(15, 23, 42, 0.38);
 }
 
-
 [data-theme='light'] .no-customers-dialog {
-  box-shadow:
-    0 24px 70px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.18);
 }
-
 
 /* =========================================================
    DARK MODE
@@ -348,7 +270,6 @@
 [data-theme='dark'] .no-customers-overlay {
   background: rgba(0, 0, 0, 0.68);
 }
-
 
 /* =========================================================
    ANIMATIONS
@@ -364,7 +285,6 @@
   }
 }
 
-
 @keyframes noCustomersDialogIn {
   from {
     opacity: 0;
@@ -377,19 +297,16 @@
   }
 }
 
-
 /* =========================================================
    MOBILE
 ========================================================= */
 
 @media (max-width: 600px) {
-
   .no-customers-overlay {
     align-items: flex-end;
 
     padding: 12px;
   }
-
 
   .no-customers-dialog {
     width: 100%;
@@ -399,21 +316,17 @@
     border-radius: 18px;
   }
 
-
   .no-customers-content {
     padding: 28px 20px 20px;
   }
-
 
   .no-customers-title {
     font-size: 21px;
   }
 
-
   .no-customers-description {
     font-size: 14px;
   }
-
 
   .no-customers-info {
     margin-top: 20px;
@@ -422,11 +335,9 @@
     padding-right: 15px;
   }
 
-
   .no-customers-info-item {
     padding: 15px 0;
   }
-
 
   .no-customers-actions {
     flex-direction: column;
@@ -434,50 +345,40 @@
     margin-top: 22px;
   }
 
-
   .no-customers-primary,
   .no-customers-secondary {
     width: 100%;
 
     min-height: 48px;
   }
-
 }
-
 
 /* =========================================================
    VERY SMALL SCREENS
 ========================================================= */
 
 @media (max-width: 360px) {
-
   .no-customers-overlay {
     padding: 8px;
   }
-
 
   .no-customers-dialog {
     border-radius: 16px;
   }
 
-
   .no-customers-content {
     padding: 24px 16px 16px;
   }
-
 
   .no-customers-title {
     font-size: 20px;
   }
 
-
   .no-customers-info-item strong {
     font-size: 13px;
   }
 
-
   .no-customers-info-item span {
     font-size: 12px;
   }
-
 }

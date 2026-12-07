@@ -76,11 +76,7 @@ function AuthFlow({
   }
 
   if (authPage === 'password-reset-success') {
-    return (
-      <PasswordResetSuccess
-        onContinue={() => setAuthPage('login')}
-      />
-    )
+    return <PasswordResetSuccess onContinue={() => setAuthPage('login')} />
   }
 
   return (

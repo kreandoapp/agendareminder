@@ -3,12 +3,12 @@ import wilbukLogo from '../../assets/logo.png'
 import PlanRequiredDialog from './PlanRequiredDialog'
 import './SubscriptionRequired.css'
 
-const API_URL = 'https://kreandoapp.com/api/index.php'
-
+import { API_URL } from '../../config/api'
 function SubscriptionRequired({
   onLogout,
   subscription = null,
   hasSubscription = false,
+  trialExpired = false,
 }) {
   const [showPlans, setShowPlans] = useState(false)
   const [loadingPayment, setLoadingPayment] = useState(false)
@@ -18,10 +18,7 @@ function SubscriptionRequired({
 
   const isPastDue = ['past_due', 'unpaid'].includes(status)
 
-  const planName =
-    subscription?.plan_name ||
-    subscription?.plan ||
-    'Plan contratado'
+  const planName = subscription?.plan_name || subscription?.plan || 'Plan contratado'
 
   const planPrice = subscription?.price
 
@@ -37,24 +34,19 @@ function SubscriptionRequired({
     setError('')
 
     try {
-      const response = await fetch(
-        `${API_URL}?action=stripe-customer-portal`,
-        {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-        }
-      )
+      const response = await fetch(`${API_URL}?action=stripe-customer-portal`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+      })
 
       const result = await response.json()
 
       if (!response.ok || !result.success || !result.url) {
-        throw new Error(
-          result.message || 'No se pudo abrir la página de facturación.'
-        )
+        throw new Error(result.message || 'No se pudo abrir la página de facturación.')
       }
 
       window.location.href = result.url
@@ -68,27 +60,29 @@ function SubscriptionRequired({
     window.location.href = 'https://wilbuk.com/'
   }
 
+  const handleOpenPlans = () => {
+    setShowPlans(true)
+  }
+
   return (
-    <main className="subscription-required">
+    <main
+      className={`subscription-required ${
+        trialExpired ? 'subscription-required--expired' : ''
+      }`}
+    >
       <section className="subscription-required__card">
-        <img
-          src={wilbukLogo}
-          alt="Wilbuk"
-          className="subscription-required__logo"
-        />
+        <img src={wilbukLogo} alt="Wilbuk" className="subscription-required__logo" />
 
         <p className="subscription-required__brand">WILBUK</p>
 
+        {/* FACTURA PENDIENTE */}
         {isPastDue ? (
           <>
-            <h1 className="subscription-required__title">
-              Tenés una factura pendiente
-            </h1>
+            <h1 className="subscription-required__title">Tenés una factura pendiente</h1>
 
             <p className="subscription-required__description">
-              No hemos podido completar el cobro de tu suscripción.
-              Revisá tu facturación para resolver el pago y recuperar
-              el acceso a Wilbuk.
+              No hemos podido completar el cobro de tu suscripción. Revisá tu facturación
+              para resolver el pago y recuperar el acceso a Wilbuk.
             </p>
 
             <div className="subscription-required__plan">
@@ -102,9 +96,7 @@ function SubscriptionRequired({
                 </span>
 
                 <div className="subscription-required__plan-info">
-                  <span className="subscription-required__plan-label">
-                    Plan actual
-                  </span>
+                  <span className="subscription-required__plan-label">Plan actual</span>
 
                   <strong>{planName}</strong>
                 </div>
@@ -120,9 +112,7 @@ function SubscriptionRequired({
 
               {planPrice != null && (
                 <div className="subscription-required__price">
-                  <strong>
-                    {Number(planPrice).toLocaleString('es-ES')} €
-                  </strong>
+                  <strong>{Number(planPrice).toLocaleString('es-ES')} €</strong>
                   <span>/mes</span>
                 </div>
               )}
@@ -185,28 +175,114 @@ function SubscriptionRequired({
                 onClick={handlePayInvoice}
                 disabled={loadingPayment}
               >
-                {loadingPayment
-                  ? 'Abriendo facturación...'
-                  : 'Pagar factura pendiente'}
+                {loadingPayment ? 'Abriendo facturación...' : 'Pagar factura pendiente'}
               </button>
             </div>
           </>
-        ) : (
-          <>
+        ) : trialExpired ? (
+          /* PRUEBA GRATUITA FINALIZADA */
+          <div className="trial-expired">
+            <div className="trial-expired__icon">
+              <svg
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <rect
+                  x="10"
+                  y="15"
+                  width="44"
+                  height="39"
+                  rx="7"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                />
+                <path
+                  d="M21 10V20M43 10V20M10 27H54"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M24 37L40 47M40 37L24 47"
+                  stroke="#FF8FAB"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </div>
+
+            <span className="trial-expired__eyebrow">PRUEBA GRATUITA FINALIZADA</span>
+
             <h1 className="subscription-required__title">
-              Elegí tu plan para continuar
+              Tu prueba gratuita ha finalizado
             </h1>
 
             <p className="subscription-required__description">
-              Tu cuenta está creada, pero todavía no tiene una suscripción
-              activa. Elegí un plan para acceder a la agenda, los clientes
-              y las automatizaciones de Wilbuk.
+              Tus 20 días de prueba gratuita han terminado. Esperamos que hayas disfrutado
+              de Wilbuk.
+            </p>
+
+            <div className="trial-expired__notice">
+              <span className="trial-expired__notice-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                  />
+                  <path
+                    d="M12 8V12.5M12 16H12.01"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+
+              <div>
+                <strong>Tu acceso está pausado</strong>
+                <p>
+                  Tus clientes, citas y configuración siguen guardados. Elegí un plan para
+                  continuar utilizando Wilbuk.
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="trial-expired__button"
+              onClick={handleOpenPlans}
+            >
+              Elegir un plan para continuar
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" className="trial-expired__logout" onClick={onLogout}>
+              Cerrar sesión
+            </button>
+          </div>
+        ) : (
+          /* USUARIO SIN SUSCRIPCIÓN */
+          <>
+            <h1 className="subscription-required__title">Elegí tu plan para continuar</h1>
+
+            <p className="subscription-required__description">
+              Tu cuenta está creada, pero todavía no tiene una suscripción activa. Elegí
+              un plan para acceder a la agenda, los clientes y las automatizaciones de
+              Wilbuk.
             </p>
 
             <button
               type="button"
               className="subscription-required__plans-button"
-              onClick={() => setShowPlans(true)}
+              onClick={handleOpenPlans}
             >
               Ver planes
             </button>

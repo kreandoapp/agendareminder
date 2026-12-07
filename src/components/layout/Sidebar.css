@@ -66,6 +66,8 @@
   align-items: center;
   gap: 11px;
 
+  flex-shrink: 0;
+
   width: 100%;
   margin-bottom: 26px;
 
@@ -142,6 +144,8 @@
   display: flex;
   align-items: center;
   gap: 11px;
+
+  flex-shrink: 0;
 
   width: 100%;
   min-width: 0;
@@ -309,7 +313,7 @@
 }
 
 .sidebar-nav-button::before {
-  content: "";
+  content: '';
 
   position: absolute;
 
@@ -404,8 +408,7 @@
 .sidebar-whatsapp-status.connected {
   background: var(--color-success);
 
-  box-shadow: 0 0 10px
-    color-mix(in srgb, var(--color-success) 40%, transparent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color-success) 40%, transparent);
 }
 
 .sidebar-whatsapp-status.disconnected {
@@ -462,9 +465,11 @@
   justify-content: space-between;
   gap: 12px;
 
+  flex-shrink: 0;
+
   width: 100%;
 
-  margin-top: auto;
+  margin: 0 0 18px;
   padding: 12px;
 
   background: var(--color-surface-secondary);
@@ -521,7 +526,7 @@
   width: 18px;
   height: 18px;
 
-  background: #FFFFFF;
+  background: #ffffff;
 
   border-radius: 50%;
 
@@ -552,6 +557,7 @@
 
   width: 100%;
   min-height: 43px;
+  flex-shrink: 0;
 
   margin-top: 10px;
   padding: 0 12px;
@@ -575,17 +581,9 @@
 }
 
 .sidebar-logout:hover {
-  background: color-mix(
-    in srgb,
-    var(--color-danger) 9%,
-    transparent
-  );
+  background: color-mix(in srgb, var(--color-danger) 9%, transparent);
 
-  border-color: color-mix(
-    in srgb,
-    var(--color-danger) 20%,
-    transparent
-  );
+  border-color: color-mix(in srgb, var(--color-danger) 20%, transparent);
 }
 
 /* =========================
@@ -639,63 +637,63 @@
    TEMA OSCURO
    ========================= */
 
-:root[data-theme="dark"] .sidebar {
+:root[data-theme='dark'] .sidebar {
   background: #101820;
   border-right-color: #253440;
 }
 
-:root[data-theme="dark"] .sidebar-user {
-  background: #151F28;
+:root[data-theme='dark'] .sidebar-user {
+  background: #151f28;
   border-color: #253440;
 }
 
-:root[data-theme="dark"] .sidebar-user:hover {
+:root[data-theme='dark'] .sidebar-user:hover {
   border-color: var(--color-primary);
 }
 
-:root[data-theme="dark"] .sidebar-mode-switch,
-:root[data-theme="dark"] .sidebar-status {
-  background: #151F28;
+:root[data-theme='dark'] .sidebar-mode-switch,
+:root[data-theme='dark'] .sidebar-status {
+  background: #151f28;
   border-color: #253440;
 }
 
-:root[data-theme="dark"] .sidebar-nav-button:hover {
+:root[data-theme='dark'] .sidebar-nav-button:hover {
   background: rgba(34, 197, 94, 0.07);
   border-color: transparent;
 }
 
-:root[data-theme="dark"] .sidebar-nav-button.active {
+:root[data-theme='dark'] .sidebar-nav-button.active {
   background: rgba(34, 197, 94, 0.12);
-  color: #22C55E;
+  color: #22c55e;
 }
 
-:root[data-theme="dark"] .sidebar-nav-button.active:hover {
+:root[data-theme='dark'] .sidebar-nav-button.active:hover {
   background: rgba(34, 197, 94, 0.16);
-  color: #22C55E;
+  color: #22c55e;
 }
 
 /* =========================
    TEMA CLARO
    ========================= */
 
-:root[data-theme="light"] .sidebar {
-  background: #FFFFFF;
-  border-right-color: #DCE3E7;
+:root[data-theme='light'] .sidebar {
+  background: #ffffff;
+  border-right-color: #dce3e7;
 }
 
-:root[data-theme="light"] .sidebar-user {
-  background: #F5F7F8;
-  border-color: #DCE3E7;
+:root[data-theme='light'] .sidebar-user {
+  background: #f5f7f8;
+  border-color: #dce3e7;
 }
 
-:root[data-theme="light"] .sidebar-nav-button.active {
+:root[data-theme='light'] .sidebar-nav-button.active {
   background: rgba(22, 163, 74, 0.09);
-  color: #15803D;
+  color: #15803d;
 }
 
-:root[data-theme="light"] .sidebar-nav-button.active:hover {
+:root[data-theme='light'] .sidebar-nav-button.active:hover {
   background: rgba(22, 163, 74, 0.13);
-  color: #15803D;
+  color: #15803d;
 }
 
 /* =========================
@@ -801,17 +799,14 @@
   box-sizing: border-box;
 }
 
-/* Zona superior: logo y usuario */
-.sidebar-header {
-  flex-shrink: 0;
-}
-
-/* Menú: único elemento con scroll */
+/* Menú: único elemento con scroll vertical */
 .sidebar-nav {
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: var(--color-border) transparent;
   padding-bottom: 12px;
@@ -828,14 +823,6 @@
 .sidebar-nav::-webkit-scrollbar-thumb {
   background: var(--color-border);
   border-radius: 10px;
-}
-
-/* Pie: siempre debajo del menú */
-.sidebar-footer {
-  flex-shrink: 0;
-  margin-top: auto;
-  padding-top: 10px;
-  background: var(--color-surface);
 }
 
 /* Ocultar la tarjeta de estado de WhatsApp, si sigue presente */

@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 import './PlanRequiredDialog.css'
 
-const API_URL = 'https://kreandoapp.com/api/index.php'
-
+import { API_URL } from '../../config/api'
 const PLANS = [
   {
     id: 'trial',
@@ -26,11 +25,7 @@ const PLANS = [
     price: '15 €',
     period: '/mes',
     description: 'Para empezar a organizar tu negocio.',
-    features: [
-      'Agenda de citas',
-      'Gestión de clientes',
-      'Recordatorios de WhatsApp',
-    ],
+    features: ['Agenda de citas', 'Gestión de clientes', 'Recordatorios de WhatsApp'],
   },
   {
     id: 'professional',
@@ -102,34 +97,26 @@ export default function PlanRequiredDialog({
       const token = getToken()
 
       if (!token) {
-        throw new Error(
-          'Tu sesión ha caducado. Iniciá sesión nuevamente.'
-        )
+        throw new Error('Tu sesión ha caducado. Iniciá sesión nuevamente.')
       }
 
       // ==========================================
       // PRUEBA GRATUITA: NO UTILIZA STRIPE
       // ==========================================
       if (plan.id === 'trial') {
-        const response = await fetch(
-          `${API_URL}?action=activate-trial`,
-          {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${token}`,
-              'Content-Type': 'application/json',
-              Accept: 'application/json',
-            },
-          }
-        )
+        const response = await fetch(`${API_URL}?action=activate-trial`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+        })
 
         const data = await response.json()
 
         if (!response.ok || data.success !== true) {
-          throw new Error(
-            data.message ||
-              'No se pudo activar la prueba gratuita.'
-          )
+          throw new Error(data.message || 'No se pudo activar la prueba gratuita.')
         }
 
         // La prueba ya está activada en el servidor.
@@ -142,37 +129,30 @@ export default function PlanRequiredDialog({
       // ==========================================
       // PLANES DE PAGO: STRIPE CHECKOUT
       // ==========================================
-      const response = await fetch(
-        `${API_URL}?action=stripe-checkout`,
-        {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            plan: plan.apiPlan,
-          }),
-        }
-      )
+      const response = await fetch(`${API_URL}?action=stripe-checkout`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          plan: plan.apiPlan,
+        }),
+      })
 
       const data = await response.json()
 
       if (!response.ok || data.success === false) {
         throw new Error(
-          data.message ||
-            data.error ||
-            'No se pudo crear la sesión de pago.'
+          data.message || data.error || 'No se pudo crear la sesión de pago.'
         )
       }
 
       const checkoutUrl = data.checkout_url || data.url
 
       if (!checkoutUrl) {
-        throw new Error(
-          'La API no devolvió el enlace de pago de Stripe.'
-        )
+        throw new Error('La API no devolvió el enlace de pago de Stripe.')
       }
 
       // Validar que la dirección sea de Stripe Checkout.
@@ -182,9 +162,7 @@ export default function PlanRequiredDialog({
         stripeUrl.protocol !== 'https:' ||
         stripeUrl.hostname !== 'checkout.stripe.com'
       ) {
-        throw new Error(
-          'La API devolvió una dirección de pago no válida.'
-        )
+        throw new Error('La API devolvió una dirección de pago no válida.')
       }
 
       // Redirigir a Stripe para completar el pago.
@@ -192,10 +170,7 @@ export default function PlanRequiredDialog({
     } catch (err) {
       console.error('Error al elegir el plan:', err)
 
-      setError(
-        err.message ||
-          'Ocurrió un error al procesar la solicitud.'
-      )
+      setError(err.message || 'Ocurrió un error al procesar la solicitud.')
 
       setLoadingPlan(null)
     }
@@ -205,10 +180,7 @@ export default function PlanRequiredDialog({
     <div
       className="plan-dialog-overlay"
       onMouseDown={(event) => {
-        if (
-          event.target === event.currentTarget &&
-          !loadingPlan
-        ) {
+        if (event.target === event.currentTarget && !loadingPlan) {
           onClose?.()
         }
       }}
@@ -231,20 +203,13 @@ export default function PlanRequiredDialog({
         </button>
 
         <header className="plan-dialog__header">
-          <span className="plan-dialog__eyebrow">
-            WILBUK · PLANES
-          </span>
+          <span className="plan-dialog__eyebrow">WILBUK · PLANES</span>
 
-          <h2
-            id="plan-dialog-title"
-            className="plan-dialog__title"
-          >
+          <h2 id="plan-dialog-title" className="plan-dialog__title">
             {title}
           </h2>
 
-          <p className="plan-dialog__description">
-            {description}
-          </p>
+          <p className="plan-dialog__description">{description}</p>
 
           <div className="plan-dialog__trial-notice">
             ✨ Empezá gratis: 20 días de prueba
@@ -255,23 +220,13 @@ export default function PlanRequiredDialog({
           {PLANS.map((plan) => (
             <article
               key={plan.id}
-              className={`plan-card ${
-                plan.featured ? 'plan-card--featured' : ''
-              }`}
+              className={`plan-card ${plan.featured ? 'plan-card--featured' : ''}`}
             >
-              {plan.badge && (
-                <span className="plan-card__badge">
-                  {plan.badge}
-                </span>
-              )}
+              {plan.badge && <span className="plan-card__badge">{plan.badge}</span>}
 
-              <h3 className="plan-card__name">
-                {plan.name}
-              </h3>
+              <h3 className="plan-card__name">{plan.name}</h3>
 
-              <p className="plan-card__description">
-                {plan.description}
-              </p>
+              <p className="plan-card__description">{plan.description}</p>
 
               <div className="plan-card__price">
                 <strong>{plan.price}</strong>
@@ -292,9 +247,7 @@ export default function PlanRequiredDialog({
               <button
                 type="button"
                 className={`plan-card__button ${
-                  plan.featured
-                    ? 'plan-card__button--featured'
-                    : ''
+                  plan.featured ? 'plan-card__button--featured' : ''
                 }`}
                 onClick={() => handleChoosePlan(plan)}
                 disabled={Boolean(loadingPlan)}
@@ -312,10 +265,7 @@ export default function PlanRequiredDialog({
         </div>
 
         {error && (
-          <p
-            role="alert"
-            className="plan-dialog__error"
-          >
+          <p role="alert" className="plan-dialog__error">
             {error}
           </p>
         )}

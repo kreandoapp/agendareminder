@@ -1,32 +1,28 @@
-/* =========================================================
-   EMPLOYEES
-   AgendaReminder — Light / Dark Theme
-   Responsive: desktop / tablet / mobile
-========================================================= */
-
-
-/* =========================================================
-   THEME
-========================================================= */
-
 .employees-page {
   --employees-bg: var(--color-bg);
+
   --employees-surface: var(--color-surface);
+
   --employees-surface-secondary: var(--color-surface-secondary);
 
   --employees-text: var(--color-text);
+
   --employees-text-secondary: var(--color-text-secondary);
+
   --employees-text-muted: var(--color-text-muted);
 
   --employees-border: var(--color-border);
 
   --employees-primary: var(--color-primary);
+
   --employees-primary-hover: var(--color-primary-hover);
+
   --employees-primary-soft: var(--color-primary-soft);
 
   --employees-danger: var(--color-danger);
 
   width: 100%;
+
   max-width: 1380px;
 
   margin: 0 auto;
@@ -43,11 +39,6 @@
 .employees-page *::after {
   box-sizing: border-box;
 }
-
-
-/* =========================================================
-   HEADER
-========================================================= */
 
 .employees-header {
   width: 100%;
@@ -73,11 +64,6 @@
   text-align: left;
 }
 
-
-/* =========================================================
-   EYEBROW
-========================================================= */
-
 .employees-eyebrow {
   margin-bottom: 6px;
 
@@ -93,11 +79,6 @@
 
   text-transform: uppercase;
 }
-
-
-/* =========================================================
-   TITLE
-========================================================= */
 
 .employees-title {
   display: flex;
@@ -127,6 +108,7 @@
   justify-content: center;
 
   width: 29px;
+
   height: 29px;
 
   flex-shrink: 0;
@@ -137,11 +119,6 @@
 
   transform: translateY(-1px);
 }
-
-
-/* =========================================================
-   DESCRIPTION
-========================================================= */
 
 .employees-description {
   max-width: 620px;
@@ -156,11 +133,6 @@
 
   line-height: 1.5;
 }
-
-
-/* =========================================================
-   PRIMARY BUTTON
-========================================================= */
 
 .employees-primary-button {
   min-height: 43px;
@@ -187,9 +159,7 @@
 
   white-space: nowrap;
 
-  box-shadow:
-    0 9px 25px
-    rgba(37, 211, 102, 0.14);
+  box-shadow: 0 9px 25px rgba(37, 211, 102, 0.14);
 
   transition:
     transform 160ms ease,
@@ -208,19 +178,12 @@
 
   filter: brightness(1.05);
 
-  box-shadow:
-    0 11px 28px
-    rgba(37, 211, 102, 0.20);
+  box-shadow: 0 11px 28px rgba(37, 211, 102, 0.2);
 }
 
 .employees-primary-button:active {
   transform: translateY(0);
 }
-
-
-/* =========================================================
-   ERROR
-========================================================= */
 
 .employees-error {
   display: flex;
@@ -233,27 +196,18 @@
 
   padding: 12px 14px;
 
-  border:
-    1px solid
-    rgba(239, 68, 68, 0.30);
+  border: 1px solid rgba(239, 68, 68, 0.3);
 
   border-radius: 10px;
 
-  background:
-    rgba(239, 68, 68, 0.07);
+  background: rgba(239, 68, 68, 0.07);
 
-  color:
-    var(--employees-danger);
+  color: var(--employees-danger);
 
   font-size: 12px;
 
   line-height: 1.45;
 }
-
-
-/* =========================================================
-   SEARCH
-========================================================= */
 
 .employees-search-wrapper {
   position: relative;
@@ -266,21 +220,17 @@
 
   height: 43px;
 
-  padding:
-    0 14px 0 40px;
+  padding: 0 14px 0 40px;
 
-  border:
-    1px solid var(--employees-border);
+  border: 1px solid var(--employees-border);
 
   border-radius: 10px;
 
   outline: none;
 
-  background:
-    var(--employees-surface);
+  background: var(--employees-surface);
 
-  color:
-    var(--employees-text);
+  color: var(--employees-text);
 
   font: inherit;
 
@@ -293,52 +243,35 @@
 }
 
 .employees-search::placeholder {
-  color:
-    var(--employees-text-muted);
+  color: var(--employees-text-muted);
 }
 
 .employees-search:focus {
-  border-color:
-    rgba(37, 211, 102, 0.52);
+  border-color: rgba(37, 211, 102, 0.52);
 
-  box-shadow:
-    0 0 0 3px
-    rgba(37, 211, 102, 0.08);
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.08);
 }
-
-
-/* =========================================================
-   TABLE / LIST CONTAINER
-========================================================= */
 
 .employees-table {
   width: 100%;
 
   overflow: hidden;
 
-  border:
-    1px solid var(--employees-border);
+  border: 1px solid var(--employees-border);
 
   border-radius: 14px;
 
-  background:
-    var(--employees-surface);
+  background: var(--employees-surface);
 
   box-shadow:
-    0 14px 45px
-    rgba(15, 23, 42, 0.06),
-
-    inset 0 1px 0
-    rgba(255, 255, 255, 0.35);
+    0 14px 45px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
-[data-theme="dark"] .employees-table {
+[data-theme='dark'] .employees-table {
   box-shadow:
-    0 14px 45px
-    rgba(0, 0, 0, 0.12),
-
-    inset 0 1px 0
-    rgba(255, 255, 255, 0.015);
+    0 14px 45px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.015);
 }
 
 .employees-table-header,
@@ -361,14 +294,11 @@
 
   padding: 0 18px;
 
-  border-bottom:
-    1px solid var(--employees-border);
+  border-bottom: 1px solid var(--employees-border);
 
-  background:
-    var(--employees-surface-secondary);
+  background: var(--employees-surface-secondary);
 
-  color:
-    var(--employees-text-muted);
+  color: var(--employees-text-muted);
 
   font-size: 9px;
 
@@ -384,11 +314,9 @@
 
   padding: 11px 18px;
 
-  border-bottom:
-    1px solid var(--employees-border);
+  border-bottom: 1px solid var(--employees-border);
 
-  transition:
-    background 140ms ease;
+  transition: background 140ms ease;
 }
 
 .employees-table-row:last-of-type {
@@ -396,14 +324,8 @@
 }
 
 .employees-table-row:hover {
-  background:
-    var(--employees-surface-secondary);
+  background: var(--employees-surface-secondary);
 }
-
-
-/* =========================================================
-   EMPLOYEE PERSON
-========================================================= */
 
 .employee-person {
   display: flex;
@@ -421,22 +343,16 @@
   place-items: center;
 
   width: 40px;
+
   height: 40px;
 
   min-width: 40px;
 
-  border:
-    1px solid
-    rgba(99, 136, 171, 0.26);
+  border: 1px solid rgba(99, 136, 171, 0.26);
 
   border-radius: 50%;
 
-  background:
-    linear-gradient(
-      145deg,
-      #64748b,
-      #475569
-    );
+  background: linear-gradient(145deg, #64748b, #475569);
 
   color: #ffffff;
 
@@ -452,8 +368,7 @@
 .employee-name {
   overflow: hidden;
 
-  color:
-    var(--employees-text);
+  color: var(--employees-text);
 
   font-size: 13px;
 
@@ -469,8 +384,7 @@
 
   overflow: hidden;
 
-  color:
-    var(--employees-text-muted);
+  color: var(--employees-text-muted);
 
   font-size: 11px;
 
@@ -479,24 +393,13 @@
   white-space: nowrap;
 }
 
-
-/* =========================================================
-   SCHEDULE
-========================================================= */
-
 .employee-schedule {
-  color:
-    var(--employees-text-secondary);
+  color: var(--employees-text-secondary);
 
   font-size: 12px;
 
   white-space: nowrap;
 }
-
-
-/* =========================================================
-   STATUS
-========================================================= */
 
 .employee-status {
   display: inline-flex;
@@ -511,8 +414,7 @@
 
   padding: 0 9px;
 
-  border:
-    1px solid transparent;
+  border: 1px solid transparent;
 
   border-radius: 999px;
 
@@ -535,31 +437,20 @@
 }
 
 .employee-status.active {
-  border-color:
-    rgba(37, 211, 102, 0.20);
+  border-color: rgba(37, 211, 102, 0.2);
 
-  background:
-    rgba(37, 211, 102, 0.10);
+  background: rgba(37, 211, 102, 0.1);
 
-  color:
-    var(--employees-primary);
+  color: var(--employees-primary);
 }
 
 .employee-status.inactive {
-  border-color:
-    var(--employees-border);
+  border-color: var(--employees-border);
 
-  background:
-    var(--employees-surface-secondary);
+  background: var(--employees-surface-secondary);
 
-  color:
-    var(--employees-text-muted);
+  color: var(--employees-text-muted);
 }
-
-
-/* =========================================================
-   ACTIONS
-========================================================= */
 
 .employee-actions {
   display: flex;
@@ -575,6 +466,7 @@
   place-items: center;
 
   width: 33px;
+
   height: 33px;
 
   padding: 0;
@@ -596,48 +488,32 @@
 }
 
 .employee-action.edit {
-  border:
-    1px solid var(--employees-border);
+  border: 1px solid var(--employees-border);
 
-  background:
-    var(--employees-surface-secondary);
+  background: var(--employees-surface-secondary);
 
-  color:
-    var(--employees-text-secondary);
+  color: var(--employees-text-secondary);
 }
 
 .employee-action.edit:hover {
-  background:
-    var(--employees-surface);
+  background: var(--employees-surface);
 
-  border-color:
-    var(--employees-text-muted);
+  border-color: var(--employees-text-muted);
 }
 
 .employee-action.delete {
-  border:
-    1px solid
-    rgba(239, 68, 68, 0.20);
+  border: 1px solid rgba(239, 68, 68, 0.2);
 
-  background:
-    rgba(239, 68, 68, 0.05);
+  background: rgba(239, 68, 68, 0.05);
 
-  color:
-    var(--employees-danger);
+  color: var(--employees-danger);
 }
 
 .employee-action.delete:hover {
-  background:
-    rgba(239, 68, 68, 0.09);
+  background: rgba(239, 68, 68, 0.09);
 
-  border-color:
-    rgba(239, 68, 68, 0.40);
+  border-color: rgba(239, 68, 68, 0.4);
 }
-
-
-/* =========================================================
-   FOOTER
-========================================================= */
 
 .employees-footer {
   display: flex;
@@ -650,19 +526,12 @@
 
   padding: 0 18px;
 
-  border-top:
-    1px solid var(--employees-border);
+  border-top: 1px solid var(--employees-border);
 
-  color:
-    var(--employees-text-muted);
+  color: var(--employees-text-muted);
 
   font-size: 10px;
 }
-
-
-/* =========================================================
-   STATES
-========================================================= */
 
 .employees-state {
   display: flex;
@@ -675,8 +544,7 @@
 
   padding: 40px 20px;
 
-  color:
-    var(--employees-text-muted);
+  color: var(--employees-text-muted);
 
   font-size: 12px;
 
@@ -705,20 +573,18 @@
   place-items: center;
 
   width: 58px;
+
   height: 58px;
 
   margin-bottom: 10px;
 
-  border:
-    1px solid var(--employees-border);
+  border: 1px solid var(--employees-border);
 
   border-radius: 16px;
 
-  background:
-    var(--employees-surface-secondary);
+  background: var(--employees-surface-secondary);
 
-  color:
-    var(--employees-text-muted);
+  color: var(--employees-text-muted);
 
   font-size: 25px;
 }
@@ -726,8 +592,7 @@
 .employees-empty-title {
   margin-bottom: 5px;
 
-  color:
-    var(--employees-text);
+  color: var(--employees-text);
 
   font-size: 15px;
 
@@ -737,16 +602,10 @@
 .employees-empty-text {
   margin-bottom: 14px;
 
-  color:
-    var(--employees-text-muted);
+  color: var(--employees-text-muted);
 
   font-size: 11px;
 }
-
-
-/* =========================================================
-   DIALOG OVERLAY
-========================================================= */
 
 .employees-dialog-overlay {
   position: fixed;
@@ -763,27 +622,20 @@
 
   padding: 22px;
 
-  background:
-    rgba(15, 23, 42, 0.42);
+  background: rgba(15, 23, 42, 0.42);
 
-  backdrop-filter:
-    blur(8px);
+  backdrop-filter: blur(8px);
 
-  -webkit-backdrop-filter:
-    blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 
-  animation:
-    employees-backdrop-in
-    160ms ease;
+  animation: employees-backdrop-in 160ms ease;
 }
 
-[data-theme="dark"] .employees-dialog-overlay {
-  background:
-    rgba(3, 7, 10, 0.76);
+[data-theme='dark'] .employees-dialog-overlay {
+  background: rgba(3, 7, 10, 0.76);
 }
 
 @keyframes employees-backdrop-in {
-
   from {
     opacity: 0;
   }
@@ -791,70 +643,46 @@
   to {
     opacity: 1;
   }
-
 }
-
-
-/* =========================================================
-   CREATE / EDIT DIALOG
-========================================================= */
 
 .employees-dialog {
   display: flex;
 
   width: min(100%, 560px);
 
-  max-height:
-    min(
-      760px,
-      calc(100dvh - 44px)
-    );
+  max-height: min(760px, calc(100dvh - 44px));
 
   flex-direction: column;
 
   overflow: hidden;
 
-  border:
-    1px solid var(--employees-border);
+  border: 1px solid var(--employees-border);
 
   border-radius: 17px;
 
-  background:
-    var(--employees-surface);
+  background: var(--employees-surface);
 
-  box-shadow:
-    0 30px 100px
-    rgba(15, 23, 42, 0.20);
+  box-shadow: 0 30px 100px rgba(15, 23, 42, 0.2);
 
-  animation:
-    employees-dialog-in
-    180ms ease;
+  animation: employees-dialog-in 180ms ease;
 }
 
-[data-theme="dark"] .employees-dialog {
-  box-shadow:
-    0 30px 100px
-    rgba(0, 0, 0, 0.55);
+[data-theme='dark'] .employees-dialog {
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.55);
 }
 
 @keyframes employees-dialog-in {
-
   from {
     opacity: 0;
 
-    transform:
-      translateY(8px)
-      scale(0.985);
+    transform: translateY(8px) scale(0.985);
   }
 
   to {
     opacity: 1;
 
-    transform:
-      translateY(0)
-      scale(1);
+    transform: translateY(0) scale(1);
   }
-
 }
 
 .employees-dialog-header {
@@ -866,11 +694,9 @@
 
   gap: 18px;
 
-  padding:
-    20px 21px 17px;
+  padding: 20px 21px 17px;
 
-  border-bottom:
-    1px solid var(--employees-border);
+  border-bottom: 1px solid var(--employees-border);
 }
 
 .employees-dialog-header > div {
@@ -880,8 +706,7 @@
 .employees-dialog-header h2 {
   margin: 0;
 
-  color:
-    var(--employees-text);
+  color: var(--employees-text);
 
   font-size: 19px;
 
@@ -893,8 +718,7 @@
 .employees-dialog-header p {
   margin: 5px 0 0;
 
-  color:
-    var(--employees-text-muted);
+  color: var(--employees-text-muted);
 
   font-size: 11px;
 
@@ -907,20 +731,18 @@
   place-items: center;
 
   width: 31px;
+
   height: 31px;
 
   min-width: 31px;
 
-  border:
-    1px solid var(--employees-border);
+  border: 1px solid var(--employees-border);
 
   border-radius: 8px;
 
-  background:
-    var(--employees-surface-secondary);
+  background: var(--employees-surface-secondary);
 
-  color:
-    var(--employees-text-secondary);
+  color: var(--employees-text-secondary);
 
   cursor: pointer;
 
@@ -930,18 +752,15 @@
 }
 
 .employees-dialog-close:hover {
-  background:
-    var(--employees-surface);
+  background: var(--employees-surface);
 
-  color:
-    var(--employees-text);
+  color: var(--employees-text);
 }
 
 .employees-dialog-body {
   overflow-y: auto;
 
-  padding:
-    20px 21px;
+  padding: 20px 21px;
 }
 
 .employees-dialog-error {
@@ -949,33 +768,23 @@
 
   padding: 11px 12px;
 
-  border:
-    1px solid
-    rgba(239, 68, 68, 0.30);
+  border: 1px solid rgba(239, 68, 68, 0.3);
 
   border-radius: 9px;
 
-  background:
-    rgba(239, 68, 68, 0.07);
+  background: rgba(239, 68, 68, 0.07);
 
-  color:
-    var(--employees-danger);
+  color: var(--employees-danger);
 
   font-size: 12px;
 
   line-height: 1.45;
 }
 
-
-/* =========================================================
-   FORM
-========================================================= */
-
 .employees-form-grid {
   display: grid;
 
-  grid-template-columns:
-    1fr 1fr;
+  grid-template-columns: 1fr 1fr;
 
   gap: 14px;
 }
@@ -995,8 +804,7 @@
 
   margin-bottom: 7px;
 
-  color:
-    var(--employees-text-secondary);
+  color: var(--employees-text-secondary);
 
   font-size: 11px;
 
@@ -1012,18 +820,15 @@
 
   padding: 0 12px;
 
-  border:
-    1px solid var(--employees-border);
+  border: 1px solid var(--employees-border);
 
   border-radius: 9px;
 
   outline: none;
 
-  background:
-    var(--employees-surface-secondary);
+  background: var(--employees-surface-secondary);
 
-  color:
-    var(--employees-text);
+  color: var(--employees-text);
 
   font: inherit;
 
@@ -1035,17 +840,13 @@
 }
 
 .employees-field input::placeholder {
-  color:
-    var(--employees-text-muted);
+  color: var(--employees-text-muted);
 }
 
 .employees-field input:focus {
-  border-color:
-    rgba(37, 211, 102, 0.50);
+  border-color: rgba(37, 211, 102, 0.5);
 
-  box-shadow:
-    0 0 0 3px
-    rgba(37, 211, 102, 0.07);
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.07);
 }
 
 .employees-field small {
@@ -1053,18 +854,12 @@
 
   margin-top: 6px;
 
-  color:
-    var(--employees-text-muted);
+  color: var(--employees-text-muted);
 
   font-size: 10px;
 
   line-height: 1.45;
 }
-
-
-/* =========================================================
-   COLOR
-========================================================= */
 
 .employees-color-row {
   display: flex;
@@ -1076,17 +871,16 @@
 
 .employees-color-picker {
   width: 48px;
+
   height: 42px;
 
   padding: 3px;
 
-  border:
-    1px solid var(--employees-border);
+  border: 1px solid var(--employees-border);
 
   border-radius: 9px;
 
-  background:
-    var(--employees-surface-secondary);
+  background: var(--employees-surface-secondary);
 
   cursor: pointer;
 }
@@ -1097,17 +891,14 @@
 
 .employees-color-preview {
   width: 34px;
+
   height: 34px;
 
-  border:
-    1px solid
-    rgba(128, 128, 128, 0.20);
+  border: 1px solid rgba(128, 128, 128, 0.2);
 
   border-radius: 8px;
 
-  box-shadow:
-    0 0 16px
-    rgba(37, 211, 102, 0.05);
+  box-shadow: 0 0 16px rgba(37, 211, 102, 0.05);
 }
 
 .employees-color-presets {
@@ -1122,12 +913,12 @@
 
 .employees-color-preset {
   width: 27px;
+
   height: 27px;
 
   padding: 0;
 
-  border:
-    2px solid transparent;
+  border: 2px solid transparent;
 
   border-radius: 50%;
 
@@ -1143,18 +934,10 @@
 }
 
 .employees-color-preset.selected {
-  border-color:
-    var(--employees-text);
+  border-color: var(--employees-text);
 
-  box-shadow:
-    0 0 0 2px
-    var(--employees-border);
+  box-shadow: 0 0 0 2px var(--employees-border);
 }
-
-
-/* =========================================================
-   TOGGLE
-========================================================= */
 
 .employees-toggle {
   display: flex;
@@ -1169,8 +952,7 @@
 
   background: transparent;
 
-  color:
-    var(--employees-text-secondary);
+  color: var(--employees-text-secondary);
 
   cursor: pointer;
 
@@ -1189,54 +971,43 @@
   position: relative;
 
   width: 42px;
+
   height: 24px;
 
   border-radius: 999px;
 
-  background:
-    var(--employees-text-muted);
+  background: var(--employees-text-muted);
 
-  transition:
-    background 180ms ease;
+  transition: background 180ms ease;
 }
 
-.employees-toggle.active
-  .employees-toggle-track {
-  background:
-    var(--employees-primary);
+.employees-toggle.active .employees-toggle-track {
+  background: var(--employees-primary);
 }
 
 .employees-toggle-thumb {
   position: absolute;
 
   top: 3px;
+
   left: 3px;
 
   width: 18px;
+
   height: 18px;
 
   border-radius: 50%;
 
   background: #ffffff;
 
-  box-shadow:
-    0 2px 5px
-    rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
 
-  transition:
-    transform 180ms ease;
+  transition: transform 180ms ease;
 }
 
-.employees-toggle.active
-  .employees-toggle-thumb {
-  transform:
-    translateX(18px);
+.employees-toggle.active .employees-toggle-thumb {
+  transform: translateX(18px);
 }
-
-
-/* =========================================================
-   DIALOG FOOTER
-========================================================= */
 
 .employees-dialog-footer {
   display: flex;
@@ -1245,11 +1016,9 @@
 
   gap: 8px;
 
-  padding:
-    14px 21px;
+  padding: 14px 21px;
 
-  border-top:
-    1px solid var(--employees-border);
+  border-top: 1px solid var(--employees-border);
 }
 
 .employees-secondary-button,
@@ -1271,22 +1040,17 @@
 }
 
 .employees-secondary-button {
-  border:
-    1px solid var(--employees-border);
+  border: 1px solid var(--employees-border);
 
-  background:
-    var(--employees-surface-secondary);
+  background: var(--employees-surface-secondary);
 
-  color:
-    var(--employees-text-secondary);
+  color: var(--employees-text-secondary);
 }
 
 .employees-secondary-button:hover:not(:disabled) {
-  background:
-    var(--employees-surface);
+  background: var(--employees-surface);
 
-  color:
-    var(--employees-text);
+  color: var(--employees-text);
 }
 
 .employees-save-button {
@@ -1294,14 +1058,11 @@
 
   border: 0;
 
-  background:
-    var(--employees-primary);
+  background: var(--employees-primary);
 
   color: #ffffff;
 
-  box-shadow:
-    0 8px 22px
-    rgba(37, 211, 102, 0.12);
+  box-shadow: 0 8px 22px rgba(37, 211, 102, 0.12);
 }
 
 .employees-save-button:hover:not(:disabled) {
@@ -1309,48 +1070,33 @@
 }
 
 .employees-save-button:disabled {
-  background:
-    var(--employees-text-muted);
+  background: var(--employees-text-muted);
 
-  color:
-    var(--employees-surface);
+  color: var(--employees-surface);
 
   cursor: not-allowed;
 
   box-shadow: none;
 }
 
-
-/* =========================================================
-   DELETE DIALOG
-========================================================= */
-
 .employees-delete-dialog {
   width: min(100%, 410px);
 
   padding: 27px;
 
-  border:
-    1px solid var(--employees-border);
+  border: 1px solid var(--employees-border);
 
   border-radius: 16px;
 
-  background:
-    var(--employees-surface);
+  background: var(--employees-surface);
 
-  box-shadow:
-    0 30px 100px
-    rgba(15, 23, 42, 0.25);
+  box-shadow: 0 30px 100px rgba(15, 23, 42, 0.25);
 
-  animation:
-    employees-dialog-in
-    180ms ease;
+  animation: employees-dialog-in 180ms ease;
 }
 
-[data-theme="dark"] .employees-delete-dialog {
-  box-shadow:
-    0 30px 100px
-    rgba(0, 0, 0, 0.60);
+[data-theme='dark'] .employees-delete-dialog {
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.6);
 }
 
 .employees-delete-icon {
@@ -1359,22 +1105,18 @@
   place-items: center;
 
   width: 54px;
+
   height: 54px;
 
-  margin:
-    0 auto 15px;
+  margin: 0 auto 15px;
 
-  border:
-    1px solid
-    rgba(239, 68, 68, 0.25);
+  border: 1px solid rgba(239, 68, 68, 0.25);
 
   border-radius: 15px;
 
-  background:
-    rgba(239, 68, 68, 0.08);
+  background: rgba(239, 68, 68, 0.08);
 
-  color:
-    var(--employees-danger);
+  color: var(--employees-danger);
 
   font-size: 21px;
 }
@@ -1382,8 +1124,7 @@
 .employees-delete-dialog h2 {
   margin: 0;
 
-  color:
-    var(--employees-text);
+  color: var(--employees-text);
 
   font-size: 19px;
 
@@ -1393,11 +1134,9 @@
 }
 
 .employees-delete-dialog p {
-  margin:
-    10px 0 22px;
+  margin: 10px 0 22px;
 
-  color:
-    var(--employees-text-secondary);
+  color: var(--employees-text-secondary);
 
   font-size: 12px;
 
@@ -1407,15 +1146,13 @@
 }
 
 .employees-delete-dialog p strong {
-  color:
-    var(--employees-text);
+  color: var(--employees-text);
 }
 
 .employees-delete-actions {
   display: grid;
 
-  grid-template-columns:
-    1fr 1fr;
+  grid-template-columns: 1fr 1fr;
 
   gap: 8px;
 }
@@ -1427,8 +1164,7 @@
 .employees-delete-button {
   border: 0;
 
-  background:
-    var(--employees-danger);
+  background: var(--employees-danger);
 
   color: #ffffff;
 }
@@ -1443,19 +1179,14 @@
   opacity: 0.55;
 }
 
-
-/* =========================================================
-   TABLET
-========================================================= */
-
 @media (max-width: 1050px) {
-
   .employees-title {
     font-size: 30px;
   }
 
   .employees-title-icon {
     width: 28px;
+
     height: 28px;
 
     font-size: 23px;
@@ -1478,16 +1209,9 @@
 
     padding-right: 14px;
   }
-
 }
 
-
-/* =========================================================
-   TABLET SMALL
-========================================================= */
-
 @media (max-width: 850px) {
-
   .employees-header {
     align-items: flex-start;
   }
@@ -1505,18 +1229,12 @@
 
   .employee-action {
     width: 31px;
+
     height: 31px;
   }
-
 }
 
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
 @media (max-width: 600px) {
-
   .employees-page {
     max-width: 100%;
   }
@@ -1551,6 +1269,7 @@
 
   .employees-title-icon {
     width: 25px;
+
     height: 25px;
 
     font-size: 21px;
@@ -1611,8 +1330,7 @@
   .employees-table-row {
     display: grid;
 
-    grid-template-columns:
-      minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
 
     gap: 9px;
 
@@ -1622,23 +1340,19 @@
 
     padding: 12px;
 
-    border:
-      1px solid var(--employees-border);
+    border: 1px solid var(--employees-border);
 
     border-radius: 11px;
 
-    background:
-      var(--employees-surface);
+    background: var(--employees-surface);
   }
 
   .employees-table-row:last-of-type {
-    border-bottom:
-      1px solid var(--employees-border);
+    border-bottom: 1px solid var(--employees-border);
   }
 
   .employees-table-row:hover {
-    background:
-      var(--employees-surface-secondary);
+    background: var(--employees-surface-secondary);
   }
 
   .employee-person {
@@ -1649,6 +1363,7 @@
 
   .employee-avatar {
     width: 39px;
+
     height: 39px;
 
     min-width: 39px;
@@ -1685,14 +1400,11 @@
 
     margin-top: 2px;
 
-    padding:
-      8px 0 0 49px;
+    padding: 8px 0 0 49px;
 
-    border-top:
-      1px solid var(--employees-border);
+    border-top: 1px solid var(--employees-border);
 
-    color:
-      var(--employees-text-muted);
+    color: var(--employees-text-muted);
 
     font-size: 10px;
   }
@@ -1704,15 +1416,13 @@
 
     display: grid;
 
-    grid-template-columns:
-      1fr 1fr;
+    grid-template-columns: 1fr 1fr;
 
     gap: 7px;
 
     padding-top: 8px;
 
-    border-top:
-      1px solid var(--employees-border);
+    border-top: 1px solid var(--employees-border);
   }
 
   .employee-action {
@@ -1735,11 +1445,6 @@
     font-size: 9px;
   }
 
-
-  /* =====================================================
-     MODAL → BOTTOM SHEET
-  ===================================================== */
-
   .employees-dialog-overlay {
     align-items: flex-end;
 
@@ -1757,17 +1462,13 @@
 
     border-left: 0;
 
-    border-radius:
-      18px 18px 0 0;
+    border-radius: 18px 18px 0 0;
 
-    animation:
-      employees-sheet-in
-      190ms ease;
+    animation: employees-sheet-in 190ms ease;
   }
 
   .employees-dialog-header {
-    padding:
-      17px 16px 14px;
+    padding: 17px 16px 14px;
   }
 
   .employees-dialog-header h2 {
@@ -1813,26 +1514,14 @@
   }
 
   .employees-dialog-footer {
-    padding:
-      12px 16px
-      calc(
-        12px +
-        env(safe-area-inset-bottom)
-      );
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
   }
 
   .employees-dialog-footer button {
     flex: 1;
   }
 
-
-  /* =====================================================
-     DELETE MODAL
-  ===================================================== */
-
-  .employees-dialog-overlay:has(
-    .employees-delete-dialog
-  ) {
+  .employees-dialog-overlay:has(.employees-delete-dialog) {
     align-items: center;
 
     padding: 12px;
@@ -1841,39 +1530,27 @@
   .employees-delete-dialog {
     width: 100%;
 
-    padding:
-      23px 18px;
+    padding: 23px 18px;
 
     border-radius: 16px;
   }
 
   @keyframes employees-sheet-in {
-
     from {
       opacity: 0;
 
-      transform:
-        translateY(20px);
+      transform: translateY(20px);
     }
 
     to {
       opacity: 1;
 
-      transform:
-        translateY(0);
+      transform: translateY(0);
     }
-
   }
-
 }
 
-
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
-
 @media (max-width: 380px) {
-
   .employees-title {
     gap: 6px;
 
@@ -1882,6 +1559,7 @@
 
   .employees-title-icon {
     width: 22px;
+
     height: 22px;
 
     font-size: 19px;
@@ -1913,6 +1591,7 @@
 
   .employee-avatar {
     width: 37px;
+
     height: 37px;
 
     min-width: 37px;
@@ -1931,53 +1610,43 @@
 
     padding-right: 14px;
   }
-
 }
 
-
-/* =========================================================
-   ACCESSIBILITY / REDUCED MOTION
-========================================================= */
-
 @media (prefers-reduced-motion: reduce) {
-
   .employees-page *,
   .employees-page *::before,
   .employees-page *::after {
+    animation-duration: 0.01ms !important;
 
-    animation-duration:
-      0.01ms !important;
+    animation-iteration-count: 1 !important;
 
-    animation-iteration-count:
-      1 !important;
-
-    transition-duration:
-      0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
-
 }
-/* =========================================================
-   WEEKLY EMPLOYEE SCHEDULE
-   Added for per-day employee working hours
-========================================================= */
 
 .employees-weekly-schedule {
   width: 100%;
+
   margin-top: 2px;
+
   padding: 14px;
-  border:
-    1px solid var(--employees-border);
+
+  border: 1px solid var(--employees-border);
+
   border-radius: 11px;
-  background:
-    var(--employees-surface-secondary);
+
+  background: var(--employees-surface-secondary);
 }
 
 .employees-weekly-schedule-title {
   margin-bottom: 12px;
-  color:
-    var(--employees-text);
+
+  color: var(--employees-text);
+
   font-size: 13px;
+
   font-weight: 750;
+
   line-height: 1.3;
 }
 
@@ -1987,23 +1656,29 @@
 
 .employees-weekly-schedule-header strong {
   display: block;
-  color:
-    var(--employees-text);
+
+  color: var(--employees-text);
+
   font-size: 13px;
+
   font-weight: 750;
 }
 
 .employees-weekly-schedule-header small {
   display: block;
+
   margin-top: 3px;
-  color:
-    var(--employees-text-muted);
+
+  color: var(--employees-text-muted);
+
   font-size: 10px;
+
   line-height: 1.4;
 }
 
 .employees-weekly-schedule-list {
   display: flex;
+
   flex-direction: column;
 }
 
@@ -2023,15 +1698,14 @@
 
   min-height: 49px;
 
-  padding:
-    7px 0;
+  padding: 7px 0;
 
-  border-bottom:
-    1px solid var(--employees-border);
+  border-bottom: 1px solid var(--employees-border);
 }
 
 .employees-weekly-row:last-child {
   border-bottom: 0;
+
   padding-bottom: 0;
 }
 
@@ -2056,8 +1730,7 @@
 .employees-weekly-day > span {
   overflow: hidden;
 
-  color:
-    var(--employees-text);
+  color: var(--employees-text);
 
   font-size: 12px;
 
@@ -2068,18 +1741,15 @@
   white-space: nowrap;
 }
 
-
-/* ---------------------------------------------------------
-   WEEKLY DAY SWITCH
---------------------------------------------------------- */
-
 .employees-weekly-day-toggle {
   position: relative;
 
   display: inline-flex;
+
   align-items: center;
 
   width: 38px;
+
   height: 22px;
 
   min-width: 38px;
@@ -2090,14 +1760,11 @@
 
   border-radius: 999px;
 
-  background:
-    var(--employees-text-muted);
+  background: var(--employees-text-muted);
 
   cursor: pointer;
 
-  box-shadow:
-    inset 0 0 0 1px
-    rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 
   transition:
     background 180ms ease,
@@ -2114,9 +1781,7 @@
 
   border-radius: 999px;
 
-  border:
-    1px solid
-    rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 
   pointer-events: none;
 }
@@ -2125,48 +1790,36 @@
   position: absolute;
 
   top: 3px;
+
   left: 3px;
 
   width: 16px;
+
   height: 16px;
 
   border-radius: 50%;
 
   background: #ffffff;
 
-  box-shadow:
-    0 2px 5px
-    rgba(0, 0, 0, 0.28);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
 
   transition:
-    transform 180ms cubic-bezier(
-      0.4,
-      0,
-      0.2,
-      1
-    ),
+    transform 180ms cubic-bezier(0.4, 0, 0.2, 1),
     box-shadow 180ms ease;
 }
 
 .employees-weekly-day-toggle.active {
-  background:
-    var(--employees-primary);
+  background: var(--employees-primary);
 
   box-shadow:
-    0 0 0 1px
-    rgba(37, 211, 102, 0.12),
-    0 4px 12px
-    rgba(37, 211, 102, 0.16);
+    0 0 0 1px rgba(37, 211, 102, 0.12),
+    0 4px 12px rgba(37, 211, 102, 0.16);
 }
 
-.employees-weekly-day-toggle.active
-.employees-weekly-day-toggle-thumb {
-  transform:
-    translateX(16px);
+.employees-weekly-day-toggle.active .employees-weekly-day-toggle-thumb {
+  transform: translateX(16px);
 
-  box-shadow:
-    0 2px 6px
-    rgba(0, 0, 0, 0.30);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
 .employees-weekly-day-toggle:hover:not(:disabled) {
@@ -2180,9 +1833,7 @@
 .employees-weekly-day-toggle:focus-visible {
   outline: none;
 
-  box-shadow:
-    0 0 0 3px
-    rgba(37, 211, 102, 0.14);
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.14);
 }
 
 .employees-weekly-day-toggle:disabled {
@@ -2191,20 +1842,13 @@
   opacity: 0.48;
 }
 
-.employees-weekly-row.inactive
-.employees-weekly-day-toggle {
+.employees-weekly-row.inactive .employees-weekly-day-toggle {
   opacity: 0.82;
 }
 
-.employees-weekly-row.inactive
-.employees-weekly-day-toggle.active {
+.employees-weekly-row.inactive .employees-weekly-day-toggle.active {
   opacity: 1;
 }
-
-
-/* ---------------------------------------------------------
-   TIME INPUTS
---------------------------------------------------------- */
 
 .employees-weekly-times {
   display: grid;
@@ -2229,21 +1873,17 @@
 
   min-width: 0;
 
-  padding:
-    0 28px 0 9px;
+  padding: 0 28px 0 9px;
 
-  border:
-    1px solid var(--employees-border);
+  border: 1px solid var(--employees-border);
 
   border-radius: 8px;
 
   outline: none;
 
-  background:
-    var(--employees-surface);
+  background: var(--employees-surface);
 
-  color:
-    var(--employees-text);
+  color: var(--employees-text);
 
   font: inherit;
 
@@ -2261,28 +1901,23 @@
 
 .employees-weekly-times select:focus,
 .employees-weekly-row > select:focus {
-  border-color:
-    rgba(37, 211, 102, 0.50);
+  border-color: rgba(37, 211, 102, 0.5);
 
-  box-shadow:
-    0 0 0 3px
-    rgba(37, 211, 102, 0.07);
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.07);
 }
 
 .employees-weekly-times select:disabled,
 .employees-weekly-row > select:disabled {
   opacity: 0.42;
 
-  background:
-    var(--employees-surface-secondary);
+  background: var(--employees-surface-secondary);
 
   cursor: not-allowed;
 }
 
 .employees-weekly-times > span,
 .employees-weekly-row > span {
-  color:
-    var(--employees-text-muted);
+  color: var(--employees-text-muted);
 
   font-size: 11px;
 
@@ -2290,11 +1925,9 @@
 }
 
 .employees-weekly-closed {
-  grid-column:
-    3 / 6;
+  grid-column: 3 / 6;
 
-  color:
-    var(--employees-text-muted);
+  color: var(--employees-text-muted);
 
   font-size: 11px;
 
@@ -2303,13 +1936,7 @@
   text-align: right;
 }
 
-
-/* =========================================================
-   MOBILE — WEEKLY SCHEDULE
-========================================================= */
-
 @media (max-width: 600px) {
-
   .employees-weekly-schedule {
     margin-top: 0;
 
@@ -2357,18 +1984,20 @@
 
   .employees-weekly-toggle {
     width: 31px;
+
     height: 19px;
+
     min-width: 31px;
   }
 
   .employees-weekly-toggle span {
     width: 13px;
+
     height: 13px;
   }
 
   .employees-weekly-toggle.active span {
-    transform:
-      translateX(12px);
+    transform: translateX(12px);
   }
 
   .employees-weekly-times {
@@ -2384,21 +2013,13 @@
   .employees-weekly-row > select {
     height: 36px;
 
-    padding:
-      0 24px 0 5px;
+    padding: 0 24px 0 5px;
 
     font-size: 11px;
   }
-
 }
 
-
-/* =========================================================
-   SMALL MOBILE — WEEKLY SCHEDULE
-========================================================= */
-
 @media (max-width: 380px) {
-
   .employees-weekly-schedule {
     padding: 9px;
   }
@@ -2424,18 +2045,20 @@
 
   .employees-weekly-toggle {
     width: 29px;
+
     height: 18px;
+
     min-width: 29px;
   }
 
   .employees-weekly-toggle span {
     width: 12px;
+
     height: 12px;
   }
 
   .employees-weekly-toggle.active span {
-    transform:
-      translateX(11px);
+    transform: translateX(11px);
   }
 
   .employees-weekly-times {
@@ -2447,59 +2070,383 @@
     gap: 3px;
   }
 
-  .employees-weekly-times input[type="time"],
-  .employees-weekly-row > input[type="time"] {
+  .employees-weekly-times input[type='time'],
+  .employees-weekly-row > input[type='time'] {
     height: 34px;
 
-    padding:
-      0 4px;
+    padding: 0 4px;
 
     font-size: 10px;
   }
-
 }
 
-
-/* =========================================================
-   WEEKLY SWITCH — MOBILE
-========================================================= */
-
 @media (max-width: 600px) {
-
   .employees-weekly-day-toggle {
     width: 36px;
+
     height: 21px;
+
     min-width: 36px;
   }
 
   .employees-weekly-day-toggle-thumb {
     width: 15px;
+
     height: 15px;
   }
 
-  .employees-weekly-day-toggle.active
-  .employees-weekly-day-toggle-thumb {
+  .employees-weekly-day-toggle.active .employees-weekly-day-toggle-thumb {
     transform: translateX(15px);
   }
-
 }
 
 @media (max-width: 380px) {
-
   .employees-weekly-day-toggle {
     width: 34px;
+
     height: 20px;
+
     min-width: 34px;
   }
 
   .employees-weekly-day-toggle-thumb {
     width: 14px;
+
     height: 14px;
   }
 
-  .employees-weekly-day-toggle.active
-  .employees-weekly-day-toggle-thumb {
+  .employees-weekly-day-toggle.active .employees-weekly-day-toggle-thumb {
     transform: translateX(14px);
   }
+}
 
+.employees-usage-card {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+  min-height: 132px;
+  width: 100%;
+  margin: 0 0 22px;
+  padding: 22px 25px;
+  border: 1px solid #2a414e;
+  border-radius: 15px;
+  background:
+    radial-gradient(circle at 4% 50%, rgba(23, 198, 133, 0.09), transparent 28%),
+    linear-gradient(115deg, #14232c 0%, #111c25 55%, #101a22 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.025),
+    0 12px 32px rgba(0, 0, 0, 0.1);
+}
+
+.employees-usage-icon {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  border: 1px solid rgba(32, 201, 135, 0.16);
+  border-radius: 50%;
+  background: rgba(12, 171, 112, 0.18);
+  color: #35dfa0;
+  font-size: 43px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.employees-usage-main {
+  min-width: 0;
+}
+
+.employees-usage-topline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.employees-usage-label {
+  color: #c1ced6;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.employees-usage-count {
+  color: #f7fbfd;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.employees-usage-count span {
+  color: #c0ccd4;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.employees-usage-track {
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #243540;
+}
+
+.employees-usage-progress {
+  height: 100%;
+  min-width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #27c98b, #43dfa5);
+  box-shadow: 0 0 14px rgba(39, 201, 139, 0.24);
+  transition: width 0.25s ease;
+}
+
+.employees-usage-card.is-limit-reached .employees-usage-progress {
+  background: linear-gradient(90deg, #e94f62, #ff7c87);
+  box-shadow: 0 0 14px rgba(251, 100, 113, 0.2);
+}
+
+.employees-usage-card.is-limit-reached {
+  border-color: rgba(251, 100, 113, 0.42);
+  background:
+    radial-gradient(circle at 4% 50%, rgba(251, 100, 113, 0.1), transparent 28%),
+    linear-gradient(115deg, #251c25, #171b24 65%, #141b23);
+}
+
+.employees-usage-card.is-limit-reached .employees-usage-icon {
+  border-color: rgba(251, 100, 113, 0.25);
+  background: rgba(251, 100, 113, 0.12);
+  color: #ff7c87;
+}
+
+.employees-usage-bottomline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 9px;
+  color: #8fa2af;
+  font-size: 11px;
+}
+
+.employees-usage-bottomline strong {
+  color: #c2d0d8;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.employees-usage-card.is-limit-reached .employees-usage-bottomline,
+.employees-usage-card.is-limit-reached .employees-usage-bottomline strong {
+  color: #ff929b;
+}
+
+@media (max-width: 1050px) {
+  .employees-usage-card {
+    grid-template-columns: 68px minmax(0, 1fr);
+    gap: 17px;
+    padding: 20px;
+  }
+
+  .employees-usage-icon {
+    width: 66px;
+    height: 66px;
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  .employees-usage-card {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 12px;
+    min-height: 0;
+    margin-bottom: 17px;
+    padding: 15px;
+    border-radius: 12px;
+  }
+
+  .employees-usage-icon {
+    width: 46px;
+    height: 46px;
+    font-size: 27px;
+  }
+
+  .employees-usage-count {
+    font-size: 22px;
+  }
+
+  .employees-usage-count span {
+    font-size: 17px;
+  }
+
+  .employees-usage-label {
+    font-size: 11px;
+  }
+
+  .employees-usage-bottomline {
+    font-size: 10px;
+  }
+}
+
+.employees-limit-dialog {
+  width: min(100%, 410px);
+
+  padding: 28px;
+
+  border: 1px solid var(--employees-border);
+
+  border-radius: 18px;
+
+  background: var(--employees-surface);
+
+  color: var(--employees-text);
+
+  text-align: center;
+
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.35);
+
+  animation: employees-dialog-in 180ms ease;
+}
+
+.employees-limit-icon {
+  width: 46px;
+
+  height: 46px;
+
+  margin: 0 auto 16px;
+
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 14px;
+
+  background: rgba(239, 68, 68, 0.12);
+
+  color: #ef6478;
+
+  font-size: 23px;
+
+  font-weight: 800;
+}
+
+.employees-limit-dialog h2 {
+  margin: 0;
+
+  color: var(--employees-text);
+
+  font-size: 18px;
+
+  font-weight: 750;
+
+  letter-spacing: -0.02em;
+}
+
+.employees-limit-dialog > p {
+  margin: 10px 0 0;
+
+  color: var(--employees-text-secondary);
+
+  font-size: 13px;
+
+  line-height: 1.6;
+}
+
+.employees-limit-usage {
+  margin-top: 20px;
+
+  padding: 13px 14px;
+
+  border: 1px solid var(--employees-border);
+
+  border-radius: 12px;
+
+  background: var(--employees-surface-secondary);
+
+  text-align: left;
+}
+
+.employees-limit-usage-label {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 12px;
+
+  color: var(--employees-text-muted);
+
+  font-size: 11px;
+}
+
+.employees-limit-usage-label strong {
+  color: #ef6478;
+
+  font-size: 12px;
+
+  font-weight: 750;
+}
+
+.employees-limit-usage-track {
+  height: 6px;
+
+  margin-top: 10px;
+
+  overflow: hidden;
+
+  border-radius: 99px;
+
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.employees-limit-usage-track span {
+  display: block;
+
+  width: 100%;
+
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: #e05270;
+}
+
+.employees-limit-button {
+  width: 100%;
+
+  min-height: 42px;
+
+  margin-top: 22px;
+
+  border: 0;
+
+  border-radius: 10px;
+
+  background: var(--employees-primary);
+
+  color: #fff;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.employees-limit-button:hover {
+  background: var(--employees-primary-hover);
+
+  transform: translateY(-1px);
+}
+
+@media (max-width: 480px) {
+  .employees-limit-dialog {
+    padding: 24px 20px;
+  }
 }
